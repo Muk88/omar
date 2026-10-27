@@ -19,7 +19,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      <Hero data={home.hero} locale={locale} t={t} />
+      <Hero data={home.hero} nextEvent={home.events[0]} videoThumb={home.videoThumb} locale={locale} t={t} />
       <AboutStrip data={home.about} locale={locale} t={t} />
       <KeyNumbers items={home.keyNumbers} t={t} />
       <VisionPillars items={home.pillars} locale={locale} t={t} />

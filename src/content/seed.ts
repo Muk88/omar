@@ -4,7 +4,7 @@
  * "[Add verified content]" so nothing unverified goes live by accident.
  */
 import type { HomeContent, SiteSettings } from "@/lib/types";
-import { placeholders } from "./placeholders";
+import { photos } from "./photos";
 
 const TODO = "[Add verified content]";
 
@@ -33,12 +33,13 @@ export const homeContent: HomeContent = {
     tagline: "UDA Secretary General | Mombasa Governor 2027",
     intro:
       "Secretary General of the United Democratic Alliance, former Senator for Mombasa County, former Member of the East African Legislative Assembly, lawyer and human rights advocate.",
-    portrait: placeholders.heroPortrait,
+    // Transparent cut-out: no blur placeholder.
+    portrait: { ...photos.cutout, blurDataURL: undefined },
   },
   about: {
     heading: "From student leader to Secretary General",
     body: `Hassan Omar Hassan has served as Secretary General of the United Democratic Alliance (UDA) since August 2024, having previously served as the party's Vice Chairman. He was Senator for Mombasa County from 2013 to 2017 and later a Member of the East African Legislative Assembly. Before elective politics he worked as a lawyer and human rights advocate, and his public life began in student leadership. ${TODO}`,
-    image: placeholders.aboutPortrait,
+    image: photos.rallyPortrait,
   },
   keyNumbers: [
     { value: 2013, label: "Elected Senator for Mombasa County" },
@@ -60,21 +61,21 @@ export const homeContent: HomeContent = {
       title: "Sample headline: replace with a verified news post",
       excerpt: TODO,
       category: "Press statement",
-      image: placeholders.news[0],
+      image: photos.pressBriefing,
     },
     {
       slug: "sample-news-2",
       title: "Sample headline: party update from the Secretary General",
       excerpt: TODO,
       category: "UDA",
-      image: placeholders.news[1],
+      image: photos.meeting,
     },
     {
       slug: "sample-news-3",
       title: "Sample headline: community engagement in Mombasa",
       excerpt: TODO,
       category: "Mombasa",
-      image: placeholders.news[2],
+      image: photos.seated,
     },
   ],
   events: [
@@ -83,4 +84,5 @@ export const homeContent: HomeContent = {
     { slug: "sample-event-3", title: "[Add event title]", location: "[Add venue]" },
   ],
   featuredVideo: { youtubeId: "", title: "[Add featured video]" },
+  videoThumb: photos.rally,
 };

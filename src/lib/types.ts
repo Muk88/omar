@@ -53,4 +53,5 @@ export type HomeContent = {
   news: NewsItem[];
   events: EventItem[];
   featuredVideo: { youtubeId: string; title: string };
+  videoThumb: ImageRef;
 };

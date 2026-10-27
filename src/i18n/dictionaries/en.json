@@ -41,7 +41,9 @@
     "bannerTitle": "Learn more about his vision for Mombasa",
     "bannerText": "Read the agenda pillar by pillar and download the manifesto.",
     "contactTitle": "Have a question or a media request?",
-    "contactText": "Reach the office directly. We read every message."
+    "contactText": "Reach the office directly. We read every message.",
+    "nextEvent": "Next event",
+    "electionCaption": "General Election · 10 Aug 2027"
   },
   "footer": {
     "explore": "Explore",

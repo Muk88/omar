@@ -35,6 +35,7 @@
   --color-line: var(--line);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-poster: var(--font-anton), Impact, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: var(--radius-card);
@@ -120,13 +121,15 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(160deg, rgb(0 128 0 / 0.35), rgb(10 10 10 / 0.55));
-    mix-blend-mode: multiply;
+    /* Light green wash + deep-green fade at the bottom; keeps natural skin tones. */
+    background:
+      linear-gradient(180deg, transparent 45%, rgb(2 61 16 / 0.5) 100%),
+      linear-gradient(160deg, rgb(0 128 0 / 0.1), rgb(0 128 0 / 0.04));
     pointer-events: none;
     transition: opacity 0.4s ease;
   }
   .duotone:hover::after {
-    opacity: 0.6;
+    opacity: 0.75;
   }
 
   .placeholder-text {

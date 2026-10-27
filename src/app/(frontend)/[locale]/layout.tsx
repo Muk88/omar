@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -11,6 +11,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
@@ -36,7 +37,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const [t, settings] = await Promise.all([getDictionary(locale), getSiteSettings(locale)]);
 
   return (
-    <html lang={locale} className={`${inter.variable} ${jakarta.variable} antialiased`}>
+    <html lang={locale} className={`${inter.variable} ${jakarta.variable} ${anton.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
         <a
           href="#main"

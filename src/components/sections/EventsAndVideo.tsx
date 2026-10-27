@@ -56,7 +56,7 @@ export function EventsAndVideo({ events, video, locale, t }: Props) {
           </Link>
         </div>
 
-        <div className="lg:col-span-7">
+        <div id="featured-video" className="scroll-mt-24 lg:col-span-7">
           <SectionHeading eyebrow={t.home.videoEyebrow} title={t.home.videoTitle} tone="dark" />
           <Reveal className="relative mt-10 aspect-video overflow-hidden rounded-card bg-brand-deep shadow-lift">
             {video.youtubeId ? (
