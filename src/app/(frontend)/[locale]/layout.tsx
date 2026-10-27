@@ -8,6 +8,7 @@ import { navItems } from "@/lib/nav";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -45,6 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         >
           {t.nav.skip}
         </a>
+        <PreviewBanner path={`/${locale}`} />
         <Navbar
           locale={locale}
           items={navItems(t.nav)}

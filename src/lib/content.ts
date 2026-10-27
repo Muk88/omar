@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { draftMode } from "next/headers";
 import config from "@payload-config";
 import { getPayload, type Where } from "payload";
 import type { Locale } from "@/i18n/config";
@@ -12,6 +13,9 @@ import type * as T from "./types";
  */
 
 const payload = cache(() => getPayload({ config }));
+
+/** True when a signed-in editor is previewing drafts (see /admin-preview). */
+const isDraft = cache(async () => (await draftMode()).isEnabled);
 
 type Rel<D> = number | D | null | undefined;
 const obj = <D>(v: Rel<D>): D | undefined => (v && typeof v === "object" ? v : undefined);
@@ -45,7 +49,7 @@ const str = (v: string | null | undefined) => v ?? "";
 // ---------- Globals ----------
 
 export const getSiteSettings = cache(async (locale: Locale): Promise<T.SiteSettings> => {
-  const s = await (await payload()).findGlobal({ slug: "site-settings", locale, depth: 1 });
+  const s = await (await payload()).findGlobal({ slug: "site-settings", locale, depth: 1, draft: await isDraft() });
   return {
     phone: str(s.phone),
     email: str(s.email),
@@ -63,7 +67,7 @@ export const getSiteSettings = cache(async (locale: Locale): Promise<T.SiteSetti
 });
 
 export const getHomeContent = cache(async (locale: Locale): Promise<T.HomeContent> => {
-  const h = await (await payload()).findGlobal({ slug: "home", locale, depth: 1 });
+  const h = await (await payload()).findGlobal({ slug: "home", locale, depth: 1, draft: await isDraft() });
   return {
     hero: {
       eyebrow: str(h.eyebrow),
@@ -84,7 +88,7 @@ export const getHomeContent = cache(async (locale: Locale): Promise<T.HomeConten
 });
 
 export const getAboutContent = cache(async (locale: Locale): Promise<T.AboutContent> => {
-  const a = await (await payload()).findGlobal({ slug: "about", locale, depth: 1 });
+  const a = await (await payload()).findGlobal({ slug: "about", locale, depth: 1, draft: await isDraft() });
   return {
     intro: str(a.intro),
     portrait: image(a.portrait),
@@ -96,7 +100,7 @@ export const getAboutContent = cache(async (locale: Locale): Promise<T.AboutCont
 });
 
 export const getPartyContent = cache(async (locale: Locale): Promise<T.PartyContent> => {
-  const p = await (await payload()).findGlobal({ slug: "party", locale, depth: 1 });
+  const p = await (await payload()).findGlobal({ slug: "party", locale, depth: 1, draft: await isDraft() });
   return {
     intro: str(p.intro),
     image: image(p.image),
@@ -145,27 +149,34 @@ const mapProject = (p: CMS.Project): T.Project => ({
   gallery: (p.gallery ?? []).map((g) => image(g)).filter((g): g is T.ImageRef => Boolean(g)),
 });
 
-const published: Where = { _status: { equals: "published" } };
+const publishedFilter: Where = { _status: { equals: "published" } };
+/** Published only, unless an editor is previewing drafts. */
+const visibility = async (): Promise<{ where: Where[]; draft: boolean }> =>
+  (await isDraft()) ? { where: [], draft: true } : { where: [publishedFilter], draft: false };
 
 export const getPosts = cache(async (locale: Locale, opts: { featured?: boolean; limit?: number; category?: string } = {}) => {
-  const where: Where = { and: [published, ...(opts.featured ? [{ featured: { equals: true } }] : []), ...(opts.category ? [{ category: { equals: opts.category } }] : [])] };
-  const res = await (await payload()).find({ collection: "posts", locale, depth: 1, where, sort: "-publishedAt", limit: opts.limit ?? 100 });
+  const v = await visibility();
+  const where: Where = { and: [...v.where, ...(opts.featured ? [{ featured: { equals: true } }] : []), ...(opts.category ? [{ category: { equals: opts.category } }] : [])] };
+  const res = await (await payload()).find({ collection: "posts", locale, depth: 1, where, draft: v.draft, sort: "-publishedAt", limit: opts.limit ?? 100 });
   return res.docs.map(mapPost);
 });
 
 export const getPost = cache(async (locale: Locale, slug: string) => {
-  const res = await (await payload()).find({ collection: "posts", locale, depth: 1, where: { and: [published, { slug: { equals: slug } }] }, limit: 1 });
+  const v = await visibility();
+  const res = await (await payload()).find({ collection: "posts", locale, depth: 1, where: { and: [...v.where, { slug: { equals: slug } }] }, draft: v.draft, limit: 1 });
   return res.docs[0] ? mapPost(res.docs[0]) : undefined;
 });
 
 export const getEvents = cache(async (locale: Locale, when: "upcoming" | "past" | "all" = "all", limit = 100) => {
   const now = new Date().toISOString();
   const time: Where[] = when === "upcoming" ? [{ startDate: { greater_than_equal: now } }] : when === "past" ? [{ startDate: { less_than: now } }] : [];
+  const v = await visibility();
   const res = await (await payload()).find({
     collection: "events",
     locale,
     depth: 1,
-    where: { and: [published, ...time] },
+    draft: v.draft,
+    where: { and: [...v.where, ...time] },
     sort: when === "past" ? "-startDate" : "startDate",
     limit,
   });
@@ -173,17 +184,20 @@ export const getEvents = cache(async (locale: Locale, when: "upcoming" | "past" 
 });
 
 export const getEvent = cache(async (locale: Locale, slug: string) => {
-  const res = await (await payload()).find({ collection: "events", locale, depth: 1, where: { and: [published, { slug: { equals: slug } }] }, limit: 1 });
+  const v = await visibility();
+  const res = await (await payload()).find({ collection: "events", locale, depth: 1, where: { and: [...v.where, { slug: { equals: slug } }] }, draft: v.draft, limit: 1 });
   return res.docs[0] ? mapEvent(res.docs[0]) : undefined;
 });
 
 export const getProjects = cache(async (locale: Locale) => {
-  const res = await (await payload()).find({ collection: "projects", locale, depth: 1, where: published, sort: "-createdAt", limit: 100 });
+  const v = await visibility();
+  const res = await (await payload()).find({ collection: "projects", locale, depth: 1, where: { and: v.where }, draft: v.draft, sort: "-createdAt", limit: 100 });
   return res.docs.map(mapProject);
 });
 
 export const getProject = cache(async (locale: Locale, slug: string) => {
-  const res = await (await payload()).find({ collection: "projects", locale, depth: 1, where: { and: [published, { slug: { equals: slug } }] }, limit: 1 });
+  const v = await visibility();
+  const res = await (await payload()).find({ collection: "projects", locale, depth: 1, where: { and: [...v.where, { slug: { equals: slug } }] }, draft: v.draft, limit: 1 });
   return res.docs[0] ? mapProject(res.docs[0]) : undefined;
 });
 
@@ -235,6 +249,11 @@ export const getPressLinks = cache(async () => {
 
 /** Slugs for static generation of detail pages. */
 export const getSlugs = async (collection: "posts" | "events" | "projects") => {
-  const res = await (await payload()).find({ collection, depth: 0, where: published, limit: 500, select: { slug: true } });
+  const res = await (await payload()).find({ collection, depth: 0, where: publishedFilter, limit: 500, select: { slug: true } });
   return res.docs.map((d) => d.slug).filter((s): s is string => Boolean(s));
 };
+
+export const getLegal = cache(async (locale: Locale) => {
+  const l = await (await payload()).findGlobal({ slug: "legal", locale, depth: 0 });
+  return { lastUpdated: l.lastUpdated ?? undefined, privacy: l.privacy, terms: l.terms, cookies: l.cookies };
+});

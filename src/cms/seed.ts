@@ -47,6 +47,16 @@ export async function seed(payload: Payload) {
     data: { intro: s.seedParty.intro, image: media.pressBriefing, role: toRichText(s.seedParty.role), agenda: s.seedParty.agenda, _status: "published" } as never,
   });
 
+  await payload.updateGlobal({
+    slug: "legal",
+    data: {
+      lastUpdated: new Date().toISOString(),
+      privacy: toRichText(s.seedLegal.privacy),
+      terms: toRichText(s.seedLegal.terms),
+      cookies: toRichText(s.seedLegal.cookies),
+    } as never,
+  });
+
   for (const p of s.seedPillars) await payload.create({ collection: "pillars", data: p as never });
   for (const t of s.seedTimeline) await payload.create({ collection: "timeline", data: t as never });
   for (const p of s.seedPosts)

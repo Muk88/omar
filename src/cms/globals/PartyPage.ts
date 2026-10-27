@@ -1,11 +1,12 @@
 import type { GlobalConfig } from "payload";
 import { isStaff } from "../access";
 import { revalidateSite } from "../hooks/revalidate";
+import { previewUrl } from "../preview";
 
 export const PartyPage: GlobalConfig = {
   slug: "party",
   label: "UDA & the Party page",
-  admin: { group: "Pages" },
+  admin: { group: "Pages", preview: (_doc, { locale }) => previewUrl(`/${locale}/uda`) },
   access: { read: () => true, update: isStaff },
   hooks: { afterChange: [({ doc }) => (revalidateSite(), doc)] },
   versions: { drafts: true },

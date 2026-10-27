@@ -1,11 +1,12 @@
 import type { CollectionConfig } from "payload";
 import { slugField } from "../fields/slug";
 import { publishable } from "./shared";
+import { previewUrl } from "../preview";
 
 export const Events: CollectionConfig = {
   slug: "events",
   labels: { singular: "Event", plural: "Events" },
-  admin: { useAsTitle: "title", group: "Content", defaultColumns: ["title", "startDate", "scope", "_status"] },
+  admin: { useAsTitle: "title", group: "Content", preview: (doc, { locale }) => previewUrl(`/${locale}/events/${doc.slug}`), defaultColumns: ["title", "startDate", "scope", "_status"] },
   ...publishable,
   defaultSort: "startDate",
   fields: [

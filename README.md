@@ -17,6 +17,14 @@ The first account created at `/admin` becomes an **Admin**; Admins invite Editor
 
 After changing CMS fields in `src/cms/`, run `npm run cms:generate` (with the dev server running) to refresh the admin import map and `src/payload-types.ts`. This replaces the `payload` CLI, which currently fails on Node 22.22 due to a tsx/undici loader clash.
 
+## Contact form
+
+Messages are validated on the server and stored in **Admin → Inbox → Messages & inquiries** (CSV export buttons above the list). Spam protection: honeypot field, minimum fill time, 5 messages per hour per connection (salted IP hash, raw IPs are never stored), and optional Cloudflare Turnstile (`TURNSTILE_SECRET_KEY` + `NEXT_PUBLIC_TURNSTILE_SITE_KEY`). Email alerts go out through Resend when `RESEND_API_KEY` is set; otherwise they are only logged.
+
+## Drafts and preview
+
+Collections and page globals support drafts. The **Preview** button opens `/admin-preview`, which checks the editor is signed in and then turns on Next.js draft mode (a banner shows “Preview mode” with an exit button). Scheduled publishing runs every minute on a normal server; on Vercel it needs a cron calling `/api/payload-jobs/run` with `Authorization: Bearer $CRON_SECRET`.
+
 ## Structure
 
 | Path | Purpose |

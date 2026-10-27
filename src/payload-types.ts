@@ -73,6 +73,7 @@ export interface Config {
     timeline: Timeline;
     pillars: Pillar;
     'press-links': PressLink;
+    messages: Message;
     media: Media;
     gallery: Gallery;
     documents: Document;
@@ -91,6 +92,7 @@ export interface Config {
     timeline: TimelineSelect<false> | TimelineSelect<true>;
     pillars: PillarsSelect<false> | PillarsSelect<true>;
     'press-links': PressLinksSelect<false> | PressLinksSelect<true>;
+    messages: MessagesSelect<false> | MessagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     gallery: GallerySelect<false> | GallerySelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
@@ -109,12 +111,14 @@ export interface Config {
     home: Home;
     about: About;
     party: Party;
+    legal: Legal;
     'site-settings': SiteSetting;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
     about: AboutSelect<false> | AboutSelect<true>;
     party: PartySelect<false> | PartySelect<true>;
+    legal: LegalSelect<false> | LegalSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
   locale: 'en' | 'sw';
@@ -398,6 +402,29 @@ export interface PressLink {
   createdAt: string;
 }
 /**
+ * Messages sent through the Contact Us form. Personal data: do not share outside the office. Delete a message when the sender asks (Kenya Data Protection Act).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  type: 'general' | 'media';
+  organisation?: string | null;
+  subject: string;
+  message: string;
+  status?: ('new' | 'read' | 'replied') | null;
+  notes?: string | null;
+  consentAt?: string | null;
+  locale?: string | null;
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery".
  */
@@ -602,6 +629,10 @@ export interface PayloadLockedDocument {
         value: number | PressLink;
       } | null)
     | ({
+        relationTo: 'messages';
+        value: number | Message;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -764,6 +795,26 @@ export interface PressLinksSelect<T extends boolean = true> {
   outlet?: T;
   url?: T;
   date?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  type?: T;
+  organisation?: T;
+  subject?: T;
+  message?: T;
+  status?: T;
+  notes?: T;
+  consentAt?: T;
+  locale?: T;
+  ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1060,6 +1111,63 @@ export interface Party {
   createdAt?: string | null;
 }
 /**
+ * Have these reviewed by legal counsel before publishing.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal".
+ */
+export interface Legal {
+  id: number;
+  lastUpdated?: string | null;
+  privacy?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  terms?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  cookies?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -1154,6 +1262,19 @@ export interface PartySelect<T extends boolean = true> {
         id?: T;
       };
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal_select".
+ */
+export interface LegalSelect<T extends boolean = true> {
+  lastUpdated?: T;
+  privacy?: T;
+  terms?: T;
+  cookies?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { slugField } from "../fields/slug";
 import { publishable } from "./shared";
+import { previewUrl } from "../preview";
 
 export const postCategories = [
   { label: "News", value: "news" },
@@ -13,7 +14,7 @@ export const postCategories = [
 export const Posts: CollectionConfig = {
   slug: "posts",
   labels: { singular: "News post", plural: "News & press" },
-  admin: { useAsTitle: "title", group: "Content", defaultColumns: ["title", "category", "publishedAt", "_status"] },
+  admin: { useAsTitle: "title", group: "Content", preview: (doc, { locale }) => previewUrl(`/${locale}/news/${doc.slug}`), defaultColumns: ["title", "category", "publishedAt", "_status"] },
   ...publishable,
   defaultSort: "-publishedAt",
   fields: [

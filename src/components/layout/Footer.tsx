@@ -17,7 +17,7 @@ export function Footer({ locale, t, settings }: Props) {
       <div className="container-site relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
         <div className="space-y-4 sm:col-span-2 lg:col-span-1">
           <Logo locale={locale} tone="light" />
-          <p className="max-w-xs text-sm text-white/70">UDA Secretary General. Aspirant, Governor of Mombasa County, 2027.</p>
+          <p className="max-w-xs text-sm text-white/70">{t.footer.tagline}</p>
           <ul className="flex flex-wrap gap-2" aria-label={t.footer.follow}>
             {settings.socials.map((s) => (
               <li key={s.platform}>
