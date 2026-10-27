@@ -12,6 +12,9 @@ import { SocialSection } from "@/components/sections/SocialSection";
 import { VisionBanner } from "@/components/sections/VisionBanner";
 import { ContactStrip } from "@/components/sections/ContactStrip";
 
+// "Upcoming" depends on today's date, so refresh at least hourly (content edits refresh instantly).
+export const revalidate = 3600;
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();

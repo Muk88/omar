@@ -66,5 +66,150 @@
     "speech": "Speech",
     "party": "UDA",
     "mombasa": "Mombasa"
+  },
+  "pages": {
+    "about": {
+      "eyebrow": "About",
+      "bioTitle": "Biography",
+      "journeyEyebrow": "Journey",
+      "journeyTitle": "From student leader to Secretary General",
+      "valuesEyebrow": "Values",
+      "valuesTitle": "What guides his work",
+      "storyEyebrow": "Personal story",
+      "storyTitle": "In his own words",
+      "factsTitle": "At a glance",
+      "downloadProfile": "Download profile (PDF)",
+      "profileSoon": "Profile PDF coming soon",
+      "facts": [
+        "Secretary General, United Democratic Alliance (since August 2024)",
+        "Former UDA Vice Chairman",
+        "Senator for Mombasa County (2013–2017)",
+        "Former Member of the East African Legislative Assembly",
+        "Lawyer and human rights advocate",
+        "Aspirant, Governor of Mombasa County (2027)"
+      ],
+      "bioHeading": "Who is Hassan Omar?"
+    },
+    "work": {
+      "eyebrow": "Track record",
+      "title": "Work and track record",
+      "intro": "The roles he has held and what was done in each. Every item is verified before publication.",
+      "all": "All roles",
+      "highlights": "Key achievements",
+      "roles": {
+        "student": "Student leadership",
+        "rights": "Law & human rights",
+        "senate": "Senate",
+        "eala": "EALA",
+        "uda": "UDA"
+      }
+    },
+    "projects": {
+      "eyebrow": "Projects",
+      "title": "Projects and initiatives",
+      "intro": "Initiatives he has led or supported, with their goals, locations and verified impact.",
+      "all": "All",
+      "empty": "No projects published yet.",
+      "goal": "Goal",
+      "location": "Location",
+      "status": "Status",
+      "category": "Category",
+      "impact": "Impact",
+      "gallery": "Gallery",
+      "back": "All projects",
+      "statuses": {
+        "planned": "Planned",
+        "ongoing": "Ongoing",
+        "completed": "Completed"
+      },
+      "categories": {
+        "youth": "Youth & jobs",
+        "education": "Education",
+        "health": "Health",
+        "rights": "Human rights & justice",
+        "community": "Community",
+        "legislation": "Legislation"
+      }
+    },
+    "vision": {
+      "eyebrow": "Vision for Mombasa",
+      "title": "A plan for Mombasa",
+      "intro": "The agenda for Mombasa County, pillar by pillar. Detailed plans are published as they are approved.",
+      "manifesto": "Download the manifesto (PDF)",
+      "manifestoSoon": "The manifesto will be published here.",
+      "pillarsNav": "Pillars",
+      "planPending": "The detailed plan for this pillar will be published soon."
+    },
+    "uda": {
+      "eyebrow": "UDA and the Party",
+      "title": "Secretary General, United Democratic Alliance",
+      "roleEyebrow": "His role",
+      "roleTitle": "Leading the party secretariat",
+      "agendaEyebrow": "Party agenda",
+      "agendaTitle": "What the party stands for",
+      "newsTitle": "Party news",
+      "eventsTitle": "Nationwide events",
+      "bannerTitle": "The United Democratic Alliance",
+      "bannerText": "Read about the party, its leadership and its programmes on the official UDA website.",
+      "noEvents": "No nationwide events scheduled."
+    },
+    "news": {
+      "eyebrow": "News and media",
+      "title": "News and updates",
+      "intro": "Press statements, speeches and updates from Hassan Omar and his office.",
+      "all": "All",
+      "empty": "No posts yet.",
+      "share": "Share",
+      "back": "All news",
+      "tags": "Tags",
+      "mediaCentre": "Media centre"
+    },
+    "media": {
+      "eyebrow": "Media centre",
+      "title": "Photos, videos and press",
+      "intro": "Official photos and videos, media coverage and the press kit for journalists.",
+      "photos": "Photos",
+      "videos": "Videos",
+      "inMedia": "In the media",
+      "pressKit": "Press kit",
+      "pressKitText": "Official photos, biography and logos for journalists.",
+      "download": "Download",
+      "pressKitSoon": "The press kit will be published here.",
+      "noPhotos": "No photos yet.",
+      "noVideos": "No videos yet.",
+      "noPress": "No media mentions yet.",
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "mediaContact": "Media inquiries"
+    },
+    "events": {
+      "eyebrow": "Events",
+      "title": "Events",
+      "intro": "Where to meet Hassan Omar: town halls, party events and public engagements.",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "list": "List",
+      "calendar": "Calendar",
+      "noUpcoming": "No upcoming events. Check back soon.",
+      "noPast": "No past events.",
+      "back": "All events",
+      "when": "When",
+      "where": "Where",
+      "map": "Open map",
+      "addToCalendar": "Add to calendar",
+      "scopes": {
+        "mombasa": "Mombasa",
+        "national": "UDA nationwide"
+      },
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month"
+    },
+    "breadcrumb": "Breadcrumb"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for has moved or no longer exists.",
+    "home": "Back to home"
   }
 }

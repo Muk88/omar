@@ -44,7 +44,8 @@ export function Navbar({ locale, items, labels }: Props) {
     };
   }, [open]);
 
-  const isActive = (path: string) => pathname.startsWith(`/${locale}${path}`);
+  const isActive = (path: string) =>
+    pathname.startsWith(`/${locale}${path}`) || (path === "/news" && pathname.startsWith(`/${locale}/media`));
 
   return (
     <>

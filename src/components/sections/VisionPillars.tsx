@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Txt } from "@/components/ui/Placeholder";
 
-const icons: Record<string, LucideIcon> = {
+export const pillarIcons: Record<string, LucideIcon> = {
   briefcase: Briefcase,
   anchor: Anchor,
   "heart-pulse": HeartPulse,
@@ -25,7 +25,7 @@ export function VisionPillars({ items, locale, t }: { items: VisionPillar[]; loc
         <SectionHeading eyebrow={t.home.visionEyebrow} title={t.home.visionTitle} intro={t.home.visionIntro} />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p, i) => {
-            const Icon = icons[p.icon] ?? Briefcase;
+            const Icon = pillarIcons[p.icon] ?? Briefcase;
             return (
               <Reveal as="li" key={p.slug} delay={(i % 3) * 0.08}>
                 <Link

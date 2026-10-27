@@ -66,5 +66,150 @@
     "speech": "Hotuba",
     "party": "UDA",
     "mombasa": "Mombasa"
+  },
+  "pages": {
+    "about": {
+      "eyebrow": "Kumhusu",
+      "bioTitle": "Wasifu",
+      "journeyEyebrow": "Safari",
+      "journeyTitle": "Kutoka kiongozi wa wanafunzi hadi Katibu Mkuu",
+      "valuesEyebrow": "Maadili",
+      "valuesTitle": "Kinachoongoza kazi yake",
+      "storyEyebrow": "Hadithi yake",
+      "storyTitle": "Kwa maneno yake mwenyewe",
+      "factsTitle": "Kwa muhtasari",
+      "downloadProfile": "Pakua wasifu (PDF)",
+      "profileSoon": "Wasifu wa PDF unakuja hivi karibuni",
+      "facts": [
+        "Katibu Mkuu, United Democratic Alliance (tangu Agosti 2024)",
+        "Aliyekuwa Naibu Mwenyekiti wa UDA",
+        "Seneta wa Kaunti ya Mombasa (2013–2017)",
+        "Aliyekuwa Mbunge wa Bunge la Afrika Mashariki",
+        "Wakili na mtetezi wa haki za binadamu",
+        "Mwaniaji, Gavana wa Kaunti ya Mombasa (2027)"
+      ],
+      "bioHeading": "Hassan Omar ni nani?"
+    },
+    "work": {
+      "eyebrow": "Rekodi ya kazi",
+      "title": "Kazi na rekodi",
+      "intro": "Nyadhifa alizoshikilia na yaliyofanyika katika kila moja. Kila taarifa huthibitishwa kabla ya kuchapishwa.",
+      "all": "Nyadhifa zote",
+      "highlights": "Mafanikio makuu",
+      "roles": {
+        "student": "Uongozi wa wanafunzi",
+        "rights": "Sheria na haki za binadamu",
+        "senate": "Seneti",
+        "eala": "EALA",
+        "uda": "UDA"
+      }
+    },
+    "projects": {
+      "eyebrow": "Miradi",
+      "title": "Miradi na mipango",
+      "intro": "Mipango aliyoongoza au kuunga mkono, pamoja na malengo, maeneo na matokeo yaliyothibitishwa.",
+      "all": "Yote",
+      "empty": "Hakuna miradi iliyochapishwa bado.",
+      "goal": "Lengo",
+      "location": "Eneo",
+      "status": "Hali",
+      "category": "Kategoria",
+      "impact": "Matokeo",
+      "gallery": "Picha",
+      "back": "Miradi yote",
+      "statuses": {
+        "planned": "Imepangwa",
+        "ongoing": "Inaendelea",
+        "completed": "Imekamilika"
+      },
+      "categories": {
+        "youth": "Vijana na ajira",
+        "education": "Elimu",
+        "health": "Afya",
+        "rights": "Haki za binadamu",
+        "community": "Jamii",
+        "legislation": "Sheria"
+      }
+    },
+    "vision": {
+      "eyebrow": "Maono kwa Mombasa",
+      "title": "Mpango kwa Mombasa",
+      "intro": "Ajenda ya Kaunti ya Mombasa, nguzo kwa nguzo. Mipango kamili huchapishwa inapoidhinishwa.",
+      "manifesto": "Pakua manifesto (PDF)",
+      "manifestoSoon": "Manifesto itachapishwa hapa.",
+      "pillarsNav": "Nguzo",
+      "planPending": "Mpango kamili wa nguzo hii utachapishwa hivi karibuni."
+    },
+    "uda": {
+      "eyebrow": "UDA na Chama",
+      "title": "Katibu Mkuu, United Democratic Alliance",
+      "roleEyebrow": "Wadhifa wake",
+      "roleTitle": "Kuongoza sekretarieti ya chama",
+      "agendaEyebrow": "Ajenda ya chama",
+      "agendaTitle": "Chama kinasimamia nini",
+      "newsTitle": "Habari za chama",
+      "eventsTitle": "Matukio ya kitaifa",
+      "bannerTitle": "United Democratic Alliance",
+      "bannerText": "Soma kuhusu chama, uongozi wake na programu zake kwenye tovuti rasmi ya UDA.",
+      "noEvents": "Hakuna matukio ya kitaifa yaliyopangwa."
+    },
+    "news": {
+      "eyebrow": "Habari na vyombo vya habari",
+      "title": "Habari na taarifa",
+      "intro": "Taarifa kwa vyombo vya habari, hotuba na habari kutoka kwa Hassan Omar na ofisi yake.",
+      "all": "Zote",
+      "empty": "Hakuna machapisho bado.",
+      "share": "Shiriki",
+      "back": "Habari zote",
+      "tags": "Lebo",
+      "mediaCentre": "Kituo cha habari"
+    },
+    "media": {
+      "eyebrow": "Kituo cha habari",
+      "title": "Picha, video na vyombo vya habari",
+      "intro": "Picha na video rasmi, habari kwenye vyombo vya habari na kifurushi cha wanahabari.",
+      "photos": "Picha",
+      "videos": "Video",
+      "inMedia": "Kwenye vyombo vya habari",
+      "pressKit": "Kifurushi cha wanahabari",
+      "pressKitText": "Picha rasmi, wasifu na nembo kwa wanahabari.",
+      "download": "Pakua",
+      "pressKitSoon": "Kifurushi cha wanahabari kitachapishwa hapa.",
+      "noPhotos": "Hakuna picha bado.",
+      "noVideos": "Hakuna video bado.",
+      "noPress": "Hakuna taarifa za vyombo vya habari bado.",
+      "close": "Funga",
+      "prev": "Iliyotangulia",
+      "next": "Inayofuata",
+      "mediaContact": "Maswali ya vyombo vya habari"
+    },
+    "events": {
+      "eyebrow": "Matukio",
+      "title": "Matukio",
+      "intro": "Mahali pa kukutana na Hassan Omar: mikutano ya umma, matukio ya chama na shughuli za umma.",
+      "upcoming": "Yajayo",
+      "past": "Yaliyopita",
+      "list": "Orodha",
+      "calendar": "Kalenda",
+      "noUpcoming": "Hakuna matukio yajayo. Rudi baadaye.",
+      "noPast": "Hakuna matukio yaliyopita.",
+      "back": "Matukio yote",
+      "when": "Lini",
+      "where": "Wapi",
+      "map": "Fungua ramani",
+      "addToCalendar": "Ongeza kwenye kalenda",
+      "scopes": {
+        "mombasa": "Mombasa",
+        "national": "UDA kitaifa"
+      },
+      "prevMonth": "Mwezi uliopita",
+      "nextMonth": "Mwezi ujao"
+    },
+    "breadcrumb": "Njia"
+  },
+  "notFound": {
+    "title": "Ukurasa haupatikani",
+    "text": "Ukurasa unaoutafuta umehamishwa au haupo tena.",
+    "home": "Rudi mwanzo"
   }
 }
