@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "work": "Track Record",
+    "projects": "Projects",
+    "vision": "Vision",
+    "uda": "UDA",
+    "news": "News & Media",
+    "events": "Events",
+    "contact": "Contact Us",
+    "menu": "Menu",
+    "close": "Close menu",
+    "skip": "Skip to main content",
+    "language": "Language"
+  },
+  "cta": {
+    "learnMore": "Learn More",
+    "contact": "Contact Us"
+  },
+  "home": {
+    "aboutEyebrow": "About Hassan Omar",
+    "numbersEyebrow": "At a glance",
+    "numbersTitle": "A record of public service",
+    "visionEyebrow": "Vision for Mombasa",
+    "visionTitle": "The pillars of the plan",
+    "visionIntro": "The priority areas for Mombasa County. Detailed plans for each pillar are published on the Vision page.",
+    "newsEyebrow": "Latest",
+    "newsTitle": "News and updates",
+    "allNews": "All news",
+    "eventsEyebrow": "Diary",
+    "eventsTitle": "Upcoming events",
+    "allEvents": "All events",
+    "videoEyebrow": "Watch",
+    "videoTitle": "Featured video",
+    "playVideo": "Play video",
+    "noVideo": "Add a featured YouTube video in the admin panel.",
+    "socialEyebrow": "Follow",
+    "socialTitle": "Stay connected",
+    "socialIntro": "Follow the official accounts for daily updates.",
+    "bannerTitle": "Learn more about his vision for Mombasa",
+    "bannerText": "Read the agenda pillar by pillar and download the manifesto.",
+    "contactTitle": "Have a question or a media request?",
+    "contactText": "Reach the office directly. We read every message."
+  },
+  "footer": {
+    "explore": "Explore",
+    "contact": "Contact",
+    "follow": "Follow",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "cookies": "Cookie Notice",
+    "rights": "All rights reserved."
+  },
+  "common": {
+    "whatsapp": "Chat on WhatsApp",
+    "readMore": "Read more",
+    "dateTbc": "Date to be confirmed"
+  }
+}

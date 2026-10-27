@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Mwanzo",
+    "about": "Kumhusu",
+    "work": "Rekodi ya Kazi",
+    "projects": "Miradi",
+    "vision": "Maono",
+    "uda": "UDA",
+    "news": "Habari na Vyombo vya Habari",
+    "events": "Matukio",
+    "contact": "Wasiliana Nasi",
+    "menu": "Menyu",
+    "close": "Funga menyu",
+    "skip": "Ruka hadi maudhui makuu",
+    "language": "Lugha"
+  },
+  "cta": {
+    "learnMore": "Jifunze Zaidi",
+    "contact": "Wasiliana Nasi"
+  },
+  "home": {
+    "aboutEyebrow": "Kumhusu Hassan Omar",
+    "numbersEyebrow": "Kwa muhtasari",
+    "numbersTitle": "Rekodi ya utumishi wa umma",
+    "visionEyebrow": "Maono kwa Mombasa",
+    "visionTitle": "Nguzo za mpango",
+    "visionIntro": "Maeneo ya kipaumbele kwa Kaunti ya Mombasa. Mipango kamili ya kila nguzo inapatikana kwenye ukurasa wa Maono.",
+    "newsEyebrow": "Mpya",
+    "newsTitle": "Habari na taarifa",
+    "allNews": "Habari zote",
+    "eventsEyebrow": "Ratiba",
+    "eventsTitle": "Matukio yajayo",
+    "allEvents": "Matukio yote",
+    "videoEyebrow": "Tazama",
+    "videoTitle": "Video maalum",
+    "playVideo": "Cheza video",
+    "noVideo": "Ongeza video ya YouTube kwenye paneli ya usimamizi.",
+    "socialEyebrow": "Fuatilia",
+    "socialTitle": "Endelea kuwasiliana",
+    "socialIntro": "Fuatilia akaunti rasmi kwa taarifa za kila siku.",
+    "bannerTitle": "Jifunze zaidi kuhusu maono yake kwa Mombasa",
+    "bannerText": "Soma ajenda nguzo kwa nguzo na upakue manifesto.",
+    "contactTitle": "Una swali au ombi la vyombo vya habari?",
+    "contactText": "Wasiliana na ofisi moja kwa moja. Tunasoma kila ujumbe."
+  },
+  "footer": {
+    "explore": "Gundua",
+    "contact": "Mawasiliano",
+    "follow": "Fuatilia",
+    "legal": "Kisheria",
+    "privacy": "Sera ya Faragha",
+    "terms": "Masharti ya Matumizi",
+    "cookies": "Taarifa ya Vidakuzi",
+    "rights": "Haki zote zimehifadhiwa."
+  },
+  "common": {
+    "whatsapp": "Ongea kwenye WhatsApp",
+    "readMore": "Soma zaidi",
+    "dateTbc": "Tarehe itathibitishwa"
+  }
+}
