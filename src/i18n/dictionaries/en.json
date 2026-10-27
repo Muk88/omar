@@ -59,5 +59,12 @@
     "whatsapp": "Chat on WhatsApp",
     "readMore": "Read more",
     "dateTbc": "Date to be confirmed"
+  },
+  "categories": {
+    "news": "News",
+    "press-statement": "Press statement",
+    "speech": "Speech",
+    "party": "UDA",
+    "mombasa": "Mombasa"
   }
 }

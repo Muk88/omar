@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 type Props = {
   data: HeroData;
   nextEvent?: EventItem;
-  videoThumb: ImageRef;
+  videoThumb?: ImageRef;
   locale: string;
   t: Dictionary;
 };
@@ -41,14 +41,18 @@ function YearMark({ className }: { className?: string }) {
   );
 }
 
-function VideoCard({ image, t, className }: { image: ImageRef; t: Dictionary; className?: string }) {
+function VideoCard({ image, t, className }: { image?: ImageRef; t: Dictionary; className?: string }) {
   return (
     <Link
       href="#featured-video"
       className={cn("group flex items-center gap-4 rounded-2xl bg-white p-2.5 pr-5 shadow-soft ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lift", className)}
     >
       <span className="relative block aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl">
-        <Image src={image.src} alt="" fill sizes="112px" className="object-cover transition duration-500 group-hover:scale-105" />
+        {image ? (
+          <Image src={image.src} alt="" fill sizes="112px" className="object-cover transition duration-500 group-hover:scale-105" />
+        ) : (
+          <span className="absolute inset-0 bg-[linear-gradient(135deg,var(--brand-green),var(--brand-deep))]" />
+        )}
         <span className="absolute inset-0 grid place-items-center bg-ink/25">
           <span className="grid size-10 place-items-center rounded-full bg-amber text-ink shadow-lift transition group-hover:scale-110">
             <Play aria-hidden className="ml-0.5 size-4 fill-current" />
@@ -79,7 +83,7 @@ function EventCard({ event, locale, t, className }: { event?: EventItem; locale:
           {date}
         </span>
       </span>
-      <span className="mt-4 block font-display text-lg leading-snug font-bold">
+      <span className="mt-4 line-clamp-1 block font-display text-lg leading-snug font-bold">
         <Txt>{event?.title ?? t.home.eventsTitle}</Txt>
       </span>
       {event && (
@@ -153,17 +157,18 @@ export function Hero({ data, nextEvent, videoThumb, locale, t }: Props) {
       </div>
 
       {/* Visual layer: giant name behind, portrait, outlined name in front */}
-      <div className="relative mt-4 h-[460px] sm:h-[600px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
-        <h1 className="absolute inset-x-0 bottom-[5%] z-30 text-center leading-[0.82] whitespace-nowrap text-brand lg:bottom-[22%] lg:z-0" style={{ fontFamily: "var(--font-anton)" }}>
+      <div className="relative mt-4 h-[360px] min-[480px]:h-[440px] sm:h-[560px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
+        <h1 className="absolute inset-x-0 bottom-[20%] z-0 text-center leading-[0.82] whitespace-nowrap text-brand lg:bottom-[22%]" style={{ fontFamily: "var(--font-anton)" }}>
           <span className="sr-only">{data.name}</span>
-          <span aria-hidden className="text-[15vw] lg:text-[min(14vw,13.5rem)]">
+          <span aria-hidden className="text-[17.5vw] sm:text-[16vw] lg:text-[min(14vw,13.5rem)]">
             {display[0]}
           </span>{" "}
-          <span aria-hidden className="text-[15vw] lg:text-[min(14vw,13.5rem)]">
+          <span aria-hidden className="text-[17.5vw] sm:text-[16vw] lg:text-[min(14vw,13.5rem)]">
             {display.slice(1).join(" ")}
           </span>
         </h1>
 
+        {data.portrait && (
         <Image
           src={data.portrait.src}
           alt={data.portrait.alt}
@@ -171,20 +176,25 @@ export function Hero({ data, nextEvent, videoThumb, locale, t }: Props) {
           height={data.portrait.height}
           preload
           sizes="(min-width: 1024px) 720px, 95vw"
-          className="absolute bottom-0 left-1/2 z-10 h-[92%] w-auto max-w-none -translate-x-[46%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(2_61_16/0.25)] lg:h-[92%]"
+          className="absolute bottom-0 left-1/2 z-10 h-[80%] w-auto sm:h-[80%] max-w-none -translate-x-[46%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(2_61_16/0.25)] lg:h-[92%]"
         />
+        )}
 
-        {/* Desktop: outlined copy of the name over the portrait keeps it readable across his chest */}
+        {/* Outlined copy of the name over the portrait keeps it readable across his chest */}
         <p
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-[20%] z-20 hidden text-center leading-[0.82] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(0_128_0/0.55)] lg:bottom-[22%] lg:block lg:[-webkit-text-stroke-width:1.5px]"
+          className="pointer-events-none absolute inset-x-0 bottom-[20%] z-20 text-center leading-[0.82] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(0_128_0/0.55)] lg:bottom-[22%] lg:[-webkit-text-stroke-width:1.5px]"
           style={{ fontFamily: "var(--font-anton)" }}
         >
-          <span className="text-[15vw] lg:text-[min(14vw,13.5rem)]">{display[0]}</span>{" "}
-          <span className="text-[15vw] lg:text-[min(14vw,13.5rem)]">{display.slice(1).join(" ")}</span>
+          <span className="text-[17.5vw] sm:text-[16vw] lg:text-[min(14vw,13.5rem)]">{display[0]}</span>{" "}
+          <span className="text-[17.5vw] sm:text-[16vw] lg:text-[min(14vw,13.5rem)]">{display.slice(1).join(" ")}</span>
         </p>
 
-        <div aria-hidden className="absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#f4f8f3] via-[#f4f8f3]/70 to-transparent lg:h-24 lg:via-transparent" />
+        <div className="absolute top-0 right-4 z-0 text-right sm:right-6 lg:hidden">
+          <YearMark className="ml-auto w-24 sm:w-36" />
+          <p className="mt-1 text-[10px] font-bold tracking-[0.16em] text-ink uppercase sm:text-xs">{t.home.electionCaption}</p>
+        </div>
+        <div aria-hidden className="absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#f4f8f3] to-transparent lg:h-24" />
       </div>
 
       {/* Mobile / tablet cards */}

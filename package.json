@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "payload": "payload",
+    "cms:generate": "curl -fsS http://localhost:3000/admin-dev-tools",
+    "cms:seed": "curl -fsS 'http://localhost:3000/admin-dev-tools?seed=1'"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.92.1",

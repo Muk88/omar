@@ -11,11 +11,11 @@ export function KeyNumbers({ items, t }: { items: KeyNumber[]; t: Dictionary }) 
       <div aria-hidden className="absolute -right-24 -bottom-24 size-80 rotate-12 rounded-[3rem] border-[10px] border-amber/20" />
       <div className="container-site relative">
         <SectionHeading eyebrow={t.home.numbersEyebrow} title={t.home.numbersTitle} tone="dark" />
-        <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
           {items.map((n, i) => (
-            <Reveal as="li" key={n.label} delay={i * 0.08} className="bg-brand-deep p-6 sm:p-8">
+            <Reveal as="li" key={n.label + i} delay={i * 0.08} className="bg-brand-deep p-6 sm:p-8">
               <p className="font-display text-4xl font-extrabold text-amber sm:text-5xl">
-                {n.placeholder ? <span className="text-white/50">—</span> : <Counter value={n.value} prefix={n.prefix} suffix={n.suffix} />}
+                <Counter value={n.value} prefix={n.prefix} suffix={n.suffix} />
               </p>
               <p className="mt-3 text-sm text-white/85 sm:text-base">
                 <Txt>{n.label}</Txt>

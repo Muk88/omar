@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { getHomeContent, getSiteSettings } from "@/lib/content";
+import { getEvents, getHomeContent, getPillars, getPosts, getSiteSettings } from "@/lib/content";
 import { Hero } from "@/components/sections/Hero";
 import { AboutStrip } from "@/components/sections/AboutStrip";
 import { KeyNumbers } from "@/components/sections/KeyNumbers";
@@ -15,16 +15,23 @@ import { ContactStrip } from "@/components/sections/ContactStrip";
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
-  const [t, home, settings] = await Promise.all([getDictionary(locale), getHomeContent(locale), getSiteSettings(locale)]);
+  const [t, home, settings, posts, events, pillars] = await Promise.all([
+    getDictionary(locale),
+    getHomeContent(locale),
+    getSiteSettings(locale),
+    getPosts(locale, { featured: true, limit: 3 }),
+    getEvents(locale, "upcoming", 3),
+    getPillars(locale, true),
+  ]);
 
   return (
     <>
-      <Hero data={home.hero} nextEvent={home.events[0]} videoThumb={home.videoThumb} locale={locale} t={t} />
+      <Hero data={home.hero} nextEvent={events[0]} videoThumb={home.videoThumb} locale={locale} t={t} />
       <AboutStrip data={home.about} locale={locale} t={t} />
       <KeyNumbers items={home.keyNumbers} t={t} />
-      <VisionPillars items={home.pillars} locale={locale} t={t} />
-      <LatestNews items={home.news} locale={locale} t={t} />
-      <EventsAndVideo events={home.events} video={home.featuredVideo} locale={locale} t={t} />
+      <VisionPillars items={pillars} locale={locale} t={t} />
+      <LatestNews items={posts} locale={locale} t={t} />
+      <EventsAndVideo events={events} video={home.featuredVideo} locale={locale} t={t} />
       <SocialSection items={settings.socials} t={t} />
       <VisionBanner locale={locale} t={t} />
       <ContactStrip locale={locale} t={t} />

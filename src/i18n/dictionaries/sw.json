@@ -59,5 +59,12 @@
     "whatsapp": "Ongea kwenye WhatsApp",
     "readMore": "Soma zaidi",
     "dateTbc": "Tarehe itathibitishwa"
+  },
+  "categories": {
+    "news": "Habari",
+    "press-statement": "Taarifa kwa vyombo vya habari",
+    "speech": "Hotuba",
+    "party": "UDA",
+    "mombasa": "Mombasa"
   }
 }

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { CalendarDays, MapPin, Play } from "lucide-react";
-import type { HomeContent } from "@/lib/types";
+import type { EventItem, HomeContent } from "@/lib/types";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { LiteYouTube } from "@/components/media/LiteYouTube";
 import { Txt } from "@/components/ui/Placeholder";
 
-type Props = { events: HomeContent["events"]; video: HomeContent["featuredVideo"]; locale: string; t: Dictionary };
+type Props = { events: EventItem[]; video: HomeContent["featuredVideo"]; locale: string; t: Dictionary };
 
 export function EventsAndVideo({ events, video, locale, t }: Props) {
   return (

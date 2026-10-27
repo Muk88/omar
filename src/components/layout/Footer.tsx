@@ -51,24 +51,26 @@ export function Footer({ locale, t, settings }: Props) {
         <div>
           <h2 className="mb-4 text-sm font-bold tracking-widest text-amber uppercase">{t.footer.contact}</h2>
           <ul className="space-y-3 text-sm text-white/80">
-            <li className="flex gap-3">
-              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
-              <span>
-                <Txt>{settings.address}</Txt>
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
-              <span>
-                <Txt>{settings.phone}</Txt>
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
-              <span>
-                <Txt>{settings.email}</Txt>
-              </span>
-            </li>
+            {[
+              { Icon: MapPin, value: settings.address },
+              { Icon: Phone, value: settings.phone, href: `tel:${settings.phone.replace(/\s/g, "")}` },
+              { Icon: Mail, value: settings.email, href: `mailto:${settings.email}` },
+            ]
+              .filter((c) => c.value)
+              .map(({ Icon, value, href }) => (
+                <li key={value} className="flex gap-3">
+                  <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-amber" />
+                  {href && !value.startsWith("[") ? (
+                    <a href={href} className="hover:text-amber">
+                      {value}
+                    </a>
+                  ) : (
+                    <span>
+                      <Txt>{value}</Txt>
+                    </span>
+                  )}
+                </li>
+              ))}
           </ul>
         </div>
 
