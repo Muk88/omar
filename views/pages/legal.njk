@@ -1,0 +1,11 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as ui with context %}
+{% block content %}
+  {{ ui.pageHeader(t.pages.legal.eyebrow, t.footer[legalKey], (t.pages.legal.lastUpdated ~ ": " ~ (legal.lastUpdated | date(locale))) if legal.lastUpdated else "", null, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.footer[legalKey] }]) }}
+  <section class="py-14 sm:py-20">
+    <div class="container-site max-w-3xl">
+      {% if legal[legalKey] | hasText %}<div class="prose-site">{{ legal[legalKey] | rich }}</div>
+      {% else %}<p class="text-muted">{{ t.pages.legal.pending }}</p>{% endif %}
+    </div>
+  </section>
+{% endblock %}

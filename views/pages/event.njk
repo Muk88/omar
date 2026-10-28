@@ -1,0 +1,31 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as ui with context %}
+{% set p = t.pages.events %}
+{% block content %}
+  {{ ui.pageHeader(p.scopes[event.scope], event.title, event.summary, event.image, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.events, href: "/" ~ locale ~ "/events" }, { label: event.title }]) }}
+  <section class="py-14 sm:py-20">
+    <div class="container-site grid gap-12 lg:grid-cols-12">
+      <aside class="space-y-4 lg:col-span-4">
+        <div class="rounded-card bg-ink p-6 text-white shadow-lift">
+          <ul class="space-y-5">
+            <li class="flex gap-3">{{ icon("clock", "mt-0.5 size-5 shrink-0 text-amber") }}
+              <div><p class="text-xs font-bold tracking-[0.15em] text-amber uppercase">{{ p.when }}</p>
+              <p class="mt-1 font-semibold"><time datetime="{{ event.date }}">{{ event.date | date(locale, { dateStyle: "full", timeStyle: "short" }) }}</time></p></div></li>
+            <li class="flex gap-3">{{ icon("map-pin", "mt-0.5 size-5 shrink-0 text-amber") }}
+              <div><p class="text-xs font-bold tracking-[0.15em] text-amber uppercase">{{ p.where }}</p><p class="mt-1 font-semibold">{{ event.location | ph }}</p></div></li>
+          </ul>
+          <div class="mt-6 flex flex-col gap-3">
+            <a href="/{{ locale }}/events/{{ event.slug }}/calendar.ics" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-amber px-5 font-display text-sm font-bold text-ink hover:bg-amber-dark">{{ icon("calendar-plus", "size-4") }} {{ p.addToCalendar }}</a>
+            {% if event.mapUrl %}<a href="{{ event.mapUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-white/70 px-5 font-display text-sm font-bold hover:bg-white hover:text-ink">{{ icon("external-link", "size-4") }} {{ p.map }}</a>{% endif %}
+          </div>
+        </div>
+      </aside>
+      <div class="lg:col-span-8">
+        <div class="prose-site">{{ event.description | rich }}</div>
+        <div class="mt-10 border-t border-line pt-6">{{ ui.shareLinks(siteUrl ~ "/" ~ locale ~ "/events/" ~ event.slug, event.title) }}</div>
+        <a href="/{{ locale }}/events" class="mt-8 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">{{ icon("arrow-left", "size-4") }} {{ p.back }}</a>
+      </div>
+    </div>
+  </section>
+  {% include "partials/contact-strip.njk" %}
+{% endblock %}

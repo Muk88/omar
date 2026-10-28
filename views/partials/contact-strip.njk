@@ -1,0 +1,12 @@
+<section class="border-t border-line bg-tint">
+  <div class="container-site flex flex-col items-start gap-6 py-12 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-start gap-4">
+      <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-white">{{ icon("message-square", "size-6") }}</span>
+      <div>
+        <h2 class="text-2xl font-extrabold text-ink">{{ t.home.contactTitle }}</h2>
+        <p class="mt-1 text-muted">{{ t.home.contactText }}</p>
+      </div>
+    </div>
+    {{ ui.btn("/" ~ locale ~ "/contact", t.cta.contact, size="lg", cls="w-full sm:w-auto") }}
+  </div>
+</section>

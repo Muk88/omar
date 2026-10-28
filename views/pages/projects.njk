@@ -1,0 +1,21 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as ui with context %}
+{% set p = t.pages.projects %}
+{% block content %}
+  {{ ui.pageHeader(p.eyebrow, p.title, p.intro, null, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.projects }]) }}
+  <section class="py-14 sm:py-20">
+    <div class="container-site">
+      {% set catFilters = [] %}{% for key, label in p.categories %}{% set catFilters = (catFilters.push({ value: key, label: label }), catFilters) %}{% endfor %}
+      {{ ui.filterChips("projects", catFilters, p.all, p.category) }}
+      {% if projects.length %}
+        <h2 class="sr-only">{{ p.title }}</h2>
+        <ul data-filter-list="projects" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {% for project in projects %}<li data-tags="{{ project.category }}">{{ ui.projectCard(project) }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p class="mt-8 text-muted">{{ p.empty }}</p>
+      {% endif %}
+    </div>
+  </section>
+  {% include "partials/contact-strip.njk" %}
+{% endblock %}

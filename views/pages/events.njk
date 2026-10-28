@@ -1,0 +1,51 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as ui with context %}
+{% set p = t.pages.events %}
+{% block content %}
+  {{ ui.pageHeader(p.eyebrow, p.title, p.intro, null, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.events }]) }}
+  <section class="py-14 sm:py-20">
+    <div data-events class="container-site max-w-5xl">
+      {% set toggle = "inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors" %}
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div data-events-tabs role="tablist" class="inline-flex rounded-full border border-line bg-white p-1">
+          {% for k in ["upcoming", "past"] %}
+            <button type="button" role="tab" data-events-tab="{{ k }}" aria-selected="{{ 'true' if k == 'upcoming' else 'false' }}"
+              class="{{ toggle }} text-ink hover:text-brand aria-selected:bg-brand aria-selected:text-white">{{ p[k] }} <span class="text-xs">({{ upcoming.length if k == "upcoming" else past.length }})</span></button>
+          {% endfor %}
+        </div>
+        <div class="inline-flex rounded-full border border-line bg-white p-1">
+          <button type="button" data-events-view="list" aria-pressed="true" class="{{ toggle }} text-ink aria-pressed:bg-ink aria-pressed:text-white">{{ icon("list", "size-4") }} {{ p.list }}</button>
+          <button type="button" data-events-view="calendar" aria-pressed="false" class="{{ toggle }} text-ink aria-pressed:bg-ink aria-pressed:text-white">{{ icon("calendar-days", "size-4") }} {{ p.calendar }}</button>
+        </div>
+      </div>
+
+      <div data-events-list>
+        {% for k in ["upcoming", "past"] %}
+          {% set list = upcoming if k == "upcoming" else past %}
+          <div data-events-panel="{{ k }}">
+            <h2 data-events-heading class="mt-10 font-display text-xl font-bold text-ink">{{ p[k] }}</h2>
+            {% if list.length %}
+              <ul class="mt-8 space-y-4">{% for e in list %}<li>{{ ui.eventRow(e, k == "past") }}</li>{% endfor %}</ul>
+            {% else %}
+              <p class="mt-10 rounded-card border border-dashed border-line p-10 text-center text-muted">{{ p.noUpcoming if k == "upcoming" else p.noPast }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div data-events-calendar hidden class="mt-8">
+        <div class="mb-6 flex items-center gap-2">
+          <button type="button" data-cal-prev aria-label="{{ p.prevMonth }}" class="grid size-10 place-items-center rounded-full border border-line bg-white hover:border-brand hover:text-brand">{{ icon("chevron-left") }}</button>
+          <h2 data-cal-title aria-live="polite" class="min-w-44 text-center font-display text-xl font-bold text-ink"></h2>
+          <button type="button" data-cal-next aria-label="{{ p.nextMonth }}" class="grid size-10 place-items-center rounded-full border border-line bg-white hover:border-brand hover:text-brand">{{ icon("chevron-right") }}</button>
+        </div>
+        <div data-cal-grid class="grid grid-cols-7 gap-px overflow-hidden rounded-card border border-line bg-line text-sm"></div>
+        <ul data-cal-list class="mt-6 space-y-3 sm:hidden"></ul>
+      </div>
+      {% set calEvents = [] %}
+      {% for e in upcoming.concat(past) %}{% set calEvents = (calEvents.push({ title: e.title, date: e.date, url: "/" ~ locale ~ "/events/" ~ e.slug, when: e.date | date(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }), calEvents) %}{% endfor %}
+      <script type="application/json" id="events-data">{{ { locale: locale, initialMonth: initialMonth, events: calEvents, labels: { noEvents: p.noUpcoming } } | jsonScript }}</script>
+    </div>
+  </section>
+  {% include "partials/contact-strip.njk" %}
+{% endblock %}

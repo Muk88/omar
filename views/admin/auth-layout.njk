@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Sign in{% endblock %} · Hassan Omar website</title>
+  <link rel="stylesheet" href="{{ asset('/css/site.css') }}">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body class="grid min-h-svh place-items-center bg-[#f4f8f3] p-4">
+  <main class="w-full max-w-md rounded-card border border-line bg-white p-6 shadow-soft sm:p-10">
+    <div class="mb-6 flex items-center gap-3">
+      <span class="inline-flex size-12 items-center justify-center rounded-xl bg-brand font-display text-xl font-extrabold text-white">H<span class="text-amber">O</span></span>
+      <span class="leading-tight"><strong class="block font-display text-lg">Hassan Omar</strong><span class="text-xs font-bold tracking-[0.15em] text-brand">WEBSITE ADMIN</span></span>
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends "admin/layout.njk" %}
+{% block title %}{{ schema.label }}{% endblock %}
+{% block content %}
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h1 class="font-display text-3xl font-extrabold">{{ schema.label }}</h1>
+    <a href="/admin/c/{{ key }}/new" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 font-bold text-white hover:bg-brand-dark">{{ icon("plus", "size-4") }} Add {{ schema.singular | lower }}</a>
+  </div>
+  <form method="get" class="mt-6 flex gap-2"><label class="sr-only" for="q">Search</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Search…" class="min-h-11 w-full max-w-sm rounded-xl border border-line bg-white px-4">
+    <button class="min-h-11 rounded-xl border border-line bg-white px-4 font-semibold">{{ icon("search", "size-4") }}<span class="sr-only">Search</span></button></form>
+  <div class="mt-6 overflow-x-auto rounded-card border border-line bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-line bg-tint/60 text-xs tracking-wider text-muted uppercase"><tr>
+        {% for col in schema.columns %}<th scope="col" class="px-4 py-3 font-bold">{{ col | replace("publishAt", "publish date") | replace("startDate", "date") }}</th>{% endfor %}
+      </tr></thead>
+      <tbody class="divide-y divide-line">
+        {% for d in items %}
+          <tr class="hover:bg-tint/40">
+            {% for col in schema.columns %}
+              <td class="px-4 py-3">
+                {% set val = d[col] %}
+                {% if loop.first %}<a href="/admin/c/{{ key }}/{{ d.id }}" class="font-semibold text-brand-dark underline-offset-2 hover:underline">{{ tr(val, "en") or "(untitled)" }}</a>
+                {% elif col == "status" %}
+                  {% if val != "published" %}<span class="rounded-full bg-ink px-2 py-0.5 text-xs font-bold text-white">Draft</span>
+                  {% elif d.publishAt and d.publishAt > now %}<span class="rounded-full bg-amber px-2 py-0.5 text-xs font-bold">Scheduled</span>
+                  {% else %}<span class="rounded-full bg-tint px-2 py-0.5 text-xs font-bold text-brand">Published</span>{% endif %}
+                {% elif col == "publishAt" or col == "startDate" %}{{ (val | date("en", { dateStyle: "medium", timeStyle: "short" })) if val else "—" }}
+                {% elif col == "featured" %}{{ "Yes" if val else "—" }}
+                {% else %}{{ tr(val, "en") }}{% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% else %}
+          <tr><td colspan="{{ schema.columns.length }}" class="px-4 py-8 text-center text-muted">Nothing here yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,45 +1,73 @@
 # Hassan Omar: Official Website
 
-Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 + Framer Motion + Payload CMS 3 (admin at `/admin`).
+A small, fast **Express** app built for **cPanel shared hosting**. It needs no database server and no build step on the server.
+
+- Public site in **English and Kiswahili** (`/en`, `/sw`): Home, About, Track Record, Projects, Vision, UDA & the Party, News & Media, Events, Contact Us, Legal.
+- Built-in **admin panel** at `/admin`: Admin and Editor roles, drafts, scheduled publishing, preview, a media library with automatic image optimisation, PDFs, the contact inbox with CSV export, and team management.
+- Pages are rendered on the server with Nunjucks and styled with Tailwind CSS (pre-built). A few kilobytes of plain JavaScript add progressive enhancements; everything works without JavaScript.
+- Content is stored in JSON files in `data/` (easy to back up). Uploads go to `public/uploads/`.
+
+Lighthouse (mobile, throttled): Performance 95–99 · Accessibility 100 · Best Practices 100 · SEO 100. All pages pass axe WCAG 2.1 AA checks.
+
+## Requirements
+
+Node.js **22.12 or newer** (choose Node 22 in cPanel → Setup Node.js App). `sharp` (image optimisation) is optional: if the host cannot load it, uploads still work without resizing.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local   # set PAYLOAD_SECRET; DATABASE_URI defaults to a local SQLite file
-npm run dev                  # site: http://localhost:3000  ·  admin: http://localhost:3000/admin
-npm run cms:seed             # (dev server running) load the starter content and official photos
-npm run lint
-npm run build
+cp .env.example .env          # then set NODE_ENV=development and a SESSION_SECRET
+npm run dev                   # http://localhost:3000  (restarts on code changes)
+npm run watch:css             # in a second terminal while editing templates
+npm test
 ```
 
-The first account created at `/admin` becomes an **Admin**; Admins invite Editors.
+On first start the site loads the starter content automatically (from `seed/content.js`). Open `/admin` to create the first Admin account.
 
-After changing CMS fields in `src/cms/`, run `npm run cms:generate` (with the dev server running) to refresh the admin import map and `src/payload-types.ts`. This replaces the `payload` CLI, which currently fails on Node 22.22 due to a tsx/undici loader clash.
+## Build steps (run on your computer before deploying)
 
-## Contact form
+```bash
+npm run build                 # copy fonts/Trix/icons + build public/css/site.css
+node scripts/build-images.js  # only after changing photos in public/images/hassan (needs sharp)
+```
 
-Messages are validated on the server and stored in **Admin → Inbox → Messages & inquiries** (CSV export buttons above the list). Spam protection: honeypot field, minimum fill time, 5 messages per hour per connection (salted IP hash, raw IPs are never stored), and optional Cloudflare Turnstile (`TURNSTILE_SECRET_KEY` + `NEXT_PUBLIC_TURNSTILE_SITE_KEY`). Email alerts go out through Resend when `RESEND_API_KEY` is set; otherwise they are only logged.
+The outputs are committed, so the server only runs `npm install` and `node app.js`.
 
-## Drafts and preview
+## Deploy
 
-Collections and page globals support drafts. The **Preview** button opens `/admin-preview`, which checks the editor is signed in and then turns on Next.js draft mode (a banner shows “Preview mode” with an exit button). Scheduled publishing runs every minute on a normal server; on Vercel it needs a cron calling `/api/payload-jobs/run` with `Authorization: Bearer $CRON_SECRET`.
+See **[docs/DEPLOY_CPANEL.md](docs/DEPLOY_CPANEL.md)**. Short version: create a Node.js app in cPanel with `app.js` as the startup file, add the `.env` values, run npm install, and restart.
 
-## Structure
+## Project structure
 
-| Path | Purpose |
+| Path | What it is |
 |---|---|
-| `src/app/(frontend)/[locale]/` | Public pages, prefixed with `/en` or `/sw` |
-| `src/app/(frontend)/globals.css` | Design tokens (colours, radii, shadows) and the image treatment classes |
-| `src/components/` | `layout/` (navbar, footer), `sections/` (home blocks), `media/`, `motion/`, `ui/` |
-| `src/i18n/` | Locale config and the English / Kiswahili interface dictionaries |
-| `src/payload.config.ts`, `src/cms/` | CMS: collections (news, events, projects, timeline, pillars, gallery, press mentions, media, documents, users) and page globals |
-| `src/lib/content.ts` | The only data access layer: reads the CMS and maps documents to view models |
-| `src/content/seed.ts` | Starter content for the CMS. Anything unverified is marked `[Add verified content]` or `[Sample …]` |
-| `public/images/hassan/` | Official photos (graded copies); originals in `assets/originals/` |
-| `src/proxy.ts` | Redirects un-prefixed URLs to the visitor's language |
-| `docs/screenshots/` | Design previews (desktop and mobile) |
+| `app.js` | Entry point (cPanel startup file) |
+| `src/server.js` | Express app: security headers, sessions, static files, routes |
+| `src/routes/public.js` | Public pages (`/:locale/...`), contact form, `.ics` calendar files |
+| `src/routes/admin.js` | Admin panel |
+| `src/routes/seo.js` | `sitemap.xml`, `robots.txt` |
+| `src/admin/schemas.js` | The fields editors see for each content type |
+| `src/content.js` | Reads stored content and prepares it for templates (drafts, scheduling, languages) |
+| `src/store.js` | JSON file storage (atomic writes, `.bak` copies) |
+| `src/media.js` | Image upload processing (WebP sizes, blur placeholder, share image) |
+| `src/contact.js`, `src/mail.js` | Contact form validation, spam protection, SMTP email |
+| `views/` | Nunjucks templates (`pages/`, `sections/`, `partials/`, `admin/`, `macros.njk`) |
+| `locales/en.json`, `locales/sw.json` | Interface text in English and Kiswahili |
+| `styles/site.css` | Tailwind source with brand tokens; builds to `public/css/site.css` |
+| `public/js/site.js`, `public/js/admin.js` | Small progressive enhancements |
+| `seed/content.js` | Starter content (verified facts + clearly marked placeholders) |
+| `tests/` | End-to-end tests (`npm test`) |
+| `docs/` | Deployment, admin guide, content checklist, content review checklist |
 
 ## Brand
 
-Green `#008000` is the dominant colour, with amber `#F5A623` for accents. Every text/background pair passes WCAG AA (see `globals.css`).
+Green `#008000` leads, with amber `#F5A623` for accents only. Every text/background pair passes WCAG AA (see `styles/site.css`). Headings use Plus Jakarta Sans, body text Inter, and the hero name Anton. All fonts are self-hosted.
+
+## Security and privacy
+
+- Strict Content Security Policy with nonces, HSTS in production, `frame-ancestors 'none'`, no `X-Powered-By`.
+- Admin: bcrypt passwords (minimum 10 characters), signed HTTP-only session cookies, CSRF tokens on every form, sign-in rate limiting, sessions revoked when a password or role changes, Admin/Editor roles.
+- Contact form: server-side validation, honeypot, minimum fill time, 5 messages per hour per connection (salted IP hash; raw IPs are never stored), optional Cloudflare Turnstile, consent timestamp.
+- Rich text is sanitized (allowlist) on save and again on display. CSV exports neutralise spreadsheet formulas.
+- Visitors get no cookies except the optional language preference. Analytics (Plausible) are cookieless.

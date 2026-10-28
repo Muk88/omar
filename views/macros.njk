@@ -1,0 +1,173 @@
+{# Shared UI pieces. Import with: {% import "macros.njk" as ui with context %} #}
+
+{% macro btn(href, label, variant="primary", size="md", cls="", iconName="", attrs="", srExtra="") %}
+  {% set variants = {
+    "primary": "bg-amber text-ink hover:bg-amber-dark shadow-[0_8px_24px_-8px_rgb(245_166_35/0.6)]",
+    "outline": "border-2 border-white/80 text-white hover:bg-white hover:text-ink",
+    "outline-dark": "border-2 border-brand text-brand hover:bg-brand hover:text-white",
+    "green": "bg-brand text-white hover:bg-brand-dark"
+  } %}
+  <a href="{{ href }}" {{ attrs | safe }}
+    class="inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 {{ 'min-h-12 px-7 text-base' if size == 'lg' else 'min-h-11 px-5 text-sm' }} {{ variants[variant] }} {{ cls }}">
+    {{ label }}{% if srExtra %}<span class="sr-only"> {{ srExtra }}</span>{% endif %}{% if iconName %} {{ icon(iconName, "size-4") }}{% endif %}
+  </a>
+{% endmacro %}
+
+{% macro sectionHeading(eyebrow, title, intro="", tone="light", align="left", cls="") %}
+  {% set dark = tone == "dark" %}
+  <div class="max-w-2xl {{ 'mx-auto text-center' if align == 'center' }} {{ cls }}">
+    <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase {{ 'text-amber' if dark else 'text-brand' }}">
+      <span aria-hidden="true" class="h-0.5 w-8 rounded bg-amber"></span>{{ eyebrow }}
+    </p>
+    <h2 class="text-3xl font-extrabold sm:text-4xl lg:text-5xl {{ 'text-white' if dark else 'text-ink' }}">{{ title }}</h2>
+    {% if intro %}<p class="mt-4 text-base sm:text-lg {{ 'text-white/80' if dark else 'text-muted' }}">{{ intro }}</p>{% endif %}
+  </div>
+{% endmacro %}
+
+{# Responsive <img>: WebP srcset, fixed dimensions (no layout shift), lazy unless priority, blur-up background. #}
+{% macro img(image, sizes, cls="", priority=false, alt=null) %}
+  <img src="{{ image.src }}"{% if image.srcset %} srcset="{{ image.srcset }}" sizes="{{ sizes }}"{% endif %}
+    alt="{{ image.alt if alt === null else alt }}" width="{{ image.width }}" height="{{ image.height }}"
+    {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"
+    {% if image.blur %}style="background-image:url({{ image.blur }});background-size:cover"{% endif %}
+    class="{{ cls }}">
+{% endmacro %}
+
+{# The standard image treatment: fixed ratio, crop, soft shadow, optional green duotone; branded tile when empty. #}
+{% macro brandImage(image, ratio="4/3", sizes="100vw", crop="rounded", duotone=false, cls="", priority=false, fallbackLabel="") %}
+  {% set crops = { "rounded": "rounded-card", "diagonal": "clip-diagonal rounded-t-card", "diagonal-left": "clip-diagonal-left rounded-r-card", "none": "" } %}
+  <div class="relative overflow-hidden bg-brand-deep shadow-soft {{ crops[crop] }} {{ 'duotone' if duotone }} {{ cls }}" style="aspect-ratio: {{ ratio }}">
+    {% if image %}
+      {{ img(image, sizes, "absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105", priority) }}
+    {% else %}
+      <div class="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,var(--brand-green),var(--brand-deep))]">
+        <span aria-hidden="true" class="font-display text-5xl font-extrabold text-white/25">H<span class="text-amber/60">O</span></span>
+        {% if fallbackLabel %}<span class="sr-only">{{ fallbackLabel }}</span>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro reveal(delay=0, tag="div", cls="") %}
+  <{{ tag }} data-reveal class="{{ cls }}"{% if delay %} style="--reveal-delay: {{ delay }}s"{% endif %}>{{ caller() }}</{{ tag }}>
+{% endmacro %}
+
+{% macro socialIcon(platform, cls="size-5") %}
+  {% set paths = {
+    "x": "M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3.1l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z",
+    "facebook": "M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z",
+    "instagram": "M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8Zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.1-9.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z",
+    "tiktok": "M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-1.8-2.5V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3s-1.9.1-3.2-1.5Z",
+    "youtube": "M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z",
+    "whatsapp": "M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8ZM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5Z"
+  } %}
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="{{ cls }}"><path d="{{ paths[platform] }}"/></svg>
+{% endmacro %}
+
+{% set socialLabels = { "x": "X (Twitter)", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube" } %}
+
+{# Inner page header: same light grid background and type scale as the home hero. #}
+{% macro pageHeader(eyebrow, title, intro="", image=null, crumbs=[]) %}
+  <section class="relative isolate overflow-hidden border-b border-line bg-[#f4f8f3]">
+    <div aria-hidden="true" class="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(0_128_0/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_128_0/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_30%_30%,#000_10%,transparent_70%)]"></div>
+    <div class="container-site grid items-center gap-10 py-10 sm:py-14 lg:py-16 {{ 'lg:grid-cols-12' if image }}">
+      <div class="{{ 'lg:col-span-7' if image }}">
+        <nav aria-label="{{ t.pages.breadcrumb }}">
+          <ol class="flex flex-wrap items-center gap-1 text-xs font-semibold text-muted">
+            {% for c in crumbs %}
+              <li class="flex items-center gap-1">
+                {% if not loop.first %}{{ icon("chevron-right", "size-3.5") }}{% endif %}
+                {% if c.href %}<a href="{{ c.href }}" class="hover:text-brand">{{ c.label }}</a>
+                {% else %}<span aria-current="page" class="text-ink">{{ c.label | ph }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        </nav>
+        <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-amber px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink uppercase">
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-ink"></span>{{ eyebrow }}
+        </p>
+        <h1 class="mt-5 font-poster text-5xl leading-[0.95] text-ink uppercase sm:text-6xl lg:text-7xl">{{ title | ph }}</h1>
+        {% if intro %}<p class="mt-5 max-w-2xl border-l-4 border-brand pl-4 text-base leading-relaxed text-muted sm:text-lg">{{ intro | ph }}</p>{% endif %}
+        {% if caller %}<div class="mt-7">{{ caller() }}</div>{% endif %}
+      </div>
+      {% if image %}
+        <div data-reveal class="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+          <div aria-hidden="true" class="absolute -right-3 -bottom-3 h-2/3 w-2/3 rounded-card bg-amber sm:-right-5 sm:-bottom-5"></div>
+          {{ brandImage(image, "4/3", "(min-width: 1024px) 38vw, 90vw", priority=true, cls="relative") }}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endmacro %}
+
+{% macro newsCard(post) %}
+  <article class="group relative flex h-full flex-col">
+    {{ brandImage(post.image, "3/2", "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw", duotone=true, fallbackLabel=post.title) }}
+    <span class="absolute top-4 left-4 rounded-full bg-amber px-3 py-1 text-xs font-bold text-ink">{{ t.categories[post.category] or post.category }}</span>
+    <p class="mt-5 text-xs font-semibold tracking-wider text-muted uppercase"><time datetime="{{ post.date }}">{{ post.date | date(locale) }}</time></p>
+    <h3 class="mt-2 font-display text-xl font-bold text-ink transition-colors group-hover:text-brand">
+      <a href="/{{ locale }}/news/{{ post.slug }}" class="after:absolute after:inset-0">{{ post.title | ph }}</a>
+    </h3>
+    {% if post.excerpt %}<p class="mt-2 line-clamp-3 text-sm text-muted">{{ post.excerpt | ph }}</p>{% endif %}
+  </article>
+{% endmacro %}
+
+{% macro projectCard(project) %}
+  {% set stageStyles = { "planned": "bg-white text-ink ring-1 ring-line", "ongoing": "bg-amber text-ink", "completed": "bg-brand text-white" } %}
+  <article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <div class="relative">
+      {{ brandImage(project.image, "16/10", "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw", crop="none", duotone=true, cls="shadow-none", fallbackLabel=project.title) }}
+      <span class="absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold {{ stageStyles[project.stage] }}">{{ t.pages.projects.statuses[project.stage] }}</span>
+    </div>
+    <div class="flex flex-1 flex-col p-6">
+      <p class="text-xs font-bold tracking-[0.15em] text-brand uppercase">{{ t.pages.projects.categories[project.category] or project.category }}</p>
+      <h3 class="mt-2 font-display text-xl font-bold text-ink group-hover:text-brand">
+        <a href="/{{ locale }}/projects/{{ project.slug }}" class="after:absolute after:inset-0">{{ project.title | ph }}</a>
+      </h3>
+      <p class="mt-2 line-clamp-3 text-sm text-muted">{{ project.summary | ph }}</p>
+      {% if project.location %}<p class="mt-auto flex items-center gap-1.5 pt-5 text-sm font-semibold text-ink">{{ icon("map-pin", "size-4 text-brand") }} {{ project.location }}</p>{% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro eventRow(event, past=false) %}
+  <article class="group relative flex gap-4 rounded-card border border-line bg-white p-4 transition hover:border-brand hover:shadow-soft sm:gap-6 sm:p-5 {{ 'opacity-80' if past }}">
+    <div class="grid w-16 shrink-0 place-items-center self-start rounded-2xl py-2 text-center font-display leading-tight sm:w-20 sm:py-3 {{ 'bg-tint text-ink' if past else 'bg-brand text-white' }}">
+      <span class="block text-2xl font-extrabold sm:text-3xl">{{ event.date | date(locale, { day: "numeric" }) }}</span>
+      <span class="block text-xs font-bold uppercase {{ 'text-brand' if past else 'text-white' }}">{{ event.date | date(locale, { month: "short" }) }}</span>
+      <span class="block text-[10px] font-semibold {{ 'text-muted' if past else 'text-white' }}">{{ event.date | date(locale, { year: "numeric" }) }}</span>
+    </div>
+    <div class="min-w-0 flex-1">
+      <p class="text-[11px] font-bold tracking-[0.15em] text-brand uppercase">{{ t.pages.events.scopes[event.scope] }}</p>
+      <h3 class="mt-1 font-display text-lg font-bold text-ink group-hover:text-brand sm:text-xl">
+        <a href="/{{ locale }}/events/{{ event.slug }}" class="after:absolute after:inset-0">{{ event.title | ph }}</a>
+      </h3>
+      <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+        <span class="inline-flex items-center gap-1.5">{{ icon("clock", "size-4 text-brand") }} {{ event.date | date(locale, { weekday: "short", hour: "2-digit", minute: "2-digit" }) }}</span>
+        {% if event.location %}<span class="inline-flex items-center gap-1.5">{{ icon("map-pin", "size-4 text-brand") }} {{ event.location | ph }}</span>{% endif %}
+      </p>
+    </div>
+  </article>
+{% endmacro %}
+
+{# Filter chips over server-rendered items (site.js wires them up). items carry data-tags. #}
+{% macro filterChips(group, filters, allLabel, label) %}
+  <div role="group" aria-label="{{ label }}" data-filter-chips="{{ group }}" class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 sm:flex-wrap">
+    {% for f in [{ value: "all", label: allLabel }].concat(filters) %}
+      <button type="button" data-filter="{{ f.value }}" aria-pressed="{{ 'true' if f.value == 'all' else 'false' }}"
+        class="min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-colors border-line bg-white text-ink hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">{{ f.label }}</button>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro shareLinks(url, title) %}
+  {% set u = url | urlencode %}{% set ti = title | urlencode %}
+  {% set btnCls = "grid size-11 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-brand hover:bg-brand hover:text-white" %}
+  <div class="flex items-center gap-2">
+    <span class="mr-1 text-sm font-bold text-ink">{{ t.pages.news.share }}</span>
+    <a href="https://wa.me/?text={{ ti }}%20{{ u }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.pages.news.share }}: WhatsApp" class="{{ btnCls }}">{{ socialIcon("whatsapp", "size-4") }}</a>
+    <a href="https://twitter.com/intent/tweet?text={{ ti }}&url={{ u }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.pages.news.share }}: X" class="{{ btnCls }}">{{ socialIcon("x", "size-4") }}</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.pages.news.share }}: Facebook" class="{{ btnCls }}">{{ socialIcon("facebook", "size-4") }}</a>
+    <button type="button" data-copy="{{ url }}" aria-label="{{ t.pages.news.share }}: copy link" class="{{ btnCls }}">{{ icon("link", "size-4") }}</button>
+  </div>
+{% endmacro %}

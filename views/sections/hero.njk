@@ -1,0 +1,94 @@
+{# Home hero: light grid, giant name behind a cut-out portrait, striped 2027 mark, video + next-event cards. #}
+{% set hero = home.hero %}
+{% set words = hero.name | upper | replace("  ", " ") %}
+{% set parts = words.split(" ") %}
+{% set nameA = parts[0] %}{% set nameB = parts[1] or "" %}
+{% set nextEvent = events[0] %}
+{% set nameSize = "text-[17.5vw] sm:text-[16vw] lg:text-[min(14vw,13.5rem)]" %}
+
+{% macro yearMark(cls, id) %}
+  <svg viewBox="0 0 250 118" class="{{ cls }}" aria-hidden="true">
+    <defs><pattern id="stripes-{{ id }}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7" fill="var(--brand-green)"/></pattern></defs>
+    <text x="250" y="112" text-anchor="end" font-size="138" fill="url(#stripes-{{ id }})" stroke="var(--brand-green)" stroke-width="1.4" style="font-family: var(--font-poster)">2027</text>
+  </svg>
+{% endmacro %}
+
+{% macro videoCard(cls="") %}
+  <a href="#featured-video" class="group flex items-center gap-4 rounded-2xl bg-white p-2.5 pr-5 shadow-soft ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lift {{ cls }}">
+    <span class="relative block aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl">
+      {% if home.videoThumb %}{{ ui.img(home.videoThumb, "112px", "absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105", alt="") }}
+      {% else %}<span class="absolute inset-0 bg-[linear-gradient(135deg,var(--brand-green),var(--brand-deep))]"></span>{% endif %}
+      <span class="absolute inset-0 grid place-items-center bg-ink/25">
+        <span class="grid size-10 place-items-center rounded-full bg-amber text-ink shadow-lift transition group-hover:scale-110">{{ icon("play", "ml-0.5 size-4 fill-current") }}</span>
+      </span>
+    </span>
+    <span>
+      <span class="block text-[11px] font-bold tracking-[0.18em] text-brand uppercase">{{ t.home.videoEyebrow }}</span>
+      <span class="mt-1 block font-display text-base leading-snug font-bold text-ink">{{ t.home.videoTitle }}</span>
+    </span>
+  </a>
+{% endmacro %}
+
+{% macro eventCard(cls="") %}
+  <a href="/{{ locale }}/events{% if nextEvent %}/{{ nextEvent.slug }}{% endif %}" class="block rounded-2xl bg-ink p-5 text-white shadow-lift transition hover:-translate-y-1 {{ cls }}">
+    <span class="flex items-center justify-between gap-3">
+      <span class="rounded-full bg-amber px-3 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">{{ t.home.nextEvent }}</span>
+      <span class="flex items-center gap-1.5 text-xs text-white/75">{{ icon("calendar-days", "size-3.5") }}
+        {{ (nextEvent.date | date(locale, { weekday: "short", day: "numeric", month: "short" })) if nextEvent else t.common.dateTbc }}</span>
+    </span>
+    <span class="mt-4 line-clamp-1 font-display text-lg leading-snug font-bold">{{ (nextEvent.title if nextEvent else t.home.eventsTitle) | ph }}</span>
+    {% if nextEvent %}<span class="mt-2 flex items-center gap-1.5 text-sm text-white/75">{{ icon("map-pin", "size-4 text-amber") }} {{ nextEvent.location | ph }}</span>{% endif %}
+  </a>
+{% endmacro %}
+
+<section class="relative isolate overflow-hidden bg-[#f4f8f3] lg:h-[calc(100svh-5rem)] lg:min-h-[680px] lg:max-h-[940px]">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(0_128_0/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_128_0/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_40%,#000_10%,transparent_75%)]"></div>
+  <div aria-hidden="true" class="absolute bottom-0 left-1/2 -z-10 h-[70%] w-[min(900px,95vw)] -translate-x-1/2 rounded-t-full bg-white/80 blur-2xl"></div>
+
+  <div class="relative z-30 container-site flex flex-col pt-10 sm:pt-14 lg:h-full lg:justify-between lg:pt-12 lg:pb-10">
+    <div class="flex items-start justify-between gap-6">
+      <div class="max-w-md lg:max-w-sm xl:max-w-md">
+        <p class="inline-flex items-center gap-2 rounded-full bg-amber px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink uppercase"><span aria-hidden="true" class="size-1.5 rounded-full bg-ink"></span>{{ hero.eyebrow }}</p>
+        <p class="mt-6 border-l-4 border-brand pl-4 font-display text-2xl leading-tight font-extrabold text-ink uppercase sm:text-[1.7rem]">
+          {% for part in hero.tagline.split("|") %}<span class="block {{ 'text-brand' if not loop.first }}">{{ part | trim }}</span>{% endfor %}
+        </p>
+        <p class="mt-5 text-[15px] leading-relaxed text-muted">{{ hero.intro }}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          {{ ui.btn("/" ~ locale ~ "/about", t.cta.learnMore, size="lg", iconName="arrow-right", srExtra=t.cta.aboutHim) }}
+          {{ ui.btn("/" ~ locale ~ "/contact", t.cta.contact, "outline-dark", "lg") }}
+        </div>
+      </div>
+      <div class="hidden text-right lg:block">
+        {{ yearMark("ml-auto w-56 xl:w-64", "lg") }}
+        <p class="mt-2 text-xs font-bold tracking-[0.18em] text-ink uppercase">{{ t.home.electionCaption }}</p>
+      </div>
+    </div>
+    <div class="pointer-events-none hidden items-end justify-between gap-6 lg:flex [&>*]:pointer-events-auto">
+      {{ videoCard("w-80") }}
+      {{ eventCard("w-80") }}
+    </div>
+  </div>
+
+  <div class="relative mt-4 h-[360px] min-[480px]:h-[440px] sm:h-[560px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
+    <h1 class="absolute inset-x-0 bottom-[20%] z-0 text-center font-poster leading-[0.82] whitespace-nowrap text-brand lg:bottom-[22%]">
+      <span class="sr-only">{{ hero.name }}</span>
+      <span aria-hidden="true" class="{{ nameSize }}">{{ nameA }}</span> <span aria-hidden="true" class="{{ nameSize }}">{{ nameB }}</span>
+    </h1>
+    {% if hero.portrait %}
+      {{ ui.img(hero.portrait, "(min-width: 1024px) 720px, 95vw", "absolute bottom-0 left-1/2 z-10 h-[80%] w-auto max-w-none -translate-x-[46%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(2_61_16/0.25)] lg:h-[92%]", true) }}
+    {% endif %}
+    <p aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-[20%] z-20 text-center font-poster leading-[0.82] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(0_128_0/0.55)] lg:bottom-[22%] lg:[-webkit-text-stroke-width:1.5px]">
+      <span class="{{ nameSize }}">{{ nameA }}</span> <span class="{{ nameSize }}">{{ nameB }}</span>
+    </p>
+    <div class="absolute top-0 right-4 z-0 text-right sm:right-6 lg:hidden">
+      {{ yearMark("ml-auto w-24 sm:w-36", "sm") }}
+      <p class="mt-1 text-[10px] font-bold tracking-[0.16em] text-ink uppercase sm:text-xs">{{ t.home.electionCaption }}</p>
+    </div>
+    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#f4f8f3] to-transparent lg:h-24"></div>
+  </div>
+
+  <div class="relative z-30 container-site grid gap-3 pt-2 pb-10 sm:grid-cols-2 lg:hidden">
+    {{ videoCard() }}
+    {{ eventCard() }}
+  </div>
+</section>

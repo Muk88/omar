@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Admin{% endblock %} · Hassan Omar website</title>
+  <link rel="stylesheet" href="{{ asset('/css/site.css') }}">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  {% block head %}{% endblock %}
+  <script src="{{ asset('/js/admin.js') }}" defer></script>
+</head>
+<body class="min-h-svh bg-[#f6f7f6] text-ink">
+  {% set link = "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition hover:bg-tint hover:text-brand" %}
+  {% macro navLink(href, label, iconName, badge=0) %}
+    {% set active = currentPath == href.replace("/admin", "") or (href != "/admin" and currentPath.startsWith(href.replace("/admin", "") ~ "/")) or (href == "/admin" and currentPath == "/") %}
+    <a href="{{ href }}" class="{{ link }} {{ 'bg-tint text-brand' if active else 'text-ink' }}" {% if active %}aria-current="page"{% endif %}>
+      {{ icon(iconName, "size-5 shrink-0") }}<span class="flex-1">{{ label }}</span>
+      {% if badge %}<span class="rounded-full bg-amber px-2 py-0.5 text-xs font-bold text-ink">{{ badge }}</span>{% endif %}
+    </a>
+  {% endmacro %}
+  <div class="lg:grid lg:grid-cols-[260px_1fr]">
+    <aside class="border-b border-line bg-white lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:border-r lg:border-b-0">
+      <div class="flex items-center justify-between gap-3 p-4">
+        <a href="/admin" class="flex items-center gap-3">
+          <span class="inline-flex size-10 items-center justify-center rounded-xl bg-brand font-display text-lg font-extrabold text-white">H<span class="text-amber">O</span></span>
+          <span class="leading-tight"><strong class="block font-display">Hassan Omar</strong><span class="text-[11px] font-bold tracking-[0.15em] text-brand">WEBSITE ADMIN</span></span>
+        </a>
+        <button type="button" data-admin-menu aria-expanded="false" aria-controls="admin-nav" class="grid size-11 place-items-center rounded-xl hover:bg-tint lg:hidden" aria-label="Menu">{{ icon("menu", "size-6") }}</button>
+      </div>
+      <nav id="admin-nav" aria-label="Admin" class="hidden space-y-6 px-3 pb-6 lg:block">
+        <div class="space-y-1">
+          {{ navLink("/admin", "Dashboard", "layout-dashboard") }}
+          {{ navLink("/admin/messages", "Messages", "inbox", newMessages) }}
+        </div>
+        <div>
+          <p class="px-3 pb-1 text-[11px] font-bold tracking-[0.15em] text-muted uppercase">Content</p>
+          {% for key, c in nav.collections %}{% if c.group == "Content" %}{{ navLink("/admin/c/" ~ key, c.label, c.icon) }}{% endif %}{% endfor %}
+        </div>
+        <div>
+          <p class="px-3 pb-1 text-[11px] font-bold tracking-[0.15em] text-muted uppercase">Pages</p>
+          {% for key, p in nav.pages %}{{ navLink("/admin/pages/" ~ key, p.label, "settings" if key == "site" else "file-text") }}{% endfor %}
+        </div>
+        <div>
+          <p class="px-3 pb-1 text-[11px] font-bold tracking-[0.15em] text-muted uppercase">Media</p>
+          {{ navLink("/admin/media", "Media library", "image") }}
+          {{ navLink("/admin/c/gallery", "Gallery", "image") }}
+          {{ navLink("/admin/documents", "Documents (PDF)", "file-text") }}
+        </div>
+        <div>
+          <p class="px-3 pb-1 text-[11px] font-bold tracking-[0.15em] text-muted uppercase">Account</p>
+          {% if user.role == "admin" %}{{ navLink("/admin/users", "Team", "users") }}{% endif %}
+          {{ navLink("/admin/account", "My account", "user") }}
+          <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="{{ csrf }}">
+            <button class="{{ link }} w-full text-ink">{{ icon("log-out", "size-5") }} Sign out</button></form>
+        </div>
+      </nav>
+    </aside>
+    <div class="min-w-0">
+      <header class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-white px-4 py-3 sm:px-8">
+        <p class="text-sm text-muted">Signed in as <strong class="text-ink">{{ user.name }}</strong> · {{ "Admin" if user.role == "admin" else "Editor" }}</p>
+        <a href="/en" target="_blank" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold hover:border-brand hover:text-brand">{{ icon("house", "size-4") }} View website</a>
+      </header>
+      <main class="mx-auto max-w-6xl p-4 sm:p-8">
+        {% if flash %}
+          <div role="status" class="mb-6 rounded-xl border p-4 text-sm font-medium {{ 'border-brand/30 bg-tint text-brand-dark' if flash.type == 'success' else 'border-red-200 bg-red-50 text-red-800' }}">{{ flash.text }}</div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

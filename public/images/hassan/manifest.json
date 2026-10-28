@@ -1,0 +1,116 @@
+{
+  "hassan-omar-cutout.webp": {
+    "src": "/images/hassan/v/hassan-omar-cutout.webp",
+    "width": 711,
+    "height": 737,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-cutout-480.webp"
+      },
+      {
+        "w": 711,
+        "src": "/images/hassan/v/hassan-omar-cutout.webp"
+      }
+    ],
+    "blur": "",
+    "og": "/images/hassan/v/hassan-omar-cutout-og.jpg"
+  },
+  "hassan-omar-meeting.jpg": {
+    "src": "/images/hassan/v/hassan-omar-meeting.webp",
+    "width": 962,
+    "height": 426,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-meeting-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-meeting-960.webp"
+      },
+      {
+        "w": 962,
+        "src": "/images/hassan/v/hassan-omar-meeting.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAQCdASoQAAcAA4BaJbACdAYqg168GcAA/qxkdb7ZqCK/8wynBOhIdarQRrJyOLRzaCkoPXn72UvUd3dL3VaxC9/iTt5ydtcSaN+Dd+g/E1lAV3wf3NxeVKrzq++++5v9l7sj847vk5es8f6BOekmKAAAAA==",
+    "og": "/images/hassan/v/hassan-omar-meeting-og.jpg"
+  },
+  "hassan-omar-press-briefing.jpg": {
+    "src": "/images/hassan/v/hassan-omar-press-briefing.webp",
+    "width": 2000,
+    "height": 1333,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-press-briefing-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-press-briefing-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/hassan/v/hassan-omar-press-briefing-1600.webp"
+      },
+      {
+        "w": 2000,
+        "src": "/images/hassan/v/hassan-omar-press-briefing.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwAgCdASoQAAsAA4BaJbACdDiAByk1ut4ZIQEAAP5rtE9LpK/YMYB7QbEXZ8JWnY/bkDRvPw02ZmK1S1BIdFAgmPbb+U+Jhwkn7p3M6yTiYZ5xt4mqXGvt+buavuxYLxn/eyuG36f6Rb98N0rVxh5ryE7n1A+AHztxXC8fm/nv7zxBLItAfuYAAAA=",
+    "og": "/images/hassan/v/hassan-omar-press-briefing-og.jpg"
+  },
+  "hassan-omar-rally-portrait.jpg": {
+    "src": "/images/hassan/v/hassan-omar-rally-portrait.webp",
+    "width": 620,
+    "height": 775,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-rally-portrait-480.webp"
+      },
+      {
+        "w": 620,
+        "src": "/images/hassan/v/hassan-omar-rally-portrait.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAACwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoR3Ac+YynLxwof1rBO2vYVQAP7o8NN+fjZnxxtm7JVKCDlIeW6JM99KpaHOWV9oCBkWP9avIYzUyOhFKo2CP7vNj2vJbBQj1DId1Zk5d+Z4QqQMH9V5520R8dMVPEP42+7T+B12NT+edXL6/Ay9AWWzb6y/wfPrLUWenYSUZA4ENIE7Jx/NgFcBaY8qX8+KZgxIAYhfdieugHtj4FTSdQK6rNzUPCNyfecQAAAA",
+    "og": "/images/hassan/v/hassan-omar-rally-portrait-og.jpg"
+  },
+  "hassan-omar-rally.jpg": {
+    "src": "/images/hassan/v/hassan-omar-rally.webp",
+    "width": 1280,
+    "height": 853,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-rally-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-rally-960.webp"
+      },
+      {
+        "w": 1280,
+        "src": "/images/hassan/v/hassan-omar-rally.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwAgCdASoQAAsAA4BaJbACdAYsjmptIV4y2xhAAP7snilT+6538S4DPlCOESb29Ay+Xg/8va3aiJWIU4TfOOFGribuXcNZbUTnekf4LC3KxTBOFnfC3Y4uXHa6rk/Us8QN1qt3omNPMHn6CVNfsQQ3JYAzCXsAmnz095i8peG810/jI0JAAA==",
+    "og": "/images/hassan/v/hassan-omar-rally-og.jpg"
+  },
+  "hassan-omar-seated.jpg": {
+    "src": "/images/hassan/v/hassan-omar-seated.webp",
+    "width": 452,
+    "height": 678,
+    "variants": [
+      {
+        "w": 452,
+        "src": "/images/hassan/v/hassan-omar-seated.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABQBQCdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoMskYZkeB7Yz6jKmLDejR+WZWgMr0AAzhAOOeHOq+na2BiKmgGbUWWPKFwDKnz4ATnmcJPdY1hoWb1f68XW3MWMWfAWax771jyQK8nB3rLg/TxtR1UM0nOrQ7TMbLlw2zDQja8qWsOH99N6b/Bq9FHNh/oZId547va60CyWCDs1otl+XTlvozbMSMvIONWxR2GuRtJHPHEkcUAgvz7ZYT7BJMJKkIbpn4d32zA5pyOt2TVI9JBt+XAvengAAA==",
+    "og": "/images/hassan/v/hassan-omar-seated-og.jpg"
+  }
+}

@@ -1,0 +1,33 @@
+{% extends "admin/layout.njk" %}
+{% block title %}{{ m.subject }}{% endblock %}
+{% block content %}
+  <nav class="text-sm text-muted"><a href="/admin/messages" class="hover:text-brand">← Messages</a></nav>
+  <div class="mt-4 grid gap-6 lg:grid-cols-[1fr_300px]">
+    <article class="rounded-card border border-line bg-white p-6 sm:p-8">
+      <p class="text-xs font-bold tracking-[0.15em] text-brand uppercase">{{ "Media inquiry" if m.type == "media" else "General message" }}</p>
+      <h1 class="mt-2 font-display text-2xl font-extrabold">{{ m.subject }}</h1>
+      <dl class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+        <div><dt class="font-bold">From</dt><dd>{{ m.name }}</dd></div>
+        <div><dt class="font-bold">Email</dt><dd><a class="text-brand underline" href="mailto:{{ m.email }}?subject={{ ('Re: ' ~ m.subject) | urlencode }}">{{ m.email }}</a></dd></div>
+        {% if m.phone %}<div><dt class="font-bold">Phone</dt><dd><a class="text-brand underline" href="tel:{{ m.phone | replace(' ', '') }}">{{ m.phone }}</a></dd></div>{% endif %}
+        {% if m.organisation %}<div><dt class="font-bold">Organisation</dt><dd>{{ m.organisation }}</dd></div>{% endif %}
+        <div><dt class="font-bold">Received</dt><dd>{{ m.createdAt | date("en", { dateStyle: "full", timeStyle: "short" }) }}</dd></div>
+        <div><dt class="font-bold">Consent given</dt><dd>{{ m.consentAt | date("en", { dateStyle: "medium", timeStyle: "short" }) }}</dd></div>
+      </dl>
+      <div class="mt-6 rounded-xl bg-tint/60 p-4 whitespace-pre-line">{{ m.message }}</div>
+    </article>
+    <aside class="space-y-4">
+      <form method="post" action="/admin/messages/{{ m.id }}" class="space-y-4 rounded-card border border-line bg-white p-5">
+        <input type="hidden" name="_csrf" value="{{ csrf }}">
+        <label class="block text-sm font-bold">Status
+          <select name="status" class="mt-1 block min-h-11 w-full rounded-xl border border-line px-3">{% for s in ["new", "read", "replied"] %}<option value="{{ s }}" {% if m.status == s %}selected{% endif %}>{{ s | capitalize }}</option>{% endfor %}</select></label>
+        <label class="block text-sm font-bold">Internal notes<textarea name="notes" rows="4" class="mt-1 block w-full rounded-xl border border-line p-3">{{ m.notes }}</textarea></label>
+        <button class="min-h-11 w-full rounded-full bg-brand font-bold text-white">Save</button>
+      </form>
+      {% if user.role == "admin" %}
+        <form method="post" action="/admin/messages/{{ m.id }}/delete" data-confirm="Permanently delete this message and the sender's details?">
+          <input type="hidden" name="_csrf" value="{{ csrf }}"><button class="min-h-11 w-full rounded-full border border-red-200 font-semibold text-red-700 hover:bg-red-50">Delete permanently</button></form>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

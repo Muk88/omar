@@ -1,0 +1,44 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as ui with context %}
+{% set p = t.pages.vision %}
+{% set pillarIcons = { "briefcase": "briefcase", "anchor": "anchor", "heart-pulse": "heart-pulse", "graduation-cap": "graduation-cap", "droplets": "droplets", "users": "users", "building": "building-2", "palmtree": "palmtree", "shield": "shield" } %}
+{% block content %}
+  {% call ui.pageHeader(p.eyebrow, p.title, p.intro, null, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.vision }]) %}
+    {% if site.manifestoPdf %}
+      <a href="{{ site.manifestoPdf.url }}" download class="inline-flex min-h-12 items-center gap-2 rounded-full bg-amber px-6 font-display font-bold text-ink shadow-soft transition hover:-translate-y-0.5 hover:bg-amber-dark">{{ icon("download", "size-4") }} {{ p.manifesto }}</a>
+    {% else %}
+      <p class="inline-flex rounded-full border border-dashed border-amber-dark px-5 py-2.5 text-sm font-semibold text-ink">{{ p.manifestoSoon }}</p>
+    {% endif %}
+  {% endcall %}
+  <section class="py-14 sm:py-20">
+    <div class="container-site grid gap-10 lg:grid-cols-12">
+      <nav aria-label="{{ p.pillarsNav }}" class="lg:col-span-3">
+        <div class="lg:sticky lg:top-28">
+          <h2 class="text-xs font-bold tracking-[0.2em] text-brand uppercase">{{ p.pillarsNav }}</h2>
+          <ol class="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2 lg:flex-col lg:gap-1 lg:overflow-visible">
+            {% for pillar in pillars %}
+              <li class="shrink-0"><a href="#{{ pillar.slug }}" class="flex items-center gap-3 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-ink transition hover:border-brand hover:text-brand lg:rounded-xl lg:border-transparent lg:bg-transparent lg:px-3"><span class="font-poster text-brand">{{ loop.index | pad2 }}</span>{{ pillar.title }}</a></li>
+            {% endfor %}
+          </ol>
+        </div>
+      </nav>
+      <div class="space-y-8 lg:col-span-9">
+        {% for pillar in pillars %}
+          <article data-reveal id="{{ pillar.slug }}" class="scroll-mt-28 overflow-hidden rounded-card border border-line bg-white">
+            <header class="relative flex items-center gap-5 bg-brand-deep p-6 text-white sm:p-8">
+              <span aria-hidden="true" class="absolute -top-6 right-4 font-poster text-[7rem] leading-none text-white/5 sm:text-[9rem]">{{ loop.index | pad2 }}</span>
+              <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-amber text-ink">{{ icon(pillarIcons[pillar.icon] or "briefcase", "size-7") }}</span>
+              <h2 class="relative font-display text-2xl font-extrabold sm:text-3xl">{{ pillar.title }}</h2>
+            </header>
+            <div class="p-6 sm:p-8">
+              <p class="text-lg text-ink">{{ pillar.summary | ph }}</p>
+              {% if pillar.body | hasText %}<div class="prose-site mt-6">{{ pillar.body | rich }}</div>
+              {% else %}<p class="mt-6 rounded-xl bg-tint p-4 text-sm text-muted">{{ p.planPending }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% include "partials/contact-strip.njk" %}
+{% endblock %}

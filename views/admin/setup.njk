@@ -1,0 +1,16 @@
+{% extends "admin/auth-layout.njk" %}
+{% block title %}First-time setup{% endblock %}
+{% block content %}
+  {% include "admin/_input.njk" %}
+  <h1 class="font-display text-2xl font-extrabold">Create the first Admin account</h1>
+  <p class="mt-2 text-sm text-muted">This page only works once, before any account exists. Admins can then invite Editors.</p>
+  {% if error %}<p role="alert" class="mt-4 rounded-xl bg-red-50 p-3 text-sm font-medium text-red-800">{{ error }}</p>{% endif %}
+  <form method="post" action="/admin/setup" class="mt-6 space-y-4">
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <div><label for="name" class="text-sm font-bold">Your name</label><input id="name" name="name" value="{{ values.name }}" required class="{{ inputCls }}"></div>
+    <div><label for="email" class="text-sm font-bold">Email</label><input id="email" name="email" type="email" value="{{ values.email }}" autocomplete="username" required class="{{ inputCls }}"></div>
+    <div><label for="password" class="text-sm font-bold">Password (at least 10 characters)</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required class="{{ inputCls }}"></div>
+    <div><label for="confirm" class="text-sm font-bold">Repeat password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="10" required class="{{ inputCls }}"></div>
+    <button class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand font-display font-bold text-white hover:bg-brand-dark">Create account</button>
+  </form>
+{% endblock %}

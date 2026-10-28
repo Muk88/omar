@@ -1,0 +1,37 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as ui with context %}
+{% set p = t.pages.projects %}
+{% block content %}
+  {{ ui.pageHeader(p.eyebrow, project.title, project.summary, project.image, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.projects, href: "/" ~ locale ~ "/projects" }, { label: project.title }]) }}
+  <section class="py-14 sm:py-20">
+    <div class="container-site grid gap-12 lg:grid-cols-12">
+      <ul class="grid content-start gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+        {% for f in [
+          { i: "target", label: p.goal, value: project.goal },
+          { i: "map-pin", label: p.location, value: project.location },
+          { i: "flag", label: p.status, value: p.statuses[project.stage] },
+          { i: "tag", label: p.category, value: p.categories[project.category] or project.category }
+        ] %}{% if f.value %}
+          <li class="flex gap-4 rounded-card border border-line bg-white p-5">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-tint text-brand">{{ icon(f.i) }}</span>
+            <div><p class="text-xs font-bold tracking-[0.15em] text-brand uppercase">{{ f.label }}</p><p class="mt-1 font-semibold text-ink">{{ f.value | ph }}</p></div>
+          </li>
+        {% endif %}{% endfor %}
+      </ul>
+      <div class="lg:col-span-8">
+        <h2 class="font-display text-3xl font-extrabold text-ink">{{ p.impact }}</h2>
+        <div class="prose-site mt-6">{{ project.impact | rich }}</div>
+        <a href="/{{ locale }}/projects" class="mt-10 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">{{ icon("arrow-left", "size-4") }} {{ p.back }}</a>
+      </div>
+    </div>
+  </section>
+  {% if project.gallery.length %}
+  <section class="bg-tint py-14 sm:py-20">
+    <div class="container-site">
+      {{ ui.sectionHeading(p.eyebrow, p.gallery) }}
+      <div class="mt-10">{% set galleryItems = [] %}{% for g in project.gallery %}{% set galleryItems = (galleryItems.push({ image: g, caption: g.alt }), galleryItems) %}{% endfor %}{% include "partials/gallery.njk" %}</div>
+    </div>
+  </section>
+  {% endif %}
+  {% include "partials/contact-strip.njk" %}
+{% endblock %}

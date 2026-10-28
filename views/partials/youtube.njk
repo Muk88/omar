@@ -1,0 +1,7 @@
+{# Lite YouTube: thumbnail + play button; the player only loads on click (site.js). Expects `yt` = { youtubeId, title }. #}
+<button type="button" data-youtube="{{ yt.youtubeId }}" data-title="{{ yt.title }}"
+  class="group absolute inset-0 grid place-items-center bg-cover bg-center" style="background-image:url(https://i.ytimg.com/vi/{{ yt.youtubeId }}/hqdefault.jpg)"
+  aria-label="{{ t.home.playVideo }}: {{ yt.title }}">
+  <span class="absolute inset-0 bg-ink/40 transition group-hover:bg-ink/25"></span>
+  <span class="relative grid size-20 place-items-center rounded-full bg-amber text-ink shadow-lift transition group-hover:scale-110">{{ icon("play", "ml-1 size-8 fill-current") }}</span>
+</button>

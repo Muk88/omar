@@ -1,0 +1,185 @@
+const express = require("express");
+const content = require("../content");
+const { isLocale, detectLocale, locales } = require("../i18n");
+const { baseContext } = require("./context");
+const contact = require("../contact");
+const { contactLimiter } = require("../security");
+const seo = require("../seo");
+
+const router = express.Router();
+
+// Staff (and preview mode) must never get cached pages; visitors revalidate via ETag.
+router.use((req, res, next) => {
+  res.set("Cache-Control", req.user ? "private, no-store" : "no-cache");
+  next();
+});
+
+router.get("/", (req, res) => res.redirect(302, `/${detectLocale(req)}`));
+
+/** Validates the :locale segment for every localized route. */
+router.param("locale", (req, res, next, locale) => (isLocale(locale) ? next() : next("route")));
+
+const page = (view, load) => async (req, res, next) => {
+  const ctx = baseContext(req, res);
+  const data = await load(ctx, req, res);
+  if (data === null) return next(); // → 404
+  res.render(view, { ...ctx, ...data });
+};
+
+router.get(
+  "/:locale",
+  page("pages/home.njk", ({ locale, preview, site }) => ({
+    meta: { jsonld: [seo.person(site, content.getHome(locale).hero.portrait)] },
+    home: content.getHome(locale),
+    posts: content.getPosts(locale, { preview, featured: true, limit: 3 }),
+    events: content.getEvents(locale, { when: "upcoming", preview, limit: 3 }),
+    pillars: content.getPillars(locale, true),
+    isHome: true,
+  })),
+);
+
+router.get(
+  "/:locale/about",
+  page("pages/about.njk", ({ locale, t, site }) => {
+    const about = content.getAbout(locale);
+    return {
+      about,
+      timeline: content.getTimeline(locale),
+      meta: { title: t.nav.about, description: about.intro, image: seo.shareImage(about.portrait), jsonld: [seo.person(site, about.portrait)] },
+    };
+  }),
+);
+
+router.get("/:locale/work", page("pages/work.njk", ({ locale, t }) => ({ timeline: content.getTimeline(locale), meta: { title: t.pages.work.title, description: t.pages.work.intro } })));
+
+router.get(
+  "/:locale/projects",
+  page("pages/projects.njk", ({ locale, preview, t }) => ({ projects: content.getProjects(locale, preview), meta: { title: t.pages.projects.title, description: t.pages.projects.intro } })),
+);
+
+router.get(
+  "/:locale/projects/:slug",
+  page("pages/project.njk", ({ locale, preview }, req) => {
+    const project = content.getProject(locale, req.params.slug, preview);
+    return project ? { project, meta: { title: project.title, description: project.summary, image: seo.shareImage(project.image) } } : null;
+  }),
+);
+
+router.get("/:locale/vision", page("pages/vision.njk", ({ locale, t }) => ({ pillars: content.getPillars(locale), meta: { title: t.pages.vision.title, description: t.pages.vision.intro } })));
+
+router.get(
+  "/:locale/uda",
+  page("pages/uda.njk", ({ locale, preview, t }) => ({
+    meta: { title: t.pages.uda.eyebrow, description: content.getParty(locale).intro, image: seo.shareImage(content.getParty(locale).image) },
+    party: content.getParty(locale),
+    posts: content.getPosts(locale, { preview, category: "party", limit: 3 }),
+    national: content.getEvents(locale, { when: "upcoming", preview }).filter((e) => e.scope === "national").slice(0, 4),
+  })),
+);
+
+router.get(
+  "/:locale/news",
+  page("pages/news.njk", ({ locale, preview, t }) => ({ posts: content.getPosts(locale, { preview }), meta: { title: t.pages.news.title, description: t.pages.news.intro } })),
+);
+
+router.get(
+  "/:locale/news/:slug",
+  page("pages/article.njk", ({ locale, preview }, req) => {
+    const post = content.getPost(locale, req.params.slug, preview);
+    if (!post) return null;
+    const related = content.getPosts(locale, { preview, limit: 4 }).filter((p) => p.slug !== post.slug).slice(0, 3);
+    return {
+      post,
+      related,
+      meta: { title: post.title, description: post.excerpt, image: seo.shareImage(post.image), imageAlt: post.image?.alt, type: "article", jsonld: [seo.article(post, locale)], noindex: post.draft },
+    };
+  }),
+);
+
+router.get(
+  "/:locale/media",
+  page("pages/media.njk", ({ locale, t }) => {
+    const gallery = content.getGallery(locale);
+    return {
+      meta: { title: t.pages.media.eyebrow, description: t.pages.media.intro },
+      photos: gallery.filter((g) => g.type === "photo" && g.image),
+      videos: gallery.filter((g) => g.type === "video" && g.youtubeId),
+      press: content.getPressLinks(),
+    };
+  }),
+);
+
+router.get(
+  "/:locale/events",
+  page("pages/events.njk", ({ locale, preview, t }) => {
+    const upcoming = content.getEvents(locale, { when: "upcoming", preview });
+    const past = content.getEvents(locale, { when: "past", preview });
+    return {
+      upcoming,
+      past,
+      initialMonth: (upcoming[0]?.date || new Date().toISOString()).slice(0, 7),
+      meta: { title: t.pages.events.title, description: t.pages.events.intro, jsonld: upcoming.slice(0, 10).map((e) => seo.event(e, locale)) },
+    };
+  }),
+);
+
+router.get(
+  "/:locale/events/:slug",
+  page("pages/event.njk", ({ locale, preview }, req) => {
+    const event = content.getEvent(locale, req.params.slug, preview);
+    return event ? { event, meta: { title: event.title, description: event.summary, image: seo.shareImage(event.image), jsonld: [seo.event(event, locale)] } } : null;
+  }),
+);
+
+/** Add-to-calendar file for one event. */
+router.get("/:locale/events/:slug/calendar.ics", (req, res, next) => {
+  const e = content.getEvent(req.params.locale, req.params.slug, res.locals.preview);
+  if (!e || !e.date) return next();
+  const stamp = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const end = e.endDate || new Date(new Date(e.date).getTime() + 2 * 3600_000).toISOString();
+  const text = (v) => String(v).replace(/[\\;,]/g, (m) => `\\${m}`).replace(/\r?\n/g, "\\n");
+  const url = `${require("../config").siteUrl}/${req.params.locale}/events/${e.slug}`;
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Hassan Omar//Events//EN",
+    "BEGIN:VEVENT",
+    `UID:${e.id}@hassanomar`,
+    `DTSTAMP:${stamp(e.updatedAt || e.date)}`,
+    `DTSTART:${stamp(e.date)}`,
+    `DTEND:${stamp(end)}`,
+    `SUMMARY:${text(e.title)}`,
+    `LOCATION:${text(e.location)}`,
+    `URL:${url}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  res.set("Content-Type", "text/calendar; charset=utf-8");
+  res.set("Content-Disposition", `attachment; filename="${e.slug}.ics"`);
+  res.send(ics);
+});
+
+router.get(
+  "/:locale/legal/:page",
+  page("pages/legal.njk", ({ locale, t }, req) => {
+    const key = req.params.page;
+    if (!["privacy", "terms", "cookies"].includes(key)) return null;
+    return { legalKey: key, legal: content.getLegal(locale), meta: { title: t.footer[key] } };
+  }),
+);
+
+router.get(
+  "/:locale/contact",
+  page("pages/contact.njk", ({ t }, req) => ({ form: contact.emptyForm(req), sent: req.query.sent === "1", meta: { title: t.pages.contact.eyebrow, description: t.pages.contact.intro } })),
+);
+router.post("/:locale/contact", contactLimiter, contact.handle);
+
+// Un-prefixed links like /about → /en/about (language from cookie / browser).
+router.get(/^\/(?!en(?:\/|$)|sw(?:\/|$))[\w-]+(?:\/[\w-]+)*\/?$/, (req, res, next) => {
+  const first = req.path.split("/")[1];
+  if (["admin", "uploads", "images"].includes(first)) return next();
+  res.redirect(302, `/${detectLocale(req)}${req.path.replace(/\/$/, "")}`);
+});
+
+module.exports = router;
+module.exports.locales = locales;

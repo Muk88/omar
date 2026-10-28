@@ -1,0 +1,24 @@
+{% set pageTitle = (meta.title ~ " | Hassan Omar") if meta.title else ("Hassan Omar | " ~ t.seo.defaultTitle) %}
+{% set pageDesc = (meta.description or t.seo.defaultDescription) | truncateText(160) %}
+{% set ogImage = siteUrl ~ (meta.image or "/images/og-default.jpg") %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ siteUrl }}/{{ locale }}{{ rest }}">
+<link rel="alternate" hreflang="en" href="{{ siteUrl }}/en{{ rest }}">
+<link rel="alternate" hreflang="sw" href="{{ siteUrl }}/sw{{ rest }}">
+<link rel="alternate" hreflang="x-default" href="{{ siteUrl }}/en{{ rest }}">
+{% if meta.noindex or preview %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:site_name" content="Hassan Omar">
+<meta property="og:type" content="{{ meta.type or 'website' }}">
+<meta property="og:title" content="{{ meta.title or pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ siteUrl }}/{{ locale }}{{ rest }}">
+<meta property="og:image" content="{{ ogImage }}">
+<meta property="og:image:alt" content="{{ meta.imageAlt or 'Hassan Omar' }}">
+<meta property="og:locale" content="{{ 'sw_KE' if locale == 'sw' else 'en_KE' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta.title or pageTitle }}">
+<meta name="twitter:description" content="{{ pageDesc }}">
+<meta name="twitter:image" content="{{ ogImage }}">
+{% for item in (meta.jsonld or []) %}<script type="application/ld+json">{{ item | jsonScript }}</script>
+{% endfor %}

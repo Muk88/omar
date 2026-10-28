@@ -1,0 +1,52 @@
+{% extends "admin/layout.njk" %}
+{% import "admin/fields.njk" as fx with context %}
+{% set isNew = kind == "collection" and not doc.id %}
+{% set title = (schema.label if kind == "page" else ((("New " ~ (schema.singular | lower)) if isNew else tr(doc.title or doc.caption, "en")) or schema.singular)) %}
+{% block title %}{{ title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('/vendor/trix/trix.css') }}"><script src="{{ asset('/vendor/trix/trix.umd.min.js') }}" defer></script>{% endblock %}
+{% block content %}
+  <nav class="text-sm text-muted"><a href="/admin" class="hover:text-brand">Dashboard</a> / {% if kind == "collection" %}<a href="/admin/c/{{ key }}" class="hover:text-brand">{{ schema.label }}</a>{% else %}Pages{% endif %}</nav>
+  <h1 class="mt-2 font-display text-3xl font-extrabold">{{ title }}</h1>
+  {% if errors and errors.length %}
+    <div role="alert" class="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"><strong>Not saved yet:</strong><ul class="mt-1 list-disc pl-5">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <form method="post" action="{{ ('/admin/c/' ~ key ~ ('' if isNew else '/' ~ doc.id)) if kind == 'collection' else ('/admin/pages/' ~ key) }}" class="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]" data-edit-form>
+    <input type="hidden" name="_csrf" value="{{ csrf }}">
+    <div class="space-y-6 rounded-card border border-line bg-white p-5 sm:p-8">
+      {% for f in schema.fields %}{% if not f.side %}{{ fx.field(f, doc[f.name], f.name, media, documents, toLocalInput) }}{% endif %}{% endfor %}
+    </div>
+    <aside class="space-y-5">
+      <div class="space-y-5 rounded-card border border-line bg-white p-5 lg:sticky lg:top-6">
+        {% for f in schema.fields %}{% if f.side %}{{ fx.field(f, doc[f.name], f.name, media, documents, toLocalInput) }}{% endif %}{% endfor %}
+        <button class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand font-display font-bold text-white hover:bg-brand-dark">{{ icon("check", "size-4") }} Save</button>
+        {% if previewPath !== null %}
+          <a href="/admin/preview?path=/en{{ previewPath }}" target="_blank" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-line font-semibold hover:border-brand hover:text-brand">{{ icon("eye", "size-4") }} Preview{% if kind == "collection" %} (saved version){% endif %}</a>
+        {% endif %}
+        {% if doc.updatedAt %}<p class="text-xs text-muted">Last saved {{ doc.updatedAt | date("en", { dateStyle: "medium", timeStyle: "short" }) }}</p>{% endif %}
+      </div>
+    </aside>
+  </form>
+  {% if kind == "collection" and not isNew %}
+    <form method="post" action="/admin/c/{{ key }}/{{ doc.id }}/delete" class="mt-6" data-confirm="Delete this {{ schema.singular | lower }} permanently?">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <button class="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-red-700 hover:bg-red-50">{{ icon("trash-2", "size-4") }} Delete</button>
+    </form>
+  {% endif %}
+
+  {# Image picker (used by "Choose image" / "Add images") #}
+  <dialog data-media-picker class="m-auto w-[min(960px,95vw)] rounded-card p-0 backdrop:bg-ink/60">
+    <div class="flex items-center justify-between border-b border-line p-4"><h2 class="font-display text-lg font-bold">Choose an image</h2>
+      <button type="button" data-close-picker class="grid size-10 place-items-center rounded-full hover:bg-tint" aria-label="Close">{{ icon("x") }}</button></div>
+    <div class="max-h-[65svh] overflow-y-auto p-4">
+      {% if media.length %}
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
+          {% for m in media %}
+            <li><button type="button" data-pick-id="{{ m.id }}" data-pick-src="{{ (m.variants[0].src) if m.variants.length else m.src }}" class="block w-full overflow-hidden rounded-xl border-2 border-transparent bg-tint text-left hover:border-brand focus:border-brand">
+              <img src="{{ (m.variants[0].src) if m.variants.length else m.src }}" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover"><span class="block truncate p-2 text-xs">{{ tr(m.alt, "en") }}</span></button></li>
+          {% endfor %}
+        </ul>
+      {% else %}<p class="text-muted">No images yet.</p>{% endif %}
+    </div>
+    <p class="border-t border-line p-4 text-sm"><a href="/admin/media" target="_blank" class="font-semibold text-brand">Upload new images in the Media library →</a> then reopen this window.</p>
+  </dialog>
+{% endblock %}

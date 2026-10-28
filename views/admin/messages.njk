@@ -1,0 +1,33 @@
+{% extends "admin/layout.njk" %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div><h1 class="font-display text-3xl font-extrabold">Messages & inquiries</h1>
+      <p class="mt-2 max-w-2xl text-sm text-muted">Personal data: do not share outside the office. When a sender asks for their data to be deleted, an Admin can delete the message (Kenya Data Protection Act).</p></div>
+    <div class="flex flex-wrap gap-2">
+      <a href="/admin/messages/export.csv" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-bold text-white">{{ icon("download", "size-4") }} Export all (CSV)</a>
+      <a href="/admin/messages/export.csv?type=media" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-amber px-4 text-sm font-bold text-ink">{{ icon("download", "size-4") }} Export media inquiries</a>
+    </div>
+  </div>
+  <form method="get" class="mt-6 flex flex-wrap gap-2">
+    <select name="type" aria-label="Type" class="min-h-11 rounded-xl border border-line bg-white px-3"><option value="">All types</option><option value="general" {% if type == "general" %}selected{% endif %}>General</option><option value="media" {% if type == "media" %}selected{% endif %}>Media inquiry</option></select>
+    <select name="status" aria-label="Status" class="min-h-11 rounded-xl border border-line bg-white px-3"><option value="">Any status</option>{% for s in ["new", "read", "replied"] %}<option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s | capitalize }}</option>{% endfor %}</select>
+    <button class="min-h-11 rounded-xl border border-line bg-white px-4 font-semibold">Filter</button>
+  </form>
+  <div class="mt-6 overflow-x-auto rounded-card border border-line bg-white">
+    <table class="w-full text-left text-sm">
+      <thead class="border-b border-line bg-tint/60 text-xs tracking-wider text-muted uppercase"><tr><th class="px-4 py-3">Subject</th><th class="px-4 py-3">From</th><th class="px-4 py-3">Type</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Received</th></tr></thead>
+      <tbody class="divide-y divide-line">
+        {% for m in items %}
+          <tr class="hover:bg-tint/40 {{ 'font-bold' if m.status == 'new' }}">
+            <td class="px-4 py-3"><a href="/admin/messages/{{ m.id }}" class="text-brand-dark hover:underline">{{ m.subject }}</a></td>
+            <td class="px-4 py-3">{{ m.name }}</td>
+            <td class="px-4 py-3">{{ "Media inquiry" if m.type == "media" else "General" }}</td>
+            <td class="px-4 py-3"><span class="rounded-full px-2 py-0.5 text-xs font-bold {{ 'bg-amber' if m.status == 'new' else ('bg-tint text-brand' if m.status == 'replied' else 'bg-[#eee]') }}">{{ m.status | capitalize }}</span></td>
+            <td class="px-4 py-3 whitespace-nowrap">{{ m.createdAt | date("en", { dateStyle: "medium", timeStyle: "short" }) }}</td>
+          </tr>
+        {% else %}<tr><td colspan="5" class="px-4 py-8 text-center text-muted">No messages.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

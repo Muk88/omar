@@ -1,0 +1,6 @@
+<nav aria-label="{{ t.nav.news }}" class="inline-flex rounded-full border border-line bg-white p-1">
+  {% for k in ["news", "media"] %}
+    <a href="/{{ locale }}/{{ k }}" {% if activeTab == k %}aria-current="page"{% endif %}
+      class="inline-flex min-h-10 items-center rounded-full px-5 text-sm font-semibold {{ 'bg-brand text-white' if activeTab == k else 'text-ink hover:text-brand' }}">{{ t.categories.news if k == "news" else t.pages.news.mediaCentre }}</a>
+  {% endfor %}
+</nav>

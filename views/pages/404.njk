@@ -1,0 +1,12 @@
+{% extends "layouts/base.njk" %}
+{% set meta = { title: t.notFound.title, noindex: true } %}
+{% block content %}
+  <section class="relative isolate overflow-hidden bg-[#f4f8f3]">
+    <div class="container-site flex min-h-[60svh] flex-col items-start justify-center py-20">
+      <p aria-hidden="true" class="font-poster text-[28vw] leading-none text-brand/15 sm:text-[12rem]">404</p>
+      <h1 class="-mt-6 font-poster text-5xl text-ink uppercase sm:text-6xl">{{ t.notFound.title }}</h1>
+      <p class="mt-4 max-w-md text-muted">{{ t.notFound.text }}</p>
+      <a href="/{{ locale }}" class="mt-8 inline-flex min-h-12 items-center rounded-full bg-amber px-7 font-display font-semibold text-ink hover:bg-amber-dark">{{ t.notFound.home }}</a>
+    </div>
+  </section>
+{% endblock %}

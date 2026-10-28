@@ -1,0 +1,149 @@
+{% set pillarIcons = { "briefcase": "briefcase", "anchor": "anchor", "heart-pulse": "heart-pulse", "graduation-cap": "graduation-cap", "droplets": "droplets", "users": "users", "building": "building-2", "palmtree": "palmtree", "shield": "shield" } %}
+
+{# About strip #}
+<section class="py-16 sm:py-24">
+  <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div data-reveal class="relative mx-auto w-full max-w-md lg:max-w-none">
+      <div aria-hidden="true" class="absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-card bg-amber sm:-bottom-6 sm:-left-6"></div>
+      <div aria-hidden="true" class="absolute -top-4 -right-4 size-28 rounded-card border-4 border-brand sm:-top-6 sm:-right-6"></div>
+      {{ ui.brandImage(home.about.image, "4/5", "(min-width: 1024px) 40vw, 90vw", duotone=true, cls="relative") }}
+    </div>
+    <div data-reveal style="--reveal-delay: .1s">
+      {{ ui.sectionHeading(t.home.aboutEyebrow, home.about.heading) }}
+      <p class="mt-6 text-base leading-relaxed text-muted sm:text-lg">{{ home.about.body | ph }}</p>
+      <div class="mt-8">{{ ui.btn("/" ~ locale ~ "/about", t.cta.learnMore, "green", "lg", srExtra=t.cta.aboutHim) }}</div>
+    </div>
+  </div>
+</section>
+
+{# Key numbers #}
+{% if home.keyNumbers.length %}
+<section class="relative overflow-hidden bg-brand-deep py-16 text-white sm:py-24">
+  <div aria-hidden="true" class="absolute -right-24 -bottom-24 size-80 rotate-12 rounded-[3rem] border-[10px] border-amber/20"></div>
+  <div class="container-site relative">
+    {{ ui.sectionHeading(t.home.numbersEyebrow, t.home.numbersTitle, tone="dark") }}
+    <ul class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
+      {% for n in home.keyNumbers %}
+        <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.08 }}s" class="bg-brand-deep p-6 sm:p-8">
+          <p class="font-display text-4xl font-extrabold text-amber sm:text-5xl">
+            <span data-count-to="{{ n.value }}"><span class="sr-only">{{ n.prefix }}{{ n.value }}{{ n.suffix }}</span><span aria-hidden="true">{{ n.prefix }}<span data-count-value>{{ n.value }}</span>{{ n.suffix }}</span></span>
+          </p>
+          <p class="mt-3 text-sm text-white/85 sm:text-base">{{ n.label | ph }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{# Vision pillars #}
+<section class="bg-tint py-16 sm:py-24">
+  <div class="container-site">
+    {{ ui.sectionHeading(t.home.visionEyebrow, t.home.visionTitle, t.home.visionIntro) }}
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for p in pillars %}
+        <li data-reveal style="--reveal-delay: {{ (loop.index0 % 3) * 0.08 }}s">
+          <a href="/{{ locale }}/vision#{{ p.slug }}" class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lift sm:p-8">
+            <span aria-hidden="true" class="absolute top-0 right-0 h-1.5 w-0 bg-amber transition-all duration-500 group-hover:w-full"></span>
+            <span class="grid size-14 place-items-center rounded-2xl bg-brand text-white transition-transform duration-300 group-hover:rotate-[-6deg]">{{ icon(pillarIcons[p.icon] or "briefcase", "size-7") }}</span>
+            <span class="mt-6 font-display text-xl font-bold text-ink">{{ p.title }}</span>
+            <span class="mt-2 text-sm text-muted">{{ p.summary | ph }}</span>
+            <span class="mt-6 text-sm font-bold text-brand">{{ t.cta.learnMore }} →</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# Latest news #}
+{% if posts.length %}
+<section class="py-16 sm:py-24">
+  <div class="container-site">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      {{ ui.sectionHeading(t.home.newsEyebrow, t.home.newsTitle) }}
+      {{ ui.btn("/" ~ locale ~ "/news", t.home.allNews, "outline-dark", cls="self-start sm:self-auto") }}
+    </div>
+    <ul class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {% for post in posts %}
+        <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.08 }}s" class="{{ 'md:col-span-2 lg:col-span-1' if loop.first }}">{{ ui.newsCard(post) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{# Events + featured video #}
+<section class="bg-ink py-16 text-white sm:py-24">
+  <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-5">
+      {{ ui.sectionHeading(t.home.eventsEyebrow, t.home.eventsTitle, tone="dark") }}
+      <ul class="mt-10 space-y-4">
+        {% for e in events %}
+          <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.08 }}s">
+            <a href="/{{ locale }}/events/{{ e.slug }}" class="group flex gap-4 rounded-card border border-white/10 bg-white/5 p-4 transition hover:border-amber hover:bg-white/10 sm:gap-5 sm:p-5">
+              <span class="grid w-16 shrink-0 place-items-center rounded-xl bg-brand py-2 text-center font-display leading-tight">
+                <span class="block text-2xl font-extrabold">{{ e.date | date(locale, { day: "numeric" }) }}</span>
+                <span class="block text-xs font-bold text-white uppercase">{{ e.date | date(locale, { month: "short" }) }}</span>
+              </span>
+              <span class="min-w-0">
+                <span class="block font-display text-lg font-bold group-hover:text-amber">{{ e.title | ph }}</span>
+                <span class="mt-1 flex items-center gap-1.5 text-sm text-white/70">{{ icon("map-pin", "size-4 text-amber") }} {{ e.location | ph }}</span>
+              </span>
+            </a>
+          </li>
+        {% else %}
+          <li class="rounded-card border border-white/10 p-6 text-white/70">{{ t.pages.events.noUpcoming }}</li>
+        {% endfor %}
+      </ul>
+      <a href="/{{ locale }}/events" class="mt-6 inline-block text-sm font-bold text-amber hover:underline">{{ t.home.allEvents }} →</a>
+    </div>
+    <div id="featured-video" class="scroll-mt-24 lg:col-span-7">
+      {{ ui.sectionHeading(t.home.videoEyebrow, t.home.videoTitle, tone="dark") }}
+      <div data-reveal class="relative mt-10 aspect-video overflow-hidden rounded-card bg-brand-deep shadow-lift">
+        {% if home.featuredVideo.youtubeId %}
+          {% set yt = home.featuredVideo %}{% include "partials/youtube.njk" %}
+        {% else %}
+          <div class="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,var(--brand-deep),var(--ink))] p-6 text-center">
+            <div><span class="mx-auto grid size-20 place-items-center rounded-full bg-amber text-ink">{{ icon("play", "ml-1 size-8 fill-current") }}</span>
+            <p class="mt-4 text-sm text-white/70">{{ t.home.noVideo }}</p></div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Social #}
+{% if site.socials.length %}
+<section class="py-16 sm:py-24">
+  <div class="container-site">
+    {{ ui.sectionHeading(t.home.socialEyebrow, t.home.socialTitle, t.home.socialIntro, align="center") }}
+    <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      {% for s in site.socials %}
+        <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.06 }}s" class="{{ 'col-span-2 sm:col-span-1' if (loop.last and site.socials.length % 2) }}">
+          <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col items-center gap-3 rounded-card border border-line bg-white p-6 text-center transition hover:-translate-y-1 hover:border-brand hover:bg-brand hover:text-white hover:shadow-lift">
+            <span class="grid size-14 place-items-center rounded-full bg-tint text-brand transition group-hover:bg-amber group-hover:text-ink">{{ ui.socialIcon(s.platform, "size-6") }}</span>
+            <span class="font-display font-bold">{{ ui.socialLabels[s.platform] }}</span>
+            {% if s.handle %}<span class="text-xs text-muted group-hover:text-white/80">{{ s.handle | ph }}</span>{% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{# Vision banner #}
+<section class="container-site pb-16 sm:pb-24">
+  <div data-reveal class="relative isolate overflow-hidden rounded-[2rem] bg-brand px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
+    <div aria-hidden="true" class="absolute -top-16 -right-16 -z-10 size-64 rotate-12 rounded-[2.5rem] bg-amber sm:size-80"></div>
+    <div aria-hidden="true" class="absolute -top-8 -right-8 -z-10 size-64 rotate-12 rounded-[2.5rem] bg-brand-dark/60 sm:size-80"></div>
+    <div aria-hidden="true" class="absolute -bottom-24 -left-10 -z-10 size-72 rounded-full bg-brand-deep/60"></div>
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-extrabold sm:text-4xl lg:text-5xl">{{ t.home.bannerTitle }}</h2>
+      <p class="mt-4 text-base text-white sm:text-lg">{{ t.home.bannerText }}</p>
+      {{ ui.btn("/" ~ locale ~ "/vision", t.cta.learnMore, size="lg", cls="mt-8", srExtra=t.cta.aboutVision) }}
+    </div>
+  </div>
+</section>

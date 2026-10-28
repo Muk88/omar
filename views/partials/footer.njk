@@ -1,0 +1,43 @@
+<footer class="relative overflow-hidden bg-ink text-white">
+  <div aria-hidden="true" class="absolute -top-40 -right-40 size-96 rounded-full bg-brand/30 blur-3xl"></div>
+  <div class="container-site relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
+    <div class="space-y-4 sm:col-span-2 lg:col-span-1">
+      {% set logoLight = true %}{% include "partials/logo.njk" %}{% set logoLight = false %}
+      <p class="max-w-xs text-sm text-white/70">{{ t.footer.tagline }}</p>
+      <ul class="flex flex-wrap gap-2" aria-label="{{ t.footer.follow }}">
+        {% for s in site.socials %}
+          <li><a href="{{ s.url }}" aria-label="{{ ui.socialLabels[s.platform] }}" target="_blank" rel="noopener noreferrer" class="grid size-11 place-items-center rounded-full bg-white/10 transition hover:bg-amber hover:text-ink">{{ ui.socialIcon(s.platform) }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <nav aria-label="{{ t.footer.explore }}">
+      <h2 class="mb-4 text-sm font-bold tracking-widest text-amber uppercase">{{ t.footer.explore }}</h2>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-1">
+        <li><a href="/{{ locale }}" class="text-white/80 hover:text-amber">{{ t.nav.home }}</a></li>
+        {% for item in nav %}<li><a href="/{{ locale }}{{ item.path }}" class="text-white/80 hover:text-amber">{{ item.label }}</a></li>{% endfor %}
+        <li><a href="/{{ locale }}/contact" class="text-white/80 hover:text-amber">{{ t.nav.contact }}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="mb-4 text-sm font-bold tracking-widest text-amber uppercase">{{ t.footer.contact }}</h2>
+      <ul class="space-y-3 text-sm text-white/80">
+        {% if site.address %}<li class="flex gap-3">{{ icon("map-pin", "mt-0.5 size-4 shrink-0 text-amber") }}<span>{{ site.address | ph }}</span></li>{% endif %}
+        {% if site.phone %}<li class="flex gap-3">{{ icon("phone", "mt-0.5 size-4 shrink-0 text-amber") }}
+          {% if site.phone | isPlaceholder %}<span>{{ site.phone | ph }}</span>{% else %}<a href="tel:{{ site.phone | replace(' ', '') }}" class="hover:text-amber">{{ site.phone }}</a>{% endif %}</li>{% endif %}
+        {% if site.email %}<li class="flex gap-3">{{ icon("mail", "mt-0.5 size-4 shrink-0 text-amber") }}<a href="mailto:{{ site.email }}" class="hover:text-amber">{{ site.email }}</a></li>{% endif %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-4 text-sm font-bold tracking-widest text-amber uppercase">{{ t.footer.legal }}</h2>
+      <ul class="space-y-2 text-sm">
+        {% for k in ["privacy", "terms", "cookies"] %}<li><a href="/{{ locale }}/legal/{{ k }}" class="text-white/80 hover:text-amber">{{ t.footer[k] }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-col gap-2 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {{ year() }} Hassan Omar. {{ t.footer.rights }}</p>
+      {% if site.publishedBy %}<p>{{ site.publishedBy | ph }}</p>{% endif %}
+    </div>
+  </div>
+</footer>

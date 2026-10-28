@@ -1,0 +1,43 @@
+{% extends "admin/layout.njk" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <div class="rounded-card border border-brand/20 bg-tint p-6 sm:p-8">
+    <h1 class="font-display text-2xl font-extrabold sm:text-3xl">Welcome, {{ user.name }} 👋</h1>
+    <p class="mt-2 max-w-3xl text-muted">Save as <strong>Draft</strong> to work privately, use <strong>Preview</strong> to see the page, then set the status to <strong>Published</strong>. Only publish verified facts (see the content checklist).</p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      {% for item in [["Post news or a press statement", "/admin/c/posts/new"], ["Add an event", "/admin/c/events/new"], ["Upload photos", "/admin/media"], ["Read messages", "/admin/messages"], ["Edit the home page", "/admin/pages/home"], ["Contact details & social links", "/admin/pages/site"]] %}
+        <a href="{{ item[1] }}" class="inline-flex min-h-11 items-center rounded-full border border-brand bg-white px-4 text-sm font-semibold text-brand-dark hover:bg-brand hover:text-white">{{ item[0] }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% if not hasSharp %}<p class="mt-6 rounded-xl border border-amber-dark bg-amber/10 p-4 text-sm">Image optimisation is off on this server (the “sharp” module could not load). Uploads still work, but resize large photos before uploading (max ~2000px wide).</p>{% endif %}
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <section class="rounded-card border border-line bg-white p-6">
+      <div class="flex items-center justify-between"><h2 class="font-display text-lg font-bold">Latest messages</h2><a href="/admin/messages" class="text-sm font-semibold text-brand">All messages →</a></div>
+      <ul class="mt-4 divide-y divide-line">
+        {% for m in messages %}
+          <li><a href="/admin/messages/{{ m.id }}" class="flex items-center justify-between gap-3 py-3 hover:text-brand">
+            <span class="min-w-0"><span class="block truncate font-semibold">{{ m.subject }}</span><span class="block truncate text-sm text-muted">{{ m.name }} · {{ "Media inquiry" if m.type == "media" else "General" }}</span></span>
+            {% if m.status == "new" %}<span class="rounded-full bg-amber px-2 py-0.5 text-xs font-bold">New</span>{% endif %}</a></li>
+        {% else %}<li class="py-3 text-sm text-muted">No messages yet.</li>{% endfor %}
+      </ul>
+    </section>
+    <section class="rounded-card border border-line bg-white p-6">
+      <h2 class="font-display text-lg font-bold">Drafts and scheduled items</h2>
+      <ul class="mt-4 divide-y divide-line">
+        {% for d in drafts %}
+          <li><a href="/admin/c/{{ d._collection }}/{{ d.id }}" class="flex items-center justify-between gap-3 py-3 hover:text-brand">
+            <span class="truncate font-semibold">{{ tr(d.title, "en") }}</span>
+            <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-bold {{ 'bg-ink text-white' if d.status != 'published' else 'bg-amber' }}">{{ "Draft" if d.status != "published" else "Scheduled" }}</span></a></li>
+        {% else %}<li class="py-3 text-sm text-muted">Nothing waiting. Everything is published.</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+  <section class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+    {% for key, c in nav.collections %}
+      <a href="/admin/c/{{ key }}" class="rounded-card border border-line bg-white p-5 hover:border-brand">
+        <span class="block font-display text-3xl font-extrabold text-brand">{{ counts[key] }}</span><span class="text-sm font-semibold">{{ c.label }}</span></a>
+    {% endfor %}
+  </section>
+{% endblock %}

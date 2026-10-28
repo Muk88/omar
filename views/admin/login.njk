@@ -1,0 +1,13 @@
+{% extends "admin/auth-layout.njk" %}
+{% block content %}
+  {% include "admin/_input.njk" %}
+  <h1 class="font-display text-2xl font-extrabold">Sign in</h1>
+  {% if error %}<p role="alert" class="mt-4 rounded-xl bg-red-50 p-3 text-sm font-medium text-red-800">{{ error }}</p>{% endif %}
+  <form method="post" action="/admin/login" class="mt-6 space-y-4">
+    <input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="next" value="{{ next }}">
+    <div><label for="email" class="text-sm font-bold">Email</label><input id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required autofocus class="{{ inputCls }}"></div>
+    <div><label for="password" class="text-sm font-bold">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required class="{{ inputCls }}"></div>
+    <button class="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand font-display font-bold text-white hover:bg-brand-dark">Sign in</button>
+  </form>
+  <p class="mt-6 text-xs text-muted">Forgot your password? Ask an Admin to set a new one under Team.</p>
+{% endblock %}
