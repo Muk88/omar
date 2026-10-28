@@ -75,10 +75,11 @@
 
 {# Events + featured video #}
 <section class="bg-ink py-16 text-white sm:py-24">
+  {% set hasVideo = home.featuredVideo.youtubeId %}
   <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-12">
-    <div class="lg:col-span-5">
+    <div class="{{ 'lg:col-span-5' if hasVideo else 'lg:col-span-12' }}">
       {{ ui.sectionHeading(t.home.eventsEyebrow, t.home.eventsTitle, tone="dark") }}
-      <ul class="mt-10 space-y-4">
+      <ul class="mt-10 {{ 'space-y-4' if hasVideo else 'grid gap-4 md:grid-cols-2 lg:grid-cols-3' }}">
         {% for e in events %}
           <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.08 }}s">
             <a href="/{{ locale }}/events/{{ e.slug }}" class="group flex gap-4 rounded-card border border-white/10 bg-white/5 p-4 transition hover:border-amber hover:bg-white/10 sm:gap-5 sm:p-5">
@@ -98,19 +99,16 @@
       </ul>
       <a href="/{{ locale }}/events" class="mt-6 inline-block text-sm font-bold text-amber hover:underline">{{ t.home.allEvents }} →</a>
     </div>
+    {% if hasVideo %}
     <div id="featured-video" class="scroll-mt-24 lg:col-span-7">
       {{ ui.sectionHeading(t.home.videoEyebrow, t.home.videoTitle, tone="dark") }}
       <div data-reveal class="relative mt-10 aspect-video overflow-hidden rounded-card bg-brand-deep shadow-lift">
         {% if home.featuredVideo.youtubeId %}
           {% set yt = home.featuredVideo %}{% include "partials/youtube.njk" %}
-        {% else %}
-          <div class="absolute inset-0 grid place-items-center bg-[linear-gradient(135deg,var(--brand-deep),var(--ink))] p-6 text-center">
-            <div><span class="mx-auto grid size-20 place-items-center rounded-full bg-amber text-ink">{{ icon("play", "ml-1 size-8 fill-current") }}</span>
-            <p class="mt-4 text-sm text-white/70">{{ t.home.noVideo }}</p></div>
-          </div>
         {% endif %}
       </div>
     </div>
+    {% endif %}
   </div>
 </section>
 

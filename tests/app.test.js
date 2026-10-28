@@ -60,8 +60,9 @@ test("root redirects by language", async () => {
 test("all public pages render in both languages", async () => {
   const { call } = client();
   const post = store.all("posts")[0].slug;
-  const event = store.all("events")[0].slug;
-  const project = store.all("projects")[0].slug;
+  // The starter content has no events or projects: add one of each to cover their pages.
+  const event = store.insert("events", { title: { en: "Test event" }, slug: "test-event", startDate: "2099-01-01T09:00:00.000Z", status: "published", scope: "mombasa" }).slug;
+  const project = store.insert("projects", { title: { en: "Test project" }, slug: "test-project", status: "published", category: "community", stage: "ongoing" }).slug;
   const paths = ["", "/about", "/work", "/projects", `/projects/${project}`, "/vision", "/uda", "/news", `/news/${post}`, "/media", "/events", `/events/${event}`, "/contact", "/legal/privacy", "/legal/terms", "/legal/cookies"];
   for (const locale of ["en", "sw"]) {
     for (const p of paths) {

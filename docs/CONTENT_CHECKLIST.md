@@ -1,6 +1,6 @@
 # Content checklist: what the office needs to provide
 
-Everything below is currently a **placeholder** on the site (orange dashed boxes or “[Sample …]” items). Each can be filled in from the admin panel, so no developer is needed.
+The starter content now uses verified public facts (see [CONTENT_SOURCES.md](CONTENT_SOURCES.md)), and there are no sample items. Sections without content stay hidden until something is added. Everything below can be added from the admin panel, so no developer is needed.
 
 ## Contact and settings (Admin → Site settings & contacts)
 - [ ] Office phone number
@@ -19,8 +19,8 @@ Everything below is currently a **placeholder** on the site (orange dashed boxes
 - [ ] Written permission or credit for every photo not taken by the office
 
 ## Biography and record (Admin → About page, Track record)
-- [ ] Full verified biography: early life, education, family, career
-- [ ] Exact years for: student leadership, legal / human rights work, EALA membership, UDA Vice Chairman
+- [ ] Confirm the biography and timeline drawn from public sources (CONTENT_SOURCES.md)
+- [ ] Add: early life, family, and exact years of student leadership and of the KNCHR vice-chair role
 - [ ] Key achievements for each role (verified, with sources where possible)
 - [ ] Values: a short description for each
 - [ ] Personal story, in his own words, approved by the office
@@ -29,10 +29,11 @@ Everything below is currently a **placeholder** on the site (orange dashed boxes
 ## Vision and party (Admin → Vision pillars, UDA & the Party page)
 - [ ] Approved summary and plan for each pillar: Jobs and Youth, Port and Blue Economy, Healthcare, Education, Water, Housing, Tourism, Security, Women and PWD Inclusion
 - [ ] Responsibilities of the Secretary General (approved by the party)
-- [ ] Party agenda points in the party's official wording
+- [ ] Party agenda: confirm the five manifesto pillars or replace them with the party's official wording
 
 ## News, events, projects, media
-- [ ] Replace or delete every “[Sample …]” news post, event and project
+- [ ] Confirm the two starter news posts (UDA Secretary General confirmation; EALA election) or replace them
+- [ ] Add upcoming events and verified projects
 - [ ] Featured YouTube video link and title (Home page)
 - [ ] Links to past media coverage (“In the media”)
 

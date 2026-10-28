@@ -137,16 +137,12 @@
     </div>
   </section>
 
+  {% if site.mapEmbedUrl.startsWith("https://www.openstreetmap.org/") %}
   <section aria-labelledby="map-title" class="pb-16 sm:pb-24">
     <div class="container-site">
       <h2 id="map-title" class="sr-only">{{ c.mapTitle }}</h2>
-      {% if site.mapEmbedUrl.startsWith("https://www.openstreetmap.org/") %}
-        <iframe title="{{ c.mapTitle }}" src="{{ site.mapEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer" class="h-80 w-full rounded-card border border-line sm:h-96"></iframe>
-      {% else %}
-        <div class="grid h-64 place-items-center rounded-card border border-dashed border-line bg-tint p-6 text-center text-muted">
-          <p class="flex items-center gap-2">{{ icon("map-pin", "size-5 text-brand") }} {{ c.mapPending }}</p>
-        </div>
-      {% endif %}
+      <iframe title="{{ c.mapTitle }}" src="{{ site.mapEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer" class="h-80 w-full rounded-card border border-line sm:h-96"></iframe>
     </div>
   </section>
+  {% endif %}
 {% endblock %}

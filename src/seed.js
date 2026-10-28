@@ -4,7 +4,7 @@ const { store } = require("./store");
 const s = require("../seed/content");
 
 const L = (en) => ({ en, sw: "" }); // localized field; Kiswahili falls back to English until translated
-const html = (paragraphs) => paragraphs.map((p) => (p.startsWith("## ") ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p)}</p>`)).join("");
+const html = (paragraphs = []) => paragraphs.map((p) => (p.startsWith("## ") ? `<h2>${esc(p.slice(3))}</h2>` : `<p>${esc(p)}</p>`)).join("");
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const slugify = (v) =>
   v
@@ -54,7 +54,7 @@ function seed() {
       intro: L(s.seedAbout.intro),
       portrait: photoIds.rallyPortrait,
       biography: L(html(s.seedAbout.biography)),
-      values: s.seedAbout.values.map((v) => ({ title: L(v.title), text: L(v.text) })),
+      values: (s.seedAbout.values || []).map((v) => ({ title: L(v.title), text: L(v.text) })),
       personalStory: L(html(s.seedAbout.personalStory)),
       storyImage: photoIds.seated,
     },
@@ -71,7 +71,9 @@ function seed() {
   );
   store.write(
     "timeline",
-    s.seedTimeline.map((t) => stamp({ title: L(t.title), period: t.period, role: t.role, description: L(t.description), highlights: [], image: "", order: t.order })),
+    s.seedTimeline.map((t) =>
+      stamp({ title: L(t.title), period: t.period, role: t.role, description: L(t.description), highlights: (t.highlights || []).map(L), image: "", order: t.order }),
+    ),
   );
   taken = new Set();
   store.write(
@@ -81,10 +83,10 @@ function seed() {
         title: L(p.title),
         slug: uniqueSlug(p.title, taken),
         excerpt: L(p.excerpt),
-        content: L(html([s.TODO])),
+        content: L(html(p.content)),
         coverImage: photoIds[p.image],
         category: p.category,
-        tags: p.tags,
+        tags: p.tags || [],
         featured: p.featured,
         status: "published",
         publishAt: p.publishedAt,
@@ -99,7 +101,7 @@ function seed() {
         title: L(e.title),
         slug: uniqueSlug(e.title, taken),
         summary: L(e.summary),
-        description: L(html([s.TODO])),
+        description: L(html(e.description)),
         image: "",
         startDate: e.startDate,
         endDate: "",
@@ -122,7 +124,7 @@ function seed() {
         summary: L(p.summary),
         goal: L(p.goal),
         location: p.location,
-        impact: L(html([s.TODO])),
+        impact: L(html(p.impact)),
         coverImage: photoIds[p.image],
         gallery: [],
         category: p.category,
@@ -136,7 +138,7 @@ function seed() {
     "gallery",
     s.seedGallery.map((g) => stamp({ type: "photo", image: photoIds[g.image], youtubeUrl: "", caption: L(g.caption), album: g.album, date: "" })),
   );
-  store.write("pressLinks", []);
+  store.write("pressLinks", (s.seedPress || []).map((p) => stamp(p)));
 }
 
 /** First start on a new server: load the starter content so the site is never blank. */

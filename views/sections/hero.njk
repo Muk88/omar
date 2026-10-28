@@ -4,6 +4,7 @@
 {% set parts = words.split(" ") %}
 {% set nameA = parts[0] %}{% set nameB = parts[1] or "" %}
 {% set nextEvent = events[0] %}
+{% set hasVideo = home.featuredVideo.youtubeId %}
 {% set nameSize = "text-[17.5vw] sm:text-[16vw] lg:text-[min(14vw,13.5rem)]" %}
 
 {% macro yearMark(cls, id) %}
@@ -64,8 +65,8 @@
       </div>
     </div>
     <div class="pointer-events-none hidden items-end justify-between gap-6 lg:flex [&>*]:pointer-events-auto">
-      {{ videoCard("w-80") }}
-      {{ eventCard("w-80") }}
+      {% if hasVideo %}{{ videoCard("w-80") }}{% else %}<span></span>{% endif %}
+      {% if nextEvent %}{{ eventCard("w-80") }}{% endif %}
     </div>
   </div>
 
@@ -87,8 +88,10 @@
     <div aria-hidden="true" class="absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#f4f8f3] to-transparent lg:h-24"></div>
   </div>
 
+  {% if hasVideo or nextEvent %}
   <div class="relative z-30 container-site grid gap-3 pt-2 pb-10 sm:grid-cols-2 lg:hidden">
-    {{ videoCard() }}
-    {{ eventCard() }}
+    {% if hasVideo %}{{ videoCard() }}{% endif %}
+    {% if nextEvent %}{{ eventCard() }}{% endif %}
   </div>
+  {% else %}<div class="pb-10 lg:hidden"></div>{% endif %}
 </section>

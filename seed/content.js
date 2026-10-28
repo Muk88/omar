@@ -1,9 +1,9 @@
 /**
- * Starter content loaded into the CMS by the seed (see scripts/seed.js).
- * Only facts supplied in the brief are stated. Everything else is marked
- * "[Add verified content]" or "[Sample …]" so nothing unverified goes live by accident.
+ * Starter content loaded on first start (see src/seed.js; reload with `npm run seed -- --force`).
+ * Facts below come from public reporting (sources listed in docs/CONTENT_SOURCES.md) and must be
+ * confirmed by the office. Nothing here is a policy promise. Unknown details are left empty, so the
+ * matching sections stay hidden until the office adds them in the admin panel.
  */
-const TODO = "[Add verified content]";
 
 /** Official photos in public/images/hassan, registered in the media library by the seed. */
 const seedPhotos = {
@@ -15,20 +15,15 @@ const seedPhotos = {
   seated: { file: "hassan-omar-seated.jpg", alt: "Hassan Omar seated at a UDA event" },
 };
 
+// Contact details and social links are left empty until the office confirms them (Admin → Site settings).
 const seedSettings = {
-  phone: "[Add office phone]",
+  phone: "",
   email: "",
   mediaEmail: "",
-  address: "[Add office address], Mombasa, Kenya",
+  address: "Mombasa, Kenya",
   whatsapp: "",
-  socials: [
-    { platform: "x", url: "#", handle: "[Add handle]" },
-    { platform: "facebook", url: "#", handle: "[Add page]" },
-    { platform: "instagram", url: "#", handle: "[Add handle]" },
-    { platform: "tiktok", url: "#", handle: "[Add handle]" },
-    { platform: "youtube", url: "#", handle: "[Add channel]" },
-  ],
-  publishedBy: "Published by [Add publisher name and address]",
+  socials: [],
+  publishedBy: "",
   partyUrl: "",
 };
 
@@ -36,49 +31,52 @@ const seedHome = {
   eyebrow: "Mombasa Governor 2027",
   tagline: "UDA Secretary General | Mombasa Governor 2027",
   intro:
-    "Secretary General of the United Democratic Alliance, former Senator for Mombasa County, former Member of the East African Legislative Assembly, lawyer and human rights advocate.",
+    "Secretary General of the United Democratic Alliance, Member of the East African Legislative Assembly, Mombasa County's first Senator, lawyer and human rights advocate.",
   aboutHeading: "From student leader to Secretary General",
-  aboutBody: `Hassan Omar Hassan has served as Secretary General of the United Democratic Alliance (UDA) since August 2024, having previously served as the party's Vice Chairman. He was Senator for Mombasa County from 2013 to 2017 and later a Member of the East African Legislative Assembly. Before elective politics he worked as a lawyer and human rights advocate, and his public life began in student leadership. ${TODO}`,
+  aboutBody:
+    "Hassan Omar Hassan has served as Secretary General of the United Democratic Alliance (UDA) since August 2024, after serving as the party's Vice Chairperson. He was Mombasa County's first Senator (2013–2017) and was elected to the East African Legislative Assembly in 2022. Before elective politics he was a lawyer and a commissioner of the Kenya National Commission on Human Rights, and his public life began in student leadership at Moi University.",
   keyNumbers: [
-    { value: 2013, label: "Elected Senator for Mombasa County" },
+    { value: 2013, label: "Elected Mombasa County's first Senator" },
+    { value: 2022, label: "Elected to the East African Legislative Assembly" },
     { value: 2024, label: "Became UDA Secretary General" },
-    { value: 2027, label: "Running for Governor of Mombasa" },
+    { value: 2027, label: "Aspirant, Governor of Mombasa County" },
   ],
-  videoTitle: "[Add featured video]",
+  videoTitle: "",
 };
 
 const seedAbout = {
   intro:
-    "Lawyer, human rights advocate, former Senator for Mombasa County, former Member of the East African Legislative Assembly and Secretary General of the United Democratic Alliance.",
+    "Lawyer, human rights advocate, Mombasa County's first Senator, Member of the East African Legislative Assembly and Secretary General of the United Democratic Alliance.",
   biography: [
-    "Hassan Omar Hassan is the Secretary General of the United Democratic Alliance (UDA), a role he has held since August 2024. He previously served as the party's Vice Chairman.",
-    "He represented Mombasa County in the Senate from 2013 to 2017 and later served as a Member of the East African Legislative Assembly (EALA).",
-    "Before elective office he worked as a lawyer and human rights advocate. His public life began in student leadership.",
-    `${TODO} (early life, education, family and career details).`,
+    "Hassan Omar Hassan was educated at Mombasa Primary School and Lenana School, and studied law at Moi University, where he earned a Bachelor of Laws degree.",
+    "At university he became a student leader, serving as chairman of the Moi University Students Organisation and in leadership roles in the Kenya National Students Union and the Council for University Students of East Africa.",
+    "In January 2007 he was appointed a commissioner of the Kenya National Commission on Human Rights (KNCHR), where he later served as Vice Chairperson and worked on security sector reform. In 2011 he received the Polish Sergio Vieira de Mello Human Rights Prize.",
+    "In 2013 he was elected the first Senator for Mombasa County under the Constitution of Kenya 2010, serving until 2017. In 2022 he was the UDA candidate for Governor of Mombasa.",
+    "In November 2022 Parliament elected him to represent Kenya in the East African Legislative Assembly (EALA), and he was sworn in in Arusha in December 2022.",
+    "He became Vice Chairperson of the United Democratic Alliance in February 2023. On 2 August 2024 the party's National Executive Committee appointed him Secretary General, an appointment confirmed by the Registrar of Political Parties.",
   ],
-  values: [
-    { title: "Service", text: TODO },
-    { title: "Justice and human rights", text: TODO },
-    { title: "Integrity", text: TODO },
-    { title: "Inclusion", text: TODO },
-  ],
-  personalStory: [`${TODO} (his personal story, in his own words, approved by the office).`],
+  values: [],
+  personalStory: [],
 };
 
 const seedParty = {
   intro:
     "As Secretary General of the United Democratic Alliance, Hassan Omar leads the party secretariat and works with party organs across Kenya.",
   role: [
-    "Hassan Omar has served as Secretary General of the United Democratic Alliance (UDA) since August 2024, having previously served as the party's Vice Chairman.",
-    `${TODO} (responsibilities of the Secretary General, approved by the party).`,
+    "Hassan Omar was appointed Secretary General of the United Democratic Alliance (UDA) by the party's National Executive Committee on 2 August 2024. He had served as the party's Vice Chairperson since February 2023.",
+    "The Registrar of Political Parties confirmed the appointment, finding that the process complied with the party's constitution.",
   ],
+  // The pillars of the UDA manifesto as described by the party leadership (People Daily, November 2024).
   agenda: [
-    { title: "[Add agenda point]", text: "Use the party's official wording." },
-    { title: "[Add agenda point]", text: "Use the party's official wording." },
-    { title: "[Add agenda point]", text: "Use the party's official wording." },
+    { title: "Agriculture", text: "" },
+    { title: "Micro, small and medium enterprises (MSME) economy", text: "" },
+    { title: "Housing and settlement", text: "" },
+    { title: "Healthcare", text: "" },
+    { title: "Digital superhighway and creative economy", text: "" },
   ],
 };
 
+// Pillar titles only. Plans are published by the office when approved (the page says so meanwhile).
 const seedPillars = [
   { title: "Jobs and Youth", icon: "briefcase", featured: true },
   { title: "Port and Blue Economy", icon: "anchor", featured: true },
@@ -89,37 +87,71 @@ const seedPillars = [
   { title: "Housing", icon: "building", featured: false },
   { title: "Tourism", icon: "palmtree", featured: false },
   { title: "Security", icon: "shield", featured: false },
-].map((p, i) => ({ ...p, summary: TODO, order: i + 1 }));
+].map((p, i) => ({ ...p, summary: "", order: i + 1 }));
 
 const seedTimeline = [
-  { title: "Student leader", period: "[Add years]", role: "student", description: `His public life began in student leadership. ${TODO}` },
-  { title: "Lawyer and human rights advocate", period: "[Add years]", role: "rights", description: `Worked as a lawyer and human rights advocate. ${TODO}` },
-  { title: "Senator for Mombasa County", period: "2013 – 2017", role: "senate", description: `Represented Mombasa County in the Senate of Kenya. ${TODO}` },
-  { title: "Member of the East African Legislative Assembly", period: "[Add years]", role: "eala", description: `Represented Kenya at the East African Legislative Assembly (EALA). ${TODO}` },
-  { title: "Vice Chairman, United Democratic Alliance", period: "[Add years] – 2024", role: "uda", description: `Served as Vice Chairman of the UDA. ${TODO}` },
-  { title: "Secretary General, United Democratic Alliance", period: "Aug 2024 – present", role: "uda", description: `Leads the UDA party secretariat. ${TODO}` },
-].map((t, i) => ({ ...t, order: i + 1 }));
+  {
+    title: "Student leader, Moi University",
+    period: "Student years",
+    role: "student",
+    description: "Chairman of the Moi University Students Organisation, with leadership roles in the Kenya National Students Union and the Council for University Students of East Africa.",
+  },
+  {
+    title: "Commissioner, Kenya National Commission on Human Rights",
+    period: "From 2007",
+    role: "rights",
+    description: "Appointed a KNCHR commissioner in January 2007 and later served as Vice Chairperson, working on security sector reform.",
+    highlights: ["Polish Sergio Vieira de Mello Human Rights Prize, 2011"],
+  },
+  { title: "Senator for Mombasa County", period: "2013 – 2017", role: "senate", description: "Elected Mombasa County's first Senator under the Constitution of Kenya 2010." },
+  { title: "UDA candidate for Governor of Mombasa", period: "2022", role: "uda", description: "Contested the Mombasa gubernatorial election on the United Democratic Alliance ticket." },
+  {
+    title: "Member of the East African Legislative Assembly",
+    period: "2022 – present",
+    role: "eala",
+    description: "Elected by Parliament in November 2022 to represent Kenya in the 5th EALA; sworn in in Arusha in December 2022.",
+  },
+  { title: "Vice Chairperson, United Democratic Alliance", period: "2023 – 2024", role: "uda", description: "Served as the party's Vice Chairperson from February 2023." },
+  {
+    title: "Secretary General, United Democratic Alliance",
+    period: "Aug 2024 – present",
+    role: "uda",
+    description: "Appointed by the party's National Executive Committee on 2 August 2024; confirmed by the Registrar of Political Parties.",
+  },
+].map((t, i) => ({ highlights: [], ...t, order: i + 1 }));
 
-const inDays = (d) => new Date(Date.now() + d * 86_400_000).toISOString();
-
+// Two factual news items, written in our own words from public reporting (with the source in the text).
 const seedPosts = [
-  { title: "[Sample] Press statement headline: replace or delete", category: "press-statement", image: "pressBriefing", featured: true, publishedAt: inDays(-2) },
-  { title: "[Sample] Party update from the Secretary General", category: "party", image: "meeting", featured: true, publishedAt: inDays(-6) },
-  { title: "[Sample] Community engagement in Mombasa", category: "mombasa", image: "seated", featured: true, publishedAt: inDays(-12) },
-].map((p) => ({ ...p, excerpt: TODO, tags: ["sample"] }));
+  {
+    title: "Hassan Omar confirmed as UDA Secretary General",
+    category: "party",
+    image: "pressBriefing",
+    featured: true,
+    publishedAt: "2024-08-06T09:00:00.000Z",
+    excerpt: "The Registrar of Political Parties confirmed Hassan Omar's appointment as Secretary General of the United Democratic Alliance.",
+    content: [
+      "The Registrar of Political Parties has confirmed Hassan Omar as Secretary General of the United Democratic Alliance (UDA), finding that the appointment complied with the party's constitution.",
+      "The party's National Executive Committee appointed him on 2 August 2024. He previously served as the party's Vice Chairperson.",
+      "Source: The Star and Citizen Digital, August 2024.",
+    ],
+  },
+  {
+    title: "Hassan Omar elected to the East African Legislative Assembly",
+    category: "news",
+    image: "meeting",
+    featured: true,
+    publishedAt: "2022-11-17T12:00:00.000Z",
+    excerpt: "Parliament elected former Mombasa Senator Hassan Omar as one of Kenya's nine members of the East African Legislative Assembly.",
+    content: [
+      "Parliament elected former Mombasa Senator Hassan Omar as one of Kenya's nine representatives to the 5th East African Legislative Assembly (EALA). He led the Kenya Kwanza nominees in the vote.",
+      "The new members took the oath of office in Arusha, Tanzania, in December 2022.",
+      "Source: The Star, November and December 2022.",
+    ],
+  },
+];
 
-const seedEvents = [
-  { title: "[Sample event: replace or delete]", startDate: inDays(14), town: "Mombasa", venue: "[Add venue]", scope: "mombasa" },
-  { title: "[Sample event: replace or delete]", startDate: inDays(30), town: "Mombasa", venue: "[Add venue]", scope: "mombasa" },
-  { title: "[Sample UDA event: replace or delete]", startDate: inDays(45), town: "[Add town]", venue: "[Add venue]", scope: "national" },
-  { title: "[Sample past event: replace or delete]", startDate: inDays(-20), town: "Mombasa", venue: "[Add venue]", scope: "mombasa" },
-].map((e) => ({ ...e, summary: TODO }));
-
-const seedProjects = [
-  { title: "[Sample project: replace or delete]", category: "youth", stage: "ongoing", image: "rally" },
-  { title: "[Sample project: replace or delete]", category: "rights", stage: "completed", image: "meeting" },
-  { title: "[Sample project: replace or delete]", category: "community", stage: "planned", image: "seated" },
-].map((p) => ({ ...p, summary: TODO, goal: TODO, location: "Mombasa" }));
+const seedEvents = []; // add real events in Admin → Events
+const seedProjects = []; // add verified projects in Admin → Projects
 
 const seedGallery = [
   { image: "pressBriefing", caption: "Addressing a UDA press briefing", album: "UDA" },
@@ -127,6 +159,15 @@ const seedGallery = [
   { image: "meeting", caption: "At a UDA meeting", album: "UDA" },
   { image: "seated", caption: "At a UDA event", album: "UDA" },
   { image: "rallyPortrait", caption: "Addressing supporters", album: "UDA" },
+];
+
+// "In the media": public coverage (verify links still work before launch).
+const seedPress = [
+  { title: "Registrar of political parties confirms Hassan Omar as new UDA party SG", outlet: "Citizen Digital", url: "https://www.citizen.digital/news/registrar-of-political-parties-confirms-hassan-omar-as-new-uda-party-sg-n347224", date: "2024-08-06" },
+  { title: "Political parties registrar Nderitu confirms Omar as UDA secretary general", outlet: "The Star", url: "https://www.the-star.co.ke/news/2024-08-06-political-parties-registrar-nderitu-confirms-omar-as-uda-secretary-general", date: "2024-08-06" },
+  { title: "Sankok, Hassan Omar elected to EALA", outlet: "The Star", url: "https://www.the-star.co.ke/news/2022-11-17-sankok-hassan-omar-elected-to-eala", date: "2022-11-17" },
+  { title: "Kenya Kwanza nominates Hassan Omar, Sankok to EALA", outlet: "Kenyans.co.ke", url: "https://www.kenyans.co.ke/news/81522-kenya-kwanza-nominates-hassan-omar-sankok-eala", date: "" },
+  { title: "Hassan Omar awarded Polish prize", outlet: "The Standard", url: "https://www.standardmedia.co.ke/amp/article/2000043925/hassan-omar-awarded-polish-prize", date: "" },
 ];
 
 const REVIEW = "[Draft for review by legal counsel before publication. Replace all bracketed items.]";
@@ -164,7 +205,7 @@ const seedLegal = {
     "## Use of content",
     "Text and photos on this website belong to the office of Hassan Omar or their owners. Journalists may use material from the press kit with credit. Other reuse needs our written permission.",
     "## Links to other websites",
-    "We link to other websites, including the official UDA website and social media. We are not responsible for their content or privacy practices.",
+    "We link to other websites, including the official UDA website, news outlets and social media. We are not responsible for their content or privacy practices.",
     "## Acceptable use",
     "Do not use this website or its contact form to send unlawful, abusive or misleading content, or to attempt to disrupt the service.",
     "## Governing law",
@@ -185,4 +226,18 @@ const seedLegal = {
   ],
 };
 
-module.exports = { TODO, seedPhotos, seedSettings, seedHome, seedAbout, seedParty, seedPillars, seedTimeline, seedPosts, seedEvents, seedProjects, seedGallery, seedLegal };
+module.exports = {
+  seedPhotos,
+  seedSettings,
+  seedHome,
+  seedAbout,
+  seedParty,
+  seedPillars,
+  seedTimeline,
+  seedPosts,
+  seedEvents,
+  seedProjects,
+  seedGallery,
+  seedPress,
+  seedLegal,
+};

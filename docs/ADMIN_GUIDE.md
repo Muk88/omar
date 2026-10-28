@@ -56,6 +56,15 @@ Pages → **Site settings & contacts**. The floating WhatsApp button appears onc
 ### Vision pillars, track record, projects, gallery, “In the media”
 Each has its own section in the menu, and they all work the same way: Add → fill in → Save. Use the **Order** number to control the order (lower numbers first).
 
+## Filling in or replacing the starter content
+
+When the site first starts, it loads starter content built from verified public sources (see [CONTENT_SOURCES.md](CONTENT_SOURCES.md)). Sections with nothing in them (events, projects, values, personal story, featured video, map, social links) **stay hidden until you add something**, so visitors never see empty boxes.
+
+- **To change anything**, open it in the admin and edit it. The website updates as soon as you click Save.
+- **To remove an item** (a news post, timeline entry, gallery photo…), open it and click **Delete** at the bottom.
+- **To add content**, use the steps in *Common tasks* above. Start with **Site settings & contacts**, then **Media library** (photos), **Events** and **News**.
+- **Orange dashed boxes** like `[Add …]` only remain in the Legal pages, where the lawyer must fill in the office details.
+
 ## Messages from the Contact form
 
 **Messages** shows everything sent through *Contact Us*, newest first. New messages are marked *New*, and the office also gets an email for each one.

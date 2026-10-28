@@ -52,6 +52,7 @@
   </section>
   {% endif %}
 
+  {% if about.personalStory | hasText %}
   <section class="py-16 sm:py-24">
     <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
       <div data-reveal class="relative mx-auto w-full max-w-md lg:max-w-none">
@@ -64,5 +65,6 @@
       </div>
     </div>
   </section>
+  {% endif %}
   {% include "partials/contact-strip.njk" %}
 {% endblock %}

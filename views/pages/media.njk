@@ -14,6 +14,7 @@
       </div>
     </div>
   </section>
+  {% if videos.length %}
   <section class="bg-ink py-14 text-white sm:py-20">
     <div class="container-site">
       {{ ui.sectionHeading(p.eyebrow, p.videos, tone="dark") }}
@@ -24,9 +25,10 @@
             <p class="mt-3 font-semibold">{{ v.caption }}</p></li>
           {% endfor %}
         </ul>
-      {% else %}<p class="mt-8 text-white/70">{{ p.noVideos }}</p>{% endif %}
+      {% endif %}
     </div>
   </section>
+  {% endif %}
   <section class="py-14 sm:py-20">
     <div class="container-site grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-7">
