@@ -13,6 +13,7 @@ const fonts = [
   ["@fontsource/inter/files/inter-latin-500-normal.woff2", "inter-500.woff2"],
   ["@fontsource/inter/files/inter-latin-600-normal.woff2", "inter-600.woff2"],
   ["@fontsource/inter/files/inter-latin-700-normal.woff2", "inter-700.woff2"],
+  ["@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-300-normal.woff2", "jakarta-300.woff2"],
   ["@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2", "jakarta-600.woff2"],
   ["@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2", "jakarta-700.woff2"],
   ["@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2", "jakarta-800.woff2"],

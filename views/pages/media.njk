@@ -2,9 +2,7 @@
 {% import "macros.njk" as ui with context %}
 {% set p = t.pages.media %}
 {% block content %}
-  {% call ui.pageHeader(p.eyebrow, p.title, p.intro, null, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.news, href: "/" ~ locale ~ "/news" }, { label: p.eyebrow }]) %}
-    {% set activeTab = "media" %}{% include "partials/media-tabs.njk" %}
-  {% endcall %}
+  {{ ui.pageHeader(p.eyebrow, p.title, p.intro, site.headers.gallery, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.gallery }]) }}
   <section class="py-14 sm:py-20">
     <div class="container-site">
       {{ ui.sectionHeading(p.eyebrow, p.photos) }}

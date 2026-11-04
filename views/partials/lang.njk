@@ -1,6 +1,6 @@
-<nav aria-label="{{ t.nav.language }}" class="rounded-full border border-line bg-white p-0.5 text-xs font-bold {{ langCls }}">
+<nav aria-label="{{ t.nav.language }}" class="rounded-full border p-0.5 text-xs font-bold {{ 'border-white/25' if langDark else 'border-line bg-white' }} {{ langCls }}">
   {% for l in ["en", "sw"] %}
     <a href="/{{ l }}{{ rest }}" hreflang="{{ l }}" lang="{{ l }}" data-lang="{{ l }}" {% if l == locale %}aria-current="true"{% endif %}
-      class="min-w-10 rounded-full px-2.5 py-1.5 text-center uppercase transition-colors {{ 'bg-brand text-white' if l == locale else 'text-ink hover:text-brand' }}">{{ l }}</a>
+      class="inline-block min-w-10 rounded-full px-2.5 py-1 text-center uppercase transition-colors {{ ('bg-amber text-ink' if langDark else 'bg-brand text-white') if l == locale else ('text-white hover:text-amber' if langDark else 'text-ink hover:text-brand') }}">{{ l }}</a>
   {% endfor %}
 </nav>

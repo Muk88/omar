@@ -13,7 +13,10 @@ The starter content now uses verified public facts (see [CONTENT_SOURCES.md](CON
 - [ ] Email addresses that should receive contact-form alerts (set in the server settings)
 
 ## Photos (Admin → Media library)
-- [ ] 1 hero portrait: ideally a high-resolution photo on a plain background, or a cut-out PNG
+- [ ] One hero portrait per slide: high-resolution, plain background or cut-out PNG
+- [ ] A photo from his human-rights (KNCHR) years **without party branding**, to add a Human Rights hero slide
+- [ ] Photos from his EALA and Senate years for those office pages and slides
+- [ ] Wide header photos for Agenda, Blog, Gallery, Events, Projects and Contact
 - [ ] 6–10 event and community photos (landscape) for news, projects and the gallery
 - [ ] 1–2 formal portraits for the About and UDA pages
 - [ ] Written permission or credit for every photo not taken by the office
@@ -26,14 +29,16 @@ The starter content now uses verified public facts (see [CONTENT_SOURCES.md](CON
 - [ ] Personal story, in his own words, approved by the office
 - [ ] Key numbers for the home page (verified figures only)
 
-## Vision and party (Admin → Vision pillars, UDA & the Party page)
+## Offices and agenda (Admin → Offices, Agenda pillars)
 - [ ] Approved summary and plan for each pillar: Jobs and Youth, Port and Blue Economy, Healthcare, Education, Water, Housing, Tourism, Security, Women and PWD Inclusion
+- [ ] For each office: confirm the work, key achievements and any quote (with its source)
 - [ ] Responsibilities of the Secretary General (approved by the party)
 - [ ] Party agenda: confirm the five manifesto pillars or replace them with the party's official wording
 
 ## News, events, projects, media
 - [ ] Confirm the two starter news posts (UDA Secretary General confirmation; EALA election) or replace them
-- [ ] Add upcoming events and verified projects
+- [ ] Add upcoming events and verified projects, each tagged with its office
+- [ ] Photos for each past event (they form the event's own gallery)
 - [ ] Featured YouTube video link and title (Home page)
 - [ ] Links to past media coverage (“In the media”)
 

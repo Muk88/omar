@@ -12,8 +12,9 @@ router.get("/robots.txt", (req, res) => {
 
 /** Every public page in English and Kiswahili, with hreflang alternates. */
 router.get("/sitemap.xml", (req, res) => {
-  const pages = ["", "/about", "/work", "/projects", "/vision", "/uda", "/news", "/media", "/events", "/contact", "/legal/privacy", "/legal/terms", "/legal/cookies"].map((p) => ({ path: p }));
-  for (const [coll, base] of [["posts", "/news"], ["events", "/events"], ["projects", "/projects"]]) {
+  const pages = ["", "/about", "/agenda", "/blog", "/gallery", "/events", "/projects", "/contact", "/legal/privacy", "/legal/terms", "/legal/cookies"].map((p) => ({ path: p }));
+  for (const o of store.all("offices")) pages.push({ path: `/${o.slug}`, lastmod: o.updatedAt });
+  for (const [coll, base] of [["posts", "/blog"], ["events", "/events"], ["projects", "/projects"]]) {
     for (const d of store.all(coll)) if (isLive(d, false) && d.slug) pages.push({ path: `${base}/${d.slug}`, lastmod: d.updatedAt });
   }
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");

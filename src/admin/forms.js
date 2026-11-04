@@ -60,6 +60,11 @@ function parseField(f, raw) {
     }
     case "datetime":
       return [fromLocalInput(clean(raw))];
+    case "office": {
+      const slug = clean(raw);
+      const allowed = new Set([...(f.extra || []).map((o) => o.value), ...store.all("offices").map((o) => o.slug), ""]);
+      return [allowed.has(slug) ? slug : ""];
+    }
     case "image":
     case "document": {
       const id = clean(raw);

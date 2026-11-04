@@ -27,5 +27,13 @@
       </div>
     </div>
   </section>
+  {% if event.gallery.length %}
+  <section class="bg-tint py-14 sm:py-20">
+    <div class="container-site">
+      {{ ui.sectionHeading(t.pages.events.eyebrow, p.gallery) }}
+      <div class="mt-10">{% set galleryItems = [] %}{% for g in event.gallery %}{% set galleryItems = (galleryItems.push({ image: g, caption: "" }), galleryItems) %}{% endfor %}{% include "partials/gallery.njk" %}</div>
+    </div>
+  </section>
+  {% endif %}
   {% include "partials/contact-strip.njk" %}
 {% endblock %}

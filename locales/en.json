@@ -12,7 +12,13 @@
     "menu": "Menu",
     "close": "Close menu",
     "skip": "Skip to main content",
-    "language": "Language"
+    "language": "Language",
+    "agenda": "Agenda",
+    "blog": "Blog",
+    "gallery": "Gallery",
+    "offices": "Offices held",
+    "current": "Current office",
+    "former": "Former office"
   },
   "cta": {
     "learnMore": "Learn More",
@@ -22,7 +28,7 @@
     "aboutParty": "about the United Democratic Alliance"
   },
   "home": {
-    "aboutEyebrow": "About Hassan Omar",
+    "aboutEyebrow": "About Sen. Hassan Omar Hassan",
     "numbersEyebrow": "At a glance",
     "numbersTitle": "A record of public service",
     "visionEyebrow": "Vision for Mombasa",
@@ -57,7 +63,7 @@
     "terms": "Terms of Use",
     "cookies": "Cookie Notice",
     "rights": "All rights reserved.",
-    "tagline": "UDA Secretary General. Aspirant, Governor of Mombasa County, 2027."
+    "tagline": "Secretary General of the United Democratic Alliance, Member of the East African Legislative Assembly and Mombasa County's first Senator."
   },
   "common": {
     "whatsapp": "Chat on WhatsApp",
@@ -90,8 +96,7 @@
         "Mombasa County's first Senator (2013–2017)",
         "Former UDA Vice Chairperson (2023–2024)",
         "Former Commissioner and Vice Chairperson, Kenya National Commission on Human Rights",
-        "Lawyer (LLB, Moi University) and human rights advocate",
-        "Aspirant, Governor of Mombasa County (2027)"
+        "Lawyer (LLB, Moi University) and human rights advocate"
       ],
       "bioHeading": "Who is Hassan Omar?"
     },
@@ -137,8 +142,8 @@
       }
     },
     "vision": {
-      "eyebrow": "Vision for Mombasa",
-      "title": "A plan for Mombasa",
+      "eyebrow": "Agenda",
+      "title": "Agenda for Mombasa",
       "intro": "The agenda for Mombasa County, pillar by pillar. Detailed plans are published as they are approved.",
       "manifesto": "Download the manifesto (PDF)",
       "manifestoSoon": "The manifesto will be published here.",
@@ -159,7 +164,7 @@
       "noEvents": "No nationwide events scheduled."
     },
     "news": {
-      "eyebrow": "News and media",
+      "eyebrow": "Blog",
       "title": "News and updates",
       "intro": "Press statements, speeches and updates from Hassan Omar and his office.",
       "all": "All",
@@ -170,7 +175,7 @@
       "mediaCentre": "Media centre"
     },
     "media": {
-      "eyebrow": "Media centre",
+      "eyebrow": "Gallery",
       "title": "Photos, videos and press",
       "intro": "Official photos and videos, media coverage and the press kit for journalists.",
       "photos": "Photos",
@@ -208,7 +213,8 @@
         "national": "UDA nationwide"
       },
       "prevMonth": "Previous month",
-      "nextMonth": "Next month"
+      "nextMonth": "Next month",
+      "gallery": "Photos from this event"
     },
     "breadcrumb": "Breadcrumb",
     "contact": {
@@ -274,11 +280,32 @@
     "home": "Back to home"
   },
   "seo": {
-    "defaultTitle": "UDA Secretary General | Mombasa Governor 2027",
-    "defaultDescription": "Official website of Hassan Omar Hassan, Secretary General of the United Democratic Alliance (UDA) and aspirant for Governor of Mombasa County, 2027."
+    "defaultTitle": "Secretary General, United Democratic Alliance",
+    "defaultDescription": "Official website of Sen. Hassan Omar Hassan: Secretary General of the United Democratic Alliance, Member of the East African Legislative Assembly, Mombasa County's first Senator and human rights advocate."
   },
   "errorPage": {
     "title": "Something went wrong",
     "text": "Please try again in a moment. If the problem continues, contact the office."
+  },
+  "hero": {
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "goTo": "Show slide",
+    "of": "of",
+    "learnAbout": "about this office"
+  },
+  "office": {
+    "work": "His work in this office",
+    "highlights": "Key achievements",
+    "programmes": "Programmes and initiatives",
+    "events": "Events",
+    "upcoming": "Upcoming",
+    "past": "Past events",
+    "news": "News",
+    "gallery": "Gallery",
+    "current": "Current office",
+    "former": "Former office",
+    "others": "Other offices held",
+    "onRecord": "On the record"
   }
 }

@@ -18,6 +18,7 @@
   var menu = $("#mobile-menu");
   if (toggle && menu) {
     var setOpen = function (open) {
+      if (open && navbar) menu.style.top = Math.max(0, navbar.getBoundingClientRect().bottom) + "px";
       menu.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
@@ -68,6 +69,70 @@
     $$("[data-reveal]").forEach(function (el) { io.observe(el); });
   } else {
     $$("[data-reveal]").forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  // ---- Hero slider: rotates portraits, quotes and years; pausable; still for reduced motion ----
+  var hero = $("[data-hero]");
+  if (hero) initHero(hero);
+
+  function initHero(root) {
+    var texts = $$("[data-slide]", root);
+    var count = Math.max.apply(null, texts.map(function (el) { return Number(el.dataset.slide); })) + 1;
+    if (!(count > 1)) return;
+    var images = $$("[data-slide-image]", root), dots = $$("[data-slide-dot]", root), toggles = $$("[data-slide-toggle]", root);
+    var current = 0, timer = null, playing = !reduceMotion, hovering = false;
+    var interval = Number(root.dataset.interval) || 5500;
+    var replaySignature = function (sig) {
+      sig.classList.toggle("sig-draw", false);
+      void sig.getBoundingClientRect();
+      sig.classList.toggle("sig-draw", true);
+    };
+    var show = function (n) {
+      current = (n + count) % count;
+      texts.forEach(function (el) {
+        var on = Number(el.dataset.slide) === current;
+        el.toggleAttribute("data-active", on);
+        if (el.getAttribute("role") === "group") {
+          el.inert = !on;
+          if (on) el.removeAttribute("aria-hidden");
+          else el.setAttribute("aria-hidden", "true");
+        }
+        var sig = on && $("svg[aria-label^='Signature']", el);
+        if (sig) replaySignature(sig);
+      });
+      images.forEach(function (img) {
+        var on = Number(img.dataset.slideImage) === current;
+        img.toggleAttribute("data-active", on);
+        if (on) img.removeAttribute("aria-hidden");
+        else img.setAttribute("aria-hidden", "true");
+      });
+      dots.forEach(function (d) {
+        if (Number(d.dataset.slideDot) === current) d.setAttribute("aria-current", "true");
+        else d.setAttribute("aria-current", "false");
+      });
+    };
+    var schedule = function () {
+      clearTimeout(timer);
+      if (playing && !hovering && !document.hidden) timer = setTimeout(function () { show(current + 1); schedule(); }, interval);
+    };
+    var setPlaying = function (p) {
+      playing = p;
+      toggles.forEach(function (b) {
+        b.setAttribute("aria-label", p ? b.dataset.labelPause : b.dataset.labelPlay);
+        $("[data-icon-pause]", b).hidden = !p;
+        $("[data-icon-play]", b).hidden = p;
+      });
+      schedule();
+    };
+    dots.forEach(function (d) { d.addEventListener("click", function () { show(Number(d.dataset.slideDot)); setPlaying(false); }); });
+    toggles.forEach(function (b) { b.addEventListener("click", function () { setPlaying(!playing); }); });
+    // Pause while the visitor points at or tabs into the hero, and while the browser tab is hidden.
+    root.addEventListener("mouseenter", function () { hovering = true; schedule(); });
+    root.addEventListener("mouseleave", function () { hovering = false; schedule(); });
+    root.addEventListener("focusin", function () { hovering = true; schedule(); });
+    root.addEventListener("focusout", function () { hovering = false; schedule(); });
+    document.addEventListener("visibilitychange", schedule);
+    setPlaying(playing);
   }
 
   // ---- Lite YouTube: load the player only when asked ----

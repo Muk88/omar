@@ -52,6 +52,12 @@
         <input id="{{ id }}" name="{{ name }}" value="{{ value | join(', ') if value else '' }}" class="{{ inputCls }}">
       {% elif f.type == "slug" %}
         <input id="{{ id }}" name="{{ name }}" value="{{ value }}" pattern="[a-z0-9-]*" placeholder="made from the title" class="{{ inputCls }}">
+      {% elif f.type == "office" %}
+        <select id="{{ id }}" name="{{ name }}" class="{{ inputCls }}">
+          {% if not f.extra %}<option value="">— none / general —</option>{% endif %}
+          {% for o in f.extra or [] %}<option value="{{ o.value }}" {% if o.value == value %}selected{% endif %}>{{ o.label }}</option>{% endfor %}
+          {% for o in officeList %}<option value="{{ o.slug }}" {% if o.slug == value %}selected{% endif %}>{{ tr(o.title, "en") }}</option>{% endfor %}
+        </select>
       {% elif f.type == "document" %}
         <select id="{{ id }}" name="{{ name }}" class="{{ inputCls }}">
           <option value="">— none —</option>

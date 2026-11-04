@@ -1,18 +1,24 @@
 /**
  * Starter content loaded on first start (see src/seed.js; reload with `npm run seed -- --force`).
- * Facts below come from public reporting (sources listed in docs/CONTENT_SOURCES.md) and must be
- * confirmed by the office. Nothing here is a policy promise. Unknown details are left empty, so the
- * matching sections stay hidden until the office adds them in the admin panel.
+ * Sources: the office's biography document (Hassan_Omar_Hassan_Bio_Revised.docx) and public reporting
+ * listed in docs/CONTENT_SOURCES.md. Direct quotes are only used where a news outlet reported his exact
+ * words; otherwise slides carry a factual statement. Nothing here is a policy promise.
  */
 
 /** Official photos in public/images/hassan, registered in the media library by the seed. */
 const seedPhotos = {
-  cutout: { file: "hassan-omar-cutout.webp", alt: "Hassan Omar, UDA Secretary General" },
+  cutout: { file: "hassan-omar-cutout.webp", alt: "Hassan Omar Hassan" },
+  podiumCutout: { file: "hassan-omar-cutout-podium.webp", alt: "Hassan Omar Hassan speaking at a podium" },
+  addressCutout: { file: "hassan-omar-cutout-address.webp", alt: "Hassan Omar Hassan speaking" },
+  rallyCutout: { file: "hassan-omar-cutout-rally.webp", alt: "Hassan Omar Hassan addressing supporters" },
   rallyPortrait: { file: "hassan-omar-rally-portrait.jpg", alt: "Hassan Omar addressing supporters at a UDA event" },
   rally: { file: "hassan-omar-rally.jpg", alt: "Hassan Omar speaking with a raised fist at a UDA gathering" },
   pressBriefing: { file: "hassan-omar-press-briefing.jpg", alt: "Hassan Omar addressing a UDA press briefing" },
   meeting: { file: "hassan-omar-meeting.jpg", alt: "Hassan Omar speaking at a UDA meeting" },
   seated: { file: "hassan-omar-seated.jpg", alt: "Hassan Omar seated at a UDA event" },
+  publicRally: { file: "hassan-omar-public-rally.jpg", alt: "Hassan Omar addressing a large public gathering" },
+  podium: { file: "hassan-omar-podium.jpg", alt: "Hassan Omar addressing a public gathering from a podium" },
+  address: { file: "hassan-omar-address.jpg", alt: "Hassan Omar speaking at a forum" },
 };
 
 // Contact details and social links are left empty until the office confirms them (Admin → Site settings).
@@ -27,19 +33,62 @@ const seedSettings = {
   partyUrl: "",
 };
 
+/**
+ * Hero slides, in order: current offices, former offices, then his 2027 aspiration.
+ * `isQuote: true` only for words a news outlet reported him saying (source in `source`).
+ */
+const seedSlides = [
+  {
+    office: "secretary-general",
+    image: "cutout",
+    role: "Secretary General · United Democratic Alliance",
+    period: "Since August 2024",
+    year: "2024",
+    quote: "The UDA Party is not a moment, it is a movement, and it is here to stay.",
+    isQuote: true,
+    source: "Addressing party aspirants at State House, Nairobi, February 2026",
+  },
+  {
+    office: "eala",
+    image: "podiumCutout",
+    role: "Member · East African Legislative Assembly",
+    period: "Since December 2022",
+    year: "2022",
+    quote: "Representing Kenya in the parliament of the East African Community.",
+    isQuote: false,
+    source: "",
+  },
+  {
+    office: "senator",
+    image: "addressCutout",
+    role: "Senator · Mombasa County",
+    period: "2013 – 2017",
+    year: "2013",
+    quote: "Devolution was about how we divide the national cake and grow the national cake.",
+    isQuote: true,
+    source: "As Senator for Mombasa County, speaking on devolution",
+  },
+  {
+    office: "agenda",
+    image: "rallyCutout",
+    role: "Mombasa County · 2027",
+    period: "General Election, 10 August 2027",
+    year: "2027",
+    quote: "Seeking to serve the people of Mombasa County as their Governor.",
+    isQuote: false,
+    source: "",
+  },
+];
+
 const seedHome = {
-  eyebrow: "Mombasa Governor 2027",
-  tagline: "UDA Secretary General | Mombasa Governor 2027",
-  intro:
-    "Secretary General of the United Democratic Alliance, Member of the East African Legislative Assembly, Mombasa County's first Senator, lawyer and human rights advocate.",
-  aboutHeading: "From student leader to Secretary General",
+  aboutHeading: "A life of public service",
   aboutBody:
-    "Hassan Omar Hassan has served as Secretary General of the United Democratic Alliance (UDA) since August 2024, after serving as the party's Vice Chairperson. He was Mombasa County's first Senator (2013–2017) and was elected to the East African Legislative Assembly in 2022. Before elective politics he was a lawyer and a commissioner of the Kenya National Commission on Human Rights, and his public life began in student leadership at Moi University.",
+    "Born and raised in Mombasa's Old Town, Hassan Omar Hassan has served as a student leader, human rights commissioner, Mombasa County's first Senator and a Member of the East African Legislative Assembly. Since August 2024 he has been Secretary General of the United Democratic Alliance.",
   keyNumbers: [
+    { value: 2007, label: "Appointed a human rights commissioner, aged 31" },
     { value: 2013, label: "Elected Mombasa County's first Senator" },
     { value: 2022, label: "Elected to the East African Legislative Assembly" },
     { value: 2024, label: "Became UDA Secretary General" },
-    { value: 2027, label: "Aspirant, Governor of Mombasa County" },
   ],
   videoTitle: "",
 };
@@ -48,33 +97,134 @@ const seedAbout = {
   intro:
     "Lawyer, human rights advocate, Mombasa County's first Senator, Member of the East African Legislative Assembly and Secretary General of the United Democratic Alliance.",
   biography: [
-    "Hassan Omar Hassan was educated at Mombasa Primary School and Lenana School, and studied law at Moi University, where he earned a Bachelor of Laws degree.",
-    "At university he became a student leader, serving as chairman of the Moi University Students Organisation and in leadership roles in the Kenya National Students Union and the Council for University Students of East Africa.",
-    "In January 2007 he was appointed a commissioner of the Kenya National Commission on Human Rights (KNCHR), where he later served as Vice Chairperson and worked on security sector reform. In 2011 he received the Polish Sergio Vieira de Mello Human Rights Prize.",
-    "In 2013 he was elected the first Senator for Mombasa County under the Constitution of Kenya 2010, serving until 2017. In 2022 he was the UDA candidate for Governor of Mombasa.",
-    "In November 2022 Parliament elected him to represent Kenya in the East African Legislative Assembly (EALA), and he was sworn in in Arusha in December 2022.",
-    "He became Vice Chairperson of the United Democratic Alliance in February 2023. On 2 August 2024 the party's National Executive Committee appointed him Secretary General, an appointment confirmed by the Registrar of Political Parties.",
+    "Hassan Omar Hassan was born in Mombasa on 23 October 1975 and grew up in the Kibokoni neighbourhood of Old Town, Mombasa, where he kept goal for the neighbourhood football team, Brazil Junior.",
+    "He attended madrassa as a child, began his schooling at Mombasa Primary School in 1982 and joined Lenana School in 1990. After high school he trained briefly as a Kenya Air Force cadet at the Armed Forces Training College (now the Kenya Military Academy) between 1994 and 1995, then left to study law at Moi University in 1995.",
+    "University was a turning point. He entered student leadership and activism to expand Kenya's democratic space, and was elected Chairman of the Moi University Students Organisation (MUSO), the Kenya National Students Union (KENASU), the Kenya University Muslim Students Association (KUMSA) and the Council for University Students of East Africa (CUSEA). He also served as Secretary General of the East Africa Youth Council (Kenya Chapter).",
+    "He went on to human rights advocacy and training with the Supreme Council of Kenya Muslims (SUPKEM), Muslims for Human Rights (MUHURI) and KENASU, and trained in governance and democracy at the Les Aspin Center for Government in Washington, DC. He was a founder and board member of the Muslim Consultative Council and National Coordinator of the Muungano wa Mageuzi (Movement for Change), which advocated for a wider democratic space ahead of the 2002 General Election.",
+    "In January 2007, aged 31, he was appointed a commissioner of the Kenya National Commission on Human Rights, the youngest person ever appointed to a constitutional or legislative commission in Kenya. In 2011 he received the Polish Sergio Vieira de Mello Human Rights Prize.",
+    "In March 2013 he was elected Mombasa County's first Senator, serving until 2017. During this period he also served as Secretary General of the Wiper Democratic Movement.",
+    "In 2022 Parliament elected him to the East African Legislative Assembly. He became Vice Chairperson of the United Democratic Alliance in February 2023 and its Secretary General in August 2024.",
   ],
-  values: [],
+  values: [
+    { title: "Human rights", text: "Defending the rights and dignity of every person, from student activism to the Human Rights Commission and the Senate." },
+    { title: "Good governance", text: "Public institutions that work for citizens and put them in the driving seat of government." },
+    { title: "Accountability", text: "Holding public office to account, from security agencies to the use of public funds." },
+    { title: "Integrity", text: "Consistency between word and deed in every office held." },
+  ],
   personalStory: [],
 };
 
-const seedParty = {
-  intro:
-    "As Secretary General of the United Democratic Alliance, Hassan Omar leads the party secretariat and works with party organs across Kenya.",
-  role: [
-    "Hassan Omar was appointed Secretary General of the United Democratic Alliance (UDA) by the party's National Executive Committee on 2 August 2024. He had served as the party's Vice Chairperson since February 2023.",
-    "The Registrar of Political Parties confirmed the appointment, finding that the process complied with the party's constitution.",
-  ],
-  // The pillars of the UDA manifesto as described by the party leadership (People Daily, November 2024).
-  agenda: [
-    { title: "Agriculture", text: "" },
-    { title: "Micro, small and medium enterprises (MSME) economy", text: "" },
-    { title: "Housing and settlement", text: "" },
-    { title: "Healthcare", text: "" },
-    { title: "Digital superhighway and creative economy", text: "" },
-  ],
-};
+/** Offices: each gets its own page and menu item, in this order. */
+const seedOffices = [
+  {
+    slug: "secretary-general",
+    navLabel: "Secretary General",
+    title: "Secretary General",
+    organisation: "United Democratic Alliance (UDA)",
+    period: "August 2024 – present",
+    status: "current",
+    image: "pressBriefing",
+    intro: "Hassan Omar leads the secretariat of the United Democratic Alliance, Kenya's ruling party, as its Secretary General.",
+    body: [
+      "On 2 August 2024 the party's National Executive Committee appointed Hassan Omar Secretary General. The Registrar of Political Parties confirmed the appointment, finding that the process complied with the party's constitution.",
+      "Before his appointment he served as the party's Vice Chairperson from February 2023. He brings to the role earlier experience as Secretary General of the Wiper Democratic Movement.",
+      "As Secretary General he oversees the party secretariat and works with party organs across the country.",
+    ],
+    highlights: [
+      "Appointed Secretary General by the National Executive Committee, 2 August 2024",
+      "Appointment confirmed by the Registrar of Political Parties",
+      "Vice Chairperson of the party from February 2023",
+      "Earlier Secretary General of the Wiper Democratic Movement",
+    ],
+    quote: "The UDA Party is not a moment, it is a movement, and it is here to stay.",
+    quoteSource: "Addressing party aspirants at State House, Nairobi, February 2026 (reported by People Daily)",
+    agendaTitle: "The party's agenda",
+    // Manifesto pillars as described by the party leadership (People Daily, November 2024).
+    agenda: [
+      { title: "Agriculture", text: "" },
+      { title: "Micro, small and medium enterprises (MSME) economy", text: "" },
+      { title: "Housing and settlement", text: "" },
+      { title: "Healthcare", text: "" },
+      { title: "Digital superhighway and creative economy", text: "" },
+    ],
+  },
+  {
+    slug: "eala",
+    navLabel: "EALA",
+    title: "Member of the East African Legislative Assembly",
+    organisation: "East African Community, Arusha",
+    period: "December 2022 – present",
+    status: "current",
+    image: "podium",
+    intro: "Hassan Omar represents Kenya in the East African Legislative Assembly (EALA), the legislative organ of the East African Community.",
+    body: [
+      "On 17 November 2022 Kenya's Parliament elected him as one of the country's nine members of the 5th East African Legislative Assembly. He led the Kenya Kwanza nominees in the vote.",
+      "He took the oath of office with the other Kenyan members in Arusha, Tanzania, in December 2022.",
+      "The Assembly makes laws for the East African Community and oversees its work on regional integration.",
+    ],
+    highlights: ["Elected by Parliament on 17 November 2022", "Led the Kenya Kwanza nominees in the vote", "Sworn in at Arusha, December 2022"],
+    quote: "",
+    quoteSource: "",
+    agendaTitle: "",
+    agenda: [],
+  },
+  {
+    slug: "senator",
+    navLabel: "Senator",
+    title: "Senator, Mombasa County",
+    organisation: "Senate of Kenya",
+    period: "2013 – 2017",
+    status: "former",
+    image: "address",
+    intro: "In March 2013 Hassan Omar was elected Mombasa County's first Senator under the Constitution of Kenya 2010.",
+    body: [
+      "He was elected on the Wiper Democratic Movement ticket, within the Coalition for Reforms and Democracy (CORD).",
+      "In the Senate he served as Vice Chairperson of the Sessional Committee on County Public Accounts and Investments, as a member of the Standing Committee on Legal Affairs and Human Rights and of the Sessional Committee on Devolved Governments, and on several ad hoc committees.",
+      "He sponsored the Preservation of Human Dignity and Enforcement of Economic and Social Rights Bill, 2015, which sought to establish a framework for enforcing Article 43 of the Constitution and to address inequality and social justice in Kenya.",
+      "He institutionalised the Office of the Senator, Mombasa County, to give practical effect to the Senate's oversight role, and launched the Renaissance Centre, a hub for research and discussion on public policy, good governance, public finance management and the arts.",
+      "During this period he also served as Secretary General of the Wiper Democratic Movement, as a member of the Management Committee of CORD, and as Secretary of the Coast Senate Group.",
+    ],
+    highlights: [
+      "Mombasa County's first Senator, elected March 2013",
+      "Vice Chairperson, Sessional Committee on County Public Accounts and Investments",
+      "Member, Standing Committee on Legal Affairs and Human Rights",
+      "Sponsor of the Preservation of Human Dignity and Enforcement of Economic and Social Rights Bill, 2015",
+      "Founded the Renaissance Centre for public policy and good governance",
+    ],
+    quote: "Devolution was about how we divide the national cake and grow the national cake.",
+    quoteSource: "As Senator for Mombasa County, speaking on devolution (reported by Nation)",
+    agendaTitle: "",
+    agenda: [],
+  },
+  {
+    slug: "human-rights",
+    navLabel: "Human Rights",
+    title: "Commissioner, Kenya National Commission on Human Rights",
+    organisation: "KNCHR",
+    period: "2007 – 2012",
+    status: "former",
+    image: "meeting",
+    intro: "Appointed in January 2007 at the age of 31, Hassan Omar was the youngest person ever appointed to a constitutional or legislative commission in Kenya.",
+    body: [
+      "Religious institutions including SUPKEM, the National Muslim Leaders Forum, the Jamia Mosque Committee and the Coast Interfaith Council of Clerics nominated him in May 2006. After parliamentary vetting he was appointed in January 2007 for a five-year term.",
+      "At the Commission he was responsible for security sector reform, transitional justice, national cohesion and peace building, and anti-corruption advocacy. He led the Commission's election monitoring during the 2007 General Election and the 4 August 2010 constitutional referendum, and served as Vice Chairperson from 2008 to 2010.",
+      "As head of the security sector reform programme he campaigned against extrajudicial killings. The Commission's report, The Cry of Blood: Report on Extra-Judicial Killings and Disappearances (September 2008), informed the findings of the UN Special Rapporteur on extrajudicial executions during his mission to Kenya in February 2009.",
+      "He also led Agenda 5, a series of human rights television programmes on KTN that helped Kenyans understand the proposed constitution before the 2010 referendum.",
+      "In recognition of this work he received the Polish Sergio Vieira de Mello Human Rights Prize at Villa Decius in Kraków, Poland, in 2011.",
+    ],
+    highlights: [
+      "Youngest person ever appointed to a constitutional or legislative commission in Kenya",
+      "Vice Chairperson of the Commission, 2008 – 2010",
+      "Led election monitoring for the 2007 General Election and the 2010 referendum",
+      "Led the work behind The Cry of Blood report (2008)",
+      "Polish Sergio Vieira de Mello Human Rights Prize, 2011",
+    ],
+    quote: "In essence, those murders are a perfect reflection of the culture of impunity.",
+    quoteSource: "On the killing of human rights activists, March 2009 (reported by NPR)",
+    agendaTitle: "",
+    agenda: [],
+  },
+];
 
 // Pillar titles only. Plans are published by the office when approved (the page says so meanwhile).
 const seedPillars = [
@@ -92,32 +242,27 @@ const seedPillars = [
 const seedTimeline = [
   {
     title: "Student leader, Moi University",
-    period: "Student years",
+    period: "From 1995",
     role: "student",
-    description: "Chairman of the Moi University Students Organisation, with leadership roles in the Kenya National Students Union and the Council for University Students of East Africa.",
+    description: "Chairman of MUSO, KENASU, KUMSA and CUSEA; Secretary General of the East Africa Youth Council (Kenya Chapter).",
+  },
+  {
+    title: "Human rights and democracy activist",
+    period: "Before 2007",
+    role: "rights",
+    description: "Founder of the Muslim Consultative Council and National Coordinator of Muungano wa Mageuzi (Movement for Change).",
   },
   {
     title: "Commissioner, Kenya National Commission on Human Rights",
-    period: "From 2007",
+    period: "2007 – 2012",
     role: "rights",
-    description: "Appointed a KNCHR commissioner in January 2007 and later served as Vice Chairperson, working on security sector reform.",
+    description: "Appointed in January 2007, aged 31; Vice Chairperson from 2008 to 2010.",
     highlights: ["Polish Sergio Vieira de Mello Human Rights Prize, 2011"],
   },
-  { title: "Senator for Mombasa County", period: "2013 – 2017", role: "senate", description: "Elected Mombasa County's first Senator under the Constitution of Kenya 2010." },
-  { title: "UDA candidate for Governor of Mombasa", period: "2022", role: "uda", description: "Contested the Mombasa gubernatorial election on the United Democratic Alliance ticket." },
-  {
-    title: "Member of the East African Legislative Assembly",
-    period: "2022 – present",
-    role: "eala",
-    description: "Elected by Parliament in November 2022 to represent Kenya in the 5th EALA; sworn in in Arusha in December 2022.",
-  },
+  { title: "Senator for Mombasa County", period: "2013 – 2017", role: "senate", description: "Mombasa County's first Senator under the Constitution of Kenya 2010." },
+  { title: "Member of the East African Legislative Assembly", period: "2022 – present", role: "eala", description: "Elected by Parliament in November 2022; sworn in at Arusha in December 2022." },
   { title: "Vice Chairperson, United Democratic Alliance", period: "2023 – 2024", role: "uda", description: "Served as the party's Vice Chairperson from February 2023." },
-  {
-    title: "Secretary General, United Democratic Alliance",
-    period: "Aug 2024 – present",
-    role: "uda",
-    description: "Appointed by the party's National Executive Committee on 2 August 2024; confirmed by the Registrar of Political Parties.",
-  },
+  { title: "Secretary General, United Democratic Alliance", period: "Aug 2024 – present", role: "uda", description: "Appointed by the National Executive Committee on 2 August 2024." },
 ].map((t, i) => ({ highlights: [], ...t, order: i + 1 }));
 
 // Two factual news items, written in our own words from public reporting (with the source in the text).
@@ -125,6 +270,7 @@ const seedPosts = [
   {
     title: "Hassan Omar confirmed as UDA Secretary General",
     category: "party",
+    office: "secretary-general",
     image: "pressBriefing",
     featured: true,
     publishedAt: "2024-08-06T09:00:00.000Z",
@@ -138,7 +284,8 @@ const seedPosts = [
   {
     title: "Hassan Omar elected to the East African Legislative Assembly",
     category: "news",
-    image: "meeting",
+    office: "eala",
+    image: "podium",
     featured: true,
     publishedAt: "2022-11-17T12:00:00.000Z",
     excerpt: "Parliament elected former Mombasa Senator Hassan Omar as one of Kenya's nine members of the East African Legislative Assembly.",
@@ -151,23 +298,78 @@ const seedPosts = [
 ];
 
 const seedEvents = []; // add real events in Admin → Events
-const seedProjects = []; // add verified projects in Admin → Projects
+
+// Programmes documented in his official biography.
+const seedProjects = [
+  {
+    title: "The Cry of Blood: Report on Extra-Judicial Killings and Disappearances",
+    office: "human-rights",
+    category: "rights",
+    stage: "completed",
+    image: "meeting",
+    location: "Kenya",
+    summary: "A Kenya National Commission on Human Rights report on extrajudicial killings and disappearances, published in September 2008.",
+    goal: "Document extrajudicial killings and disappearances and press for accountability.",
+    impact: [
+      "Produced under Hassan Omar's leadership of the Commission's security sector reform programme, the report largely informed the findings of the UN Special Rapporteur on extrajudicial executions during his mission to Kenya in February 2009.",
+    ],
+  },
+  {
+    title: "Agenda 5 human rights television programmes",
+    office: "human-rights",
+    category: "education",
+    stage: "completed",
+    image: "address",
+    location: "Kenya (KTN)",
+    summary: "Television programmes on KTN that explained human rights issues in the proposed constitution ahead of the 4 August 2010 referendum.",
+    goal: "Make human rights part of everyday public discussion and help Kenyans make informed choices on the constitution.",
+    impact: ["The programmes highlighted human rights issues in the proposed constitution before the 2010 referendum."],
+  },
+  {
+    title: "Election monitoring: 2007 General Election and 2010 referendum",
+    office: "human-rights",
+    category: "rights",
+    stage: "completed",
+    image: "seated",
+    location: "Kenya",
+    summary: "Hassan Omar headed the Commission's election monitoring programme during the 2007 General Election and the 4 August 2010 constitutional referendum.",
+    goal: "Independent human rights monitoring of national votes.",
+    impact: [],
+  },
+  {
+    title: "Renaissance Centre",
+    office: "senator",
+    category: "community",
+    stage: "completed",
+    image: "podium",
+    location: "Mombasa",
+    summary: "A hub for research and discussion on public policy, good governance, public finance management and the arts, launched during his term as Senator.",
+    goal: "Put citizens in the driving seat of government through research and public discussion.",
+    impact: [],
+  },
+];
 
 const seedGallery = [
-  { image: "pressBriefing", caption: "Addressing a UDA press briefing", album: "UDA" },
-  { image: "rally", caption: "Speaking at a UDA gathering", album: "UDA" },
-  { image: "meeting", caption: "At a UDA meeting", album: "UDA" },
-  { image: "seated", caption: "At a UDA event", album: "UDA" },
-  { image: "rallyPortrait", caption: "Addressing supporters", album: "UDA" },
+  { image: "podium", caption: "Addressing a public gathering", album: "Public engagements", office: "eala" },
+  { image: "address", caption: "Speaking at a forum", album: "Public engagements", office: "" },
+  { image: "publicRally", caption: "Addressing a large public gathering", album: "Public engagements", office: "" },
+  { image: "pressBriefing", caption: "Addressing a UDA press briefing", album: "UDA", office: "secretary-general" },
+  { image: "rally", caption: "Speaking at a UDA gathering", album: "UDA", office: "secretary-general" },
+  { image: "meeting", caption: "At a UDA meeting", album: "UDA", office: "secretary-general" },
+  { image: "seated", caption: "At a UDA event", album: "UDA", office: "secretary-general" },
+  { image: "rallyPortrait", caption: "Addressing supporters", album: "UDA", office: "secretary-general" },
 ];
 
 // "In the media": public coverage (verify links still work before launch).
 const seedPress = [
+  { title: "Hassan Omar: UDA is not a moment, it is a movement", outlet: "People Daily", url: "https://peopledaily.digital/inside-politics/hassan-omar-uda-is-not-a-moment-it-is-a-movement", date: "2026-02-04" },
   { title: "Registrar of political parties confirms Hassan Omar as new UDA party SG", outlet: "Citizen Digital", url: "https://www.citizen.digital/news/registrar-of-political-parties-confirms-hassan-omar-as-new-uda-party-sg-n347224", date: "2024-08-06" },
   { title: "Political parties registrar Nderitu confirms Omar as UDA secretary general", outlet: "The Star", url: "https://www.the-star.co.ke/news/2024-08-06-political-parties-registrar-nderitu-confirms-omar-as-uda-secretary-general", date: "2024-08-06" },
   { title: "Sankok, Hassan Omar elected to EALA", outlet: "The Star", url: "https://www.the-star.co.ke/news/2022-11-17-sankok-hassan-omar-elected-to-eala", date: "2022-11-17" },
   { title: "Kenya Kwanza nominates Hassan Omar, Sankok to EALA", outlet: "Kenyans.co.ke", url: "https://www.kenyans.co.ke/news/81522-kenya-kwanza-nominates-hassan-omar-sankok-eala", date: "" },
+  { title: "Raila Odinga to attend Senators, MCAs summit", outlet: "Nation", url: "https://nation.africa/kenya/news/raila-odinga-to-attend-senators-mcas-summit--376530", date: "" },
   { title: "Hassan Omar awarded Polish prize", outlet: "The Standard", url: "https://www.standardmedia.co.ke/amp/article/2000043925/hassan-omar-awarded-polish-prize", date: "" },
+  { title: "Police role suspected in Kenyan activists' deaths", outlet: "NPR", url: "https://www.npr.org/2009/03/23/102184510/police-role-suspected-in-kenyan-activists-deaths", date: "2009-03-23" },
 ];
 
 const REVIEW = "[Draft for review by legal counsel before publication. Replace all bracketed items.]";
@@ -229,9 +431,10 @@ const seedLegal = {
 module.exports = {
   seedPhotos,
   seedSettings,
+  seedSlides,
   seedHome,
   seedAbout,
-  seedParty,
+  seedOffices,
   seedPillars,
   seedTimeline,
   seedPosts,

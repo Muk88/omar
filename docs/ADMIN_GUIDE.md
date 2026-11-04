@@ -34,26 +34,39 @@ To **schedule** something, set the status to Published and choose a future **Pub
 
 ## Common tasks
 
-### Post news or a press statement
-News & press → **Add news post** → write a title, a short summary (shown on WhatsApp/X/Facebook when shared), choose a cover image, write the article → choose a category → tick *Show on home page* if it should appear there → Status *Published* → **Save**.
+### Post to the blog
+Blog posts → **Add news post** → write a title, a short summary (shown on WhatsApp/X/Facebook when shared), choose a cover image, write the article → choose a category → choose the **Office** it belongs to (it then also appears on that office's page) → tick *Show on home page* if it should appear there → Status *Published* → **Save**.
 
 ### Add an event
-Events → **Add event** → title, date and time (Kenya time), venue and town, and optionally a map link (Google Maps → Share → Copy link) → choose *Mombasa* or *UDA nationwide* → Status *Published* → **Save**. Visitors can add it to their phone calendar from the event page.
+Events → **Add event** → title, date and time (Kenya time), venue and town, and optionally a map link (Google Maps → Share → Copy link) → choose *Mombasa* or *UDA nationwide* → choose the **Office** → Status *Published* → **Save**. Visitors can add it to their phone calendar from the event page.
+
+**Event photos:** after the event, open it again and add pictures under **Event photos**. They appear as a gallery on that event's own page.
 
 ### Upload photos
 Media library → choose photos (you can select several) → add a description → **Upload**. Photos are made smaller and faster automatically. Then edit each photo's description (and Kiswahili description) if needed. Only upload photos the office has the right to use.
 
 To use a photo, click **Choose image** on any edit screen.
 
-### Edit the home page
-Pages → **Home page**: the hero text and portrait, the about section, the key numbers (verified figures only), and the featured YouTube video link.
+### Edit the home page and its slides
+Pages → **Home page**: the hero slides, the about section, the key numbers (verified figures only), and the featured YouTube video link.
 
-Tip: the hero portrait looks best as a **cut-out** (photo with a transparent background, PNG or WebP).
+**Hero slides** play in the order listed, about every 5.5 seconds (visitors can pause them). Keep the order: current offices first, then former offices, with the 2027 slide last. For each slide:
+- **Image**: a **cut-out** portrait (transparent background, PNG or WebP) looks best.
+- **Office**: the page the *Learn More* button opens (an office, the Agenda, or About).
+- **Role**: the short label in the amber pill.
+- **Quote / statement**: tick *This is a direct quote* **only** for words he is reported to have said, and fill in the **Source** (where and when). Otherwise write a plain factual statement.
+- **Year**: shown as the large striped number, **on the last slide only** (2027).
+
+### Offices (his pages: Secretary General, EALA, Senator, Human Rights)
+Offices → open one, or **Add office** for a new role. Each office gets its own menu item and page: title, organisation, period, *Current* or *Former*, header photo, introduction, his work, key achievements, an optional quote **with its source**, and optional agenda points. Blog posts, events, projects and gallery photos tagged with that office appear on its page automatically. Current offices are listed first in the menu.
+
+### Page header photos
+Pages → **Site settings & contacts** has a header photo for Agenda, Blog, Gallery, Events, Projects and Contact. Office pages use the photo set on each office. Wide landscape photos work best: the photo sits on the right and fades into the dark panel.
 
 ### Contact details, social links, WhatsApp, PDFs
 Pages → **Site settings & contacts**. The floating WhatsApp button appears once the WhatsApp number is filled in (format: 2547XXXXXXXX). To offer PDFs (profile, manifesto, press kit), first upload them under **Documents (PDF)**, then choose them here.
 
-### Vision pillars, track record, projects, gallery, “In the media”
+### Agenda pillars, track record, projects, gallery, “In the media”
 Each has its own section in the menu, and they all work the same way: Add → fill in → Save. Use the **Order** number to control the order (lower numbers first).
 
 ## Filling in or replacing the starter content

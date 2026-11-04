@@ -1,0 +1,129 @@
+{% extends "layouts/base.njk" %}
+{% import "macros.njk" as ui with context %}
+{% set o = t.office %}
+{% block content %}
+  {% set statusLabel = o.current if office.status == "current" else o.former %}
+  {% call ui.pageHeader(statusLabel ~ (" · " ~ office.organisation if office.organisation else ""), office.title, office.intro, office.image, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.offices }, { label: office.navLabel }]) %}
+    {% if office.period %}<p class="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold">{{ icon("calendar-days", "size-4 text-amber") }} {{ office.period }}</p>{% endif %}
+  {% endcall %}
+
+  {# His work and key achievements #}
+  <section class="py-16 sm:py-24">
+    <div class="container-site grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        {{ ui.sectionHeading(office.navLabel, o.work) }}
+        <div class="prose-site mt-8">{{ office.body | rich }}</div>
+      </div>
+      {% if office.highlights.length %}
+        <aside class="lg:col-span-5">
+          <div class="rounded-card bg-brand-deep p-6 text-white shadow-lift sm:p-8 lg:sticky lg:top-28">
+            <h2 class="font-display text-xl font-bold">{{ o.highlights }}</h2>
+            <ul class="mt-5 space-y-3">
+              {% for h in office.highlights %}<li class="flex gap-3 text-sm text-white">{{ icon("circle-check", "mt-0.5 size-4 shrink-0 text-amber") }}{{ h }}</li>{% endfor %}
+            </ul>
+          </div>
+        </aside>
+      {% endif %}
+    </div>
+  </section>
+
+  {# On the record: only words he is reported to have said #}
+  {% if office.quote %}
+    <section class="relative overflow-hidden bg-brand py-16 text-white sm:py-20">
+      <div aria-hidden="true" class="absolute -top-10 -left-6 font-display text-[16rem] leading-none text-white/10">“</div>
+      <div class="container-site relative max-w-4xl">
+        <p class="text-xs font-bold tracking-[0.3em] text-white uppercase">{{ o.onRecord }}</p>
+        <blockquote class="mt-4">
+          <p class="font-display text-3xl leading-tight font-light sm:text-4xl lg:text-5xl">“{{ office.quote }}”</p>
+          <footer class="mt-6 flex flex-wrap items-end gap-4">
+            <span class="text-white">{{ signature("h-12 w-auto sm:h-14") }}</span>
+            {% if office.quoteSource %}<span class="mb-2 text-sm text-white">{{ office.quoteSource }}</span>{% endif %}
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+  {% endif %}
+
+  {# Agenda points (e.g. the party's agenda on the Secretary General page) #}
+  {% if office.agenda.length %}
+    <section class="bg-tint py-16 sm:py-24">
+      <div class="container-site">
+        {{ ui.sectionHeading(office.navLabel, office.agendaTitle or t.nav.agenda) }}
+        <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {% for a in office.agenda %}
+            <li data-reveal style="--reveal-delay: {{ (loop.index0 % 3) * 0.08 }}s" class="rounded-card border border-line bg-white p-6 sm:p-8">
+              <span class="font-poster text-4xl text-brand">{{ loop.index | pad2 }}</span>
+              <h3 class="mt-3 font-display text-xl font-bold text-ink">{{ a.title }}</h3>
+              {% if a.text %}<p class="mt-2 text-sm text-muted">{{ a.text }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if projects.length %}
+    <section class="py-16 sm:py-24">
+      <div class="container-site">
+        {{ ui.sectionHeading(office.navLabel, o.programmes) }}
+        <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{% for project in projects %}<li>{{ ui.projectCard(project) }}</li>{% endfor %}</ul>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if upcoming.length or past.length %}
+    <section class="bg-tint py-16 sm:py-24">
+      <div class="container-site">
+        {{ ui.sectionHeading(office.navLabel, o.events) }}
+        {% if upcoming.length %}
+          <h3 class="mt-10 font-display text-lg font-bold text-ink">{{ o.upcoming }}</h3>
+          <ul class="mt-4 grid gap-4 lg:grid-cols-2">{% for e in upcoming %}<li>{{ ui.eventRow(e) }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if past.length %}
+          <h3 class="mt-10 font-display text-lg font-bold text-ink">{{ o.past }}</h3>
+          <ul class="mt-4 grid gap-4 lg:grid-cols-2">{% for e in past %}<li>{{ ui.eventRow(e, true) }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if posts.length %}
+    <section class="py-16 sm:py-24">
+      <div class="container-site">
+        {{ ui.sectionHeading(office.navLabel, o.news) }}
+        <ul class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">{% for post in posts %}<li>{{ ui.newsCard(post) }}</li>{% endfor %}</ul>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if photos.length %}
+    <section class="bg-tint py-16 sm:py-24">
+      <div class="container-site">
+        {{ ui.sectionHeading(office.navLabel, o.gallery) }}
+        <div class="mt-10">{% set galleryItems = photos %}{% include "partials/gallery.njk" %}</div>
+      </div>
+    </section>
+  {% endif %}
+
+  {# Other offices held #}
+  {% set others = [] %}{% for item in nav.offices %}{% if item.path != "/" ~ office.slug %}{% set others = (others.push(item), others) %}{% endif %}{% endfor %}
+  {% if others.length %}
+    <section class="py-16 sm:py-24">
+      <div class="container-site">
+        {{ ui.sectionHeading(t.nav.offices, o.others) }}
+        <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {% for item in others %}
+            <li><a href="/{{ locale }}{{ item.path }}" class="group flex h-full items-center justify-between gap-4 rounded-card border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand hover:shadow-lift">
+              <span>
+                <span class="block text-xs font-bold tracking-[0.15em] uppercase {{ 'text-brand' if item.current else 'text-muted' }}">{{ t.nav.current if item.current else t.nav.former }} · {{ item.period }}</span>
+                <span class="mt-1 block font-display text-xl font-bold text-ink group-hover:text-brand">{{ item.label }}</span>
+              </span>
+              {{ icon("arrow-right", "size-5 text-brand") }}
+            </a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  {% endif %}
+  {% include "partials/contact-strip.njk" %}
+{% endblock %}

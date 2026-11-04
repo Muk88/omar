@@ -29,7 +29,7 @@ const page = (view, load) => async (req, res, next) => {
 router.get(
   "/:locale",
   page("pages/home.njk", ({ locale, preview, site }) => ({
-    meta: { jsonld: [seo.person(site, content.getHome(locale).hero.portrait)] },
+    meta: { jsonld: [seo.person(site, content.getHome(locale).hero.slides[0]?.image)] },
     home: content.getHome(locale),
     posts: content.getPosts(locale, { preview, featured: true, limit: 3 }),
     events: content.getEvents(locale, { when: "upcoming", preview, limit: 3 }),
@@ -50,7 +50,12 @@ router.get(
   }),
 );
 
-router.get("/:locale/work", page("pages/work.njk", ({ locale, t }) => ({ timeline: content.getTimeline(locale), meta: { title: t.pages.work.title, description: t.pages.work.intro } })));
+// Old addresses → new ones (permanent redirects keep shared links and search results working).
+const moved = { work: "/about#journey", vision: "/agenda", uda: "/secretary-general", news: "/blog", media: "/gallery" };
+router.get(/^\/(en|sw)\/(work|vision|uda|news|media)(?:\/([\w-]+))?\/?$/, (req, res) => {
+  const [locale, old, slug] = [req.params[0], req.params[1], req.params[2]];
+  res.redirect(301, `/${locale}${moved[old]}${slug && old === "news" ? `/${slug}` : ""}`);
+});
 
 router.get(
   "/:locale/projects",
@@ -65,25 +70,15 @@ router.get(
   }),
 );
 
-router.get("/:locale/vision", page("pages/vision.njk", ({ locale, t }) => ({ pillars: content.getPillars(locale), meta: { title: t.pages.vision.title, description: t.pages.vision.intro } })));
+router.get("/:locale/agenda", page("pages/vision.njk", ({ locale, t }) => ({ pillars: content.getPillars(locale), meta: { title: t.pages.vision.title, description: t.pages.vision.intro } })));
 
 router.get(
-  "/:locale/uda",
-  page("pages/uda.njk", ({ locale, preview, t }) => ({
-    meta: { title: t.pages.uda.eyebrow, description: content.getParty(locale).intro, image: seo.shareImage(content.getParty(locale).image) },
-    party: content.getParty(locale),
-    posts: content.getPosts(locale, { preview, category: "party", limit: 3 }),
-    national: content.getEvents(locale, { when: "upcoming", preview }).filter((e) => e.scope === "national").slice(0, 4),
-  })),
-);
-
-router.get(
-  "/:locale/news",
+  "/:locale/blog",
   page("pages/news.njk", ({ locale, preview, t }) => ({ posts: content.getPosts(locale, { preview }), meta: { title: t.pages.news.title, description: t.pages.news.intro } })),
 );
 
 router.get(
-  "/:locale/news/:slug",
+  "/:locale/blog/:slug",
   page("pages/article.njk", ({ locale, preview }, req) => {
     const post = content.getPost(locale, req.params.slug, preview);
     if (!post) return null;
@@ -97,7 +92,7 @@ router.get(
 );
 
 router.get(
-  "/:locale/media",
+  "/:locale/gallery",
   page("pages/media.njk", ({ locale, t }) => {
     const gallery = content.getGallery(locale);
     return {
@@ -173,6 +168,25 @@ router.get(
   page("pages/contact.njk", ({ t }, req) => ({ form: contact.emptyForm(req), sent: req.query.sent === "1", meta: { title: t.pages.contact.eyebrow, description: t.pages.contact.intro } })),
 );
 router.post("/:locale/contact", contactLimiter, contact.handle);
+
+/** One page per office held (Secretary General, EALA, Senator, Human Rights…). Must stay last. */
+router.get(
+  "/:locale/:office",
+  page("pages/office.njk", ({ locale, preview }, req) => {
+    const office = content.getOffice(locale, req.params.office);
+    if (!office) return null;
+    const slug = office.slug;
+    return {
+      office,
+      posts: content.getPosts(locale, { preview, office: slug, limit: 6 }),
+      upcoming: content.getEvents(locale, { when: "upcoming", preview, office: slug }),
+      past: content.getEvents(locale, { when: "past", preview, office: slug, limit: 6 }),
+      projects: content.getProjects(locale, preview, slug),
+      photos: content.getGallery(locale, slug).filter((g) => g.type === "photo" && g.image),
+      meta: { title: office.title, description: office.intro, image: seo.shareImage(office.image) },
+    };
+  }),
+);
 
 // Un-prefixed links like /about → /en/about (language from cookie / browser).
 router.get(/^\/(?!en(?:\/|$)|sw(?:\/|$))[\w-]+(?:\/[\w-]+)*\/?$/, (req, res, next) => {

@@ -12,7 +12,13 @@
     "menu": "Menyu",
     "close": "Funga menyu",
     "skip": "Ruka hadi maudhui makuu",
-    "language": "Lugha"
+    "language": "Lugha",
+    "agenda": "Ajenda",
+    "blog": "Blogu",
+    "gallery": "Picha",
+    "offices": "Nyadhifa alizoshika",
+    "current": "Wadhifa wa sasa",
+    "former": "Wadhifa wa zamani"
   },
   "cta": {
     "learnMore": "Jifunze Zaidi",
@@ -22,7 +28,7 @@
     "aboutParty": "kuhusu United Democratic Alliance"
   },
   "home": {
-    "aboutEyebrow": "Kumhusu Hassan Omar",
+    "aboutEyebrow": "Kumhusu Sen. Hassan Omar Hassan",
     "numbersEyebrow": "Kwa muhtasari",
     "numbersTitle": "Rekodi ya utumishi wa umma",
     "visionEyebrow": "Maono kwa Mombasa",
@@ -57,7 +63,7 @@
     "terms": "Masharti ya Matumizi",
     "cookies": "Taarifa ya Vidakuzi",
     "rights": "Haki zote zimehifadhiwa.",
-    "tagline": "Katibu Mkuu wa UDA. Mwaniaji, Gavana wa Kaunti ya Mombasa, 2027."
+    "tagline": "Katibu Mkuu wa United Democratic Alliance, Mbunge wa Bunge la Afrika Mashariki na Seneta wa kwanza wa Kaunti ya Mombasa."
   },
   "common": {
     "whatsapp": "Ongea kwenye WhatsApp",
@@ -90,8 +96,7 @@
         "Seneta wa kwanza wa Kaunti ya Mombasa (2013–2017)",
         "Aliyekuwa Naibu Mwenyekiti wa UDA (2023–2024)",
         "Aliyekuwa Kamishna na Naibu Mwenyekiti, Tume ya Kitaifa ya Haki za Binadamu (KNCHR)",
-        "Wakili (LLB, Chuo Kikuu cha Moi) na mtetezi wa haki za binadamu",
-        "Mwaniaji, Gavana wa Kaunti ya Mombasa (2027)"
+        "Wakili (LLB, Chuo Kikuu cha Moi) na mtetezi wa haki za binadamu"
       ],
       "bioHeading": "Hassan Omar ni nani?"
     },
@@ -137,8 +142,8 @@
       }
     },
     "vision": {
-      "eyebrow": "Maono kwa Mombasa",
-      "title": "Mpango kwa Mombasa",
+      "eyebrow": "Ajenda",
+      "title": "Ajenda kwa Mombasa",
       "intro": "Ajenda ya Kaunti ya Mombasa, nguzo kwa nguzo. Mipango kamili huchapishwa inapoidhinishwa.",
       "manifesto": "Pakua manifesto (PDF)",
       "manifestoSoon": "Manifesto itachapishwa hapa.",
@@ -159,7 +164,7 @@
       "noEvents": "Hakuna matukio ya kitaifa yaliyopangwa."
     },
     "news": {
-      "eyebrow": "Habari na vyombo vya habari",
+      "eyebrow": "Blogu",
       "title": "Habari na taarifa",
       "intro": "Taarifa kwa vyombo vya habari, hotuba na habari kutoka kwa Hassan Omar na ofisi yake.",
       "all": "Zote",
@@ -170,7 +175,7 @@
       "mediaCentre": "Kituo cha habari"
     },
     "media": {
-      "eyebrow": "Kituo cha habari",
+      "eyebrow": "Picha",
       "title": "Picha, video na vyombo vya habari",
       "intro": "Picha na video rasmi, habari kwenye vyombo vya habari na kifurushi cha wanahabari.",
       "photos": "Picha",
@@ -208,7 +213,8 @@
         "national": "UDA kitaifa"
       },
       "prevMonth": "Mwezi uliopita",
-      "nextMonth": "Mwezi ujao"
+      "nextMonth": "Mwezi ujao",
+      "gallery": "Picha za tukio hili"
     },
     "breadcrumb": "Njia",
     "contact": {
@@ -274,11 +280,32 @@
     "home": "Rudi mwanzo"
   },
   "seo": {
-    "defaultTitle": "Katibu Mkuu wa UDA | Gavana wa Mombasa 2027",
-    "defaultDescription": "Tovuti rasmi ya Hassan Omar Hassan, Katibu Mkuu wa United Democratic Alliance (UDA) na mwaniaji wa Ugavana wa Kaunti ya Mombasa, 2027."
+    "defaultTitle": "Katibu Mkuu, United Democratic Alliance",
+    "defaultDescription": "Tovuti rasmi ya Sen. Hassan Omar Hassan: Katibu Mkuu wa United Democratic Alliance, Mbunge wa Bunge la Afrika Mashariki, Seneta wa kwanza wa Kaunti ya Mombasa na mtetezi wa haki za binadamu."
   },
   "errorPage": {
     "title": "Hitilafu imetokea",
     "text": "Tafadhali jaribu tena baada ya muda mfupi. Tatizo likiendelea, wasiliana na ofisi."
+  },
+  "hero": {
+    "pause": "Simamisha slaidi",
+    "play": "Endelea na slaidi",
+    "goTo": "Onyesha slaidi",
+    "of": "kati ya",
+    "learnAbout": "kuhusu wadhifa huu"
+  },
+  "office": {
+    "work": "Kazi yake katika wadhifa huu",
+    "highlights": "Mafanikio makuu",
+    "programmes": "Programu na mipango",
+    "events": "Matukio",
+    "upcoming": "Yajayo",
+    "past": "Matukio yaliyopita",
+    "news": "Habari",
+    "gallery": "Picha",
+    "current": "Wadhifa wa sasa",
+    "former": "Wadhifa wa zamani",
+    "others": "Nyadhifa nyingine alizoshika",
+    "onRecord": "Kwa maneno yake"
   }
 }

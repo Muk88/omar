@@ -36,7 +36,7 @@ function article(post, locale) {
     image: abs(shareImage(post.image)) || `${config.siteUrl}/images/og-default.jpg`,
     author: { "@type": "Person", name: "Hassan Omar Hassan" },
     publisher: { "@type": "Person", name: "Hassan Omar Hassan" },
-    mainEntityOfPage: `${config.siteUrl}/${locale}/news/${post.slug}`,
+    mainEntityOfPage: `${config.siteUrl}/${locale}/blog/${post.slug}`,
   };
 }
 

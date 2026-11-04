@@ -12,9 +12,8 @@
     </div>
     <nav aria-label="{{ t.footer.explore }}">
       <h2 class="mb-4 text-sm font-bold tracking-widest text-amber uppercase">{{ t.footer.explore }}</h2>
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-1">
-        <li><a href="/{{ locale }}" class="text-white/80 hover:text-amber">{{ t.nav.home }}</a></li>
-        {% for item in nav %}<li><a href="/{{ locale }}{{ item.path }}" class="text-white/80 hover:text-amber">{{ item.label }}</a></li>{% endfor %}
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        {% for item in nav.before.concat(nav.offices, nav.after, nav.footer) %}<li><a href="/{{ locale }}{{ item.path }}" class="text-white/80 hover:text-amber">{{ item.label }}</a></li>{% endfor %}
         <li><a href="/{{ locale }}/contact" class="text-white/80 hover:text-amber">{{ t.nav.contact }}</a></li>
       </ul>
     </nav>

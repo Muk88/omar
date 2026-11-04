@@ -4,7 +4,7 @@
   <article>
     <header class="border-b border-line bg-[#f4f8f3]">
       <div class="container-site max-w-4xl py-10 sm:py-14">
-        <a href="/{{ locale }}/news" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">{{ icon("arrow-left", "size-4") }} {{ t.pages.news.back }}</a>
+        <a href="/{{ locale }}/blog" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline">{{ icon("arrow-left", "size-4") }} {{ t.pages.news.back }}</a>
         <p class="mt-6 flex flex-wrap items-center gap-3 text-sm">
           <span class="rounded-full bg-amber px-3 py-1 text-xs font-bold text-ink">{{ t.categories[post.category] or post.category }}</span>
           <time datetime="{{ post.date }}" class="font-semibold text-muted">{{ post.date | date(locale) }}</time>
@@ -20,7 +20,7 @@
       {% if post.tags.length %}
         <ul class="mt-10 flex flex-wrap gap-2" aria-label="{{ t.pages.news.tags }}">{% for tag in post.tags %}<li class="rounded-full bg-tint px-3 py-1 text-xs font-semibold text-brand">#{{ tag }}</li>{% endfor %}</ul>
       {% endif %}
-      <div class="mt-10 border-t border-line pt-6">{{ ui.shareLinks(siteUrl ~ "/" ~ locale ~ "/news/" ~ post.slug, post.title) }}</div>
+      <div class="mt-10 border-t border-line pt-6">{{ ui.shareLinks(siteUrl ~ "/" ~ locale ~ "/blog/" ~ post.slug, post.title) }}</div>
     </div>
   </article>
   {% if related.length %}

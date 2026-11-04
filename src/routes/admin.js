@@ -33,7 +33,8 @@ const view = (req, res, name, data = {}) => {
   const f = req.session.flash;
   if (f) req.session.flash = null;
   const newMessages = store.all("messages").filter((m) => m.status === "new").length;
-  res.render(`admin/${name}.njk`, { ...data, flash: f, nav: { collections, pages }, newMessages, currentPath: req.path, tr });
+  const officeList = store.all("offices").sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+  res.render(`admin/${name}.njk`, { ...data, flash: f, nav: { collections, pages }, newMessages, currentPath: req.path, tr, officeList });
 };
 const mediaList = () => store.all("media").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 const docList = () => store.all("documents").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
@@ -371,6 +372,8 @@ function save(req, res, existing) {
   const { data, errors } = parseFields(schema.fields, req.body);
   if (schema.fields.some((f) => f.type === "slug")) {
     const taken = new Set(store.all(name).filter((d) => d.id !== existing?.id).map((d) => d.slug));
+    // Offices live at /<slug>: never let one take the address of an existing page.
+    if (name === "offices") ["about", "work", "projects", "agenda", "vision", "uda", "blog", "news", "gallery", "media", "events", "contact", "legal", "admin"].forEach((r) => taken.add(r));
     const wanted = String(req.body.slug || "").trim() || tr(data.title, "en") || "item";
     data.slug = uniqueSlug(wanted, taken);
   }

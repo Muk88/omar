@@ -44,7 +44,7 @@ See **[docs/DEPLOY_CPANEL.md](docs/DEPLOY_CPANEL.md)**. Short version: create a 
 |---|---|
 | `app.js` | Entry point (cPanel startup file) |
 | `src/server.js` | Express app: security headers, sessions, static files, routes |
-| `src/routes/public.js` | Public pages (`/:locale/...`), contact form, `.ics` calendar files |
+| `src/routes/public.js` | Public pages (`/:locale/...`: about, office pages such as `/secretary-general`, agenda, blog, gallery, events, projects, contact), 301 redirects from old URLs, contact form, `.ics` calendar files |
 | `src/routes/admin.js` | Admin panel |
 | `src/routes/seo.js` | `sitemap.xml`, `robots.txt` |
 | `src/admin/schemas.js` | The fields editors see for each content type |

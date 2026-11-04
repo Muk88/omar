@@ -1,6 +1,6 @@
 {% extends "layouts/base.njk" %}
 {% import "macros.njk" as ui with context %}
-{% block preload %}{% if home.hero.portrait %}<link rel="preload" as="image" href="{{ home.hero.portrait.src }}"{% if home.hero.portrait.srcset %} imagesrcset="{{ home.hero.portrait.srcset }}" imagesizes="(min-width: 1024px) 720px, 95vw"{% endif %} fetchpriority="high">{% endif %}{% endblock %}
+{% block preload %}{% set first = home.hero.slides[0].image if home.hero.slides.length else null %}{% if first %}<link rel="preload" as="image" href="{{ first.src }}"{% if first.srcset %} imagesrcset="{{ first.srcset }}" imagesizes="(min-width: 1024px) 720px, 95vw"{% endif %} fetchpriority="high">{% endif %}{% endblock %}
 {% block content %}
   {% include "sections/hero.njk" %}
   {% include "sections/home-blocks.njk" %}

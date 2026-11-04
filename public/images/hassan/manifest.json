@@ -1,4 +1,72 @@
 {
+  "hassan-omar-address.jpg": {
+    "src": "/images/hassan/v/hassan-omar-address.webp",
+    "width": 1280,
+    "height": 719,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-address-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-address-960.webp"
+      },
+      {
+        "w": 1280,
+        "src": "/images/hassan/v/hassan-omar-address.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAkAA4BaJZgCsAD0t8m2n8HAAP7d/4jyxnN9Y4JBkpNY2xO6+5RavIbiIBq1ppNYYoFNaRee62+zfzdbo5JaTuaOPMHyhd+T+VMYCpUkq7gA",
+    "og": "/images/hassan/v/hassan-omar-address-og.jpg"
+  },
+  "hassan-omar-cutout-address.webp": {
+    "src": "/images/hassan/v/hassan-omar-cutout-address.webp",
+    "width": 555,
+    "height": 629,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-cutout-address-480.webp"
+      },
+      {
+        "w": 555,
+        "src": "/images/hassan/v/hassan-omar-cutout-address.webp"
+      }
+    ],
+    "blur": "",
+    "og": "/images/hassan/v/hassan-omar-cutout-address-og.jpg"
+  },
+  "hassan-omar-cutout-podium.webp": {
+    "src": "/images/hassan/v/hassan-omar-cutout-podium.webp",
+    "width": 684,
+    "height": 813,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-cutout-podium-480.webp"
+      },
+      {
+        "w": 684,
+        "src": "/images/hassan/v/hassan-omar-cutout-podium.webp"
+      }
+    ],
+    "blur": "",
+    "og": "/images/hassan/v/hassan-omar-cutout-podium-og.jpg"
+  },
+  "hassan-omar-cutout-rally.webp": {
+    "src": "/images/hassan/v/hassan-omar-cutout-rally.webp",
+    "width": 467,
+    "height": 495,
+    "variants": [
+      {
+        "w": 467,
+        "src": "/images/hassan/v/hassan-omar-cutout-rally.webp"
+      }
+    ],
+    "blur": "",
+    "og": "/images/hassan/v/hassan-omar-cutout-rally-og.jpg"
+  },
   "hassan-omar-cutout.webp": {
     "src": "/images/hassan/v/hassan-omar-cutout.webp",
     "width": 711,
@@ -37,6 +105,27 @@
     "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAQCdASoQAAcAA4BaJbACdAYqg168GcAA/qxkdb7ZqCK/8wynBOhIdarQRrJyOLRzaCkoPXn72UvUd3dL3VaxC9/iTt5ydtcSaN+Dd+g/E1lAV3wf3NxeVKrzq++++5v9l7sj847vk5es8f6BOekmKAAAAA==",
     "og": "/images/hassan/v/hassan-omar-meeting-og.jpg"
   },
+  "hassan-omar-podium.jpg": {
+    "src": "/images/hassan/v/hassan-omar-podium.webp",
+    "width": 1256,
+    "height": 850,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-podium-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-podium-960.webp"
+      },
+      {
+        "w": 1256,
+        "src": "/images/hassan/v/hassan-omar-podium.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQAgCdASoQAAsAA4BaJbACsAYt9qtUBTIMAPwhSYTl7754hR0eImDvhCm+p5xfopMPrjGtKMcoos9AopySgsoW+/lH0w9fX12CZU9vOProJJunPSjXFAIhL8DGBBcxZJTCTORfwUA7OgIwAAA=",
+    "og": "/images/hassan/v/hassan-omar-podium-og.jpg"
+  },
   "hassan-omar-press-briefing.jpg": {
     "src": "/images/hassan/v/hassan-omar-press-briefing.webp",
     "width": 2000,
@@ -61,6 +150,31 @@
     ],
     "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwAgCdASoQAAsAA4BaJbACdDiAByk1ut4ZIQEAAP5rtE9LpK/YMYB7QbEXZ8JWnY/bkDRvPw02ZmK1S1BIdFAgmPbb+U+Jhwkn7p3M6yTiYZ5xt4mqXGvt+buavuxYLxn/eyuG36f6Rb98N0rVxh5ryE7n1A+AHztxXC8fm/nv7zxBLItAfuYAAAA=",
     "og": "/images/hassan/v/hassan-omar-press-briefing-og.jpg"
+  },
+  "hassan-omar-public-rally.jpg": {
+    "src": "/images/hassan/v/hassan-omar-public-rally.webp",
+    "width": 2000,
+    "height": 1334,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-public-rally-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-public-rally-960.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/hassan/v/hassan-omar-public-rally-1600.webp"
+      },
+      {
+        "w": 2000,
+        "src": "/images/hassan/v/hassan-omar-public-rally.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwAgCdASoQAAsAA4BaJbACdAYqXwS1UF2q2JgAAP7z93poFjxXlrUcmENep6fDZADRWLpBc5UKoCjXxbkZtiEQbF3k2GfRZPlPSwY4WecIPsGERZzZIS1aytTYbzpQRqM/jGAFwYcj+4XsADue9tmyVV5+6UMLSgAAAA==",
+    "og": "/images/hassan/v/hassan-omar-public-rally-og.jpg"
   },
   "hassan-omar-rally-portrait.jpg": {
     "src": "/images/hassan/v/hassan-omar-rally-portrait.webp",

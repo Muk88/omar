@@ -36,12 +36,20 @@ function seed() {
   store.write("documents", []);
 
   store.setDoc("pages", {
-    site: { ...s.seedSettings, address: L(s.seedSettings.address), publishedBy: L(s.seedSettings.publishedBy), mapEmbedUrl: "", profilePdf: "", manifestoPdf: "", pressKit: "" },
+    site: { ...s.seedSettings, address: L(s.seedSettings.address), publishedBy: L(s.seedSettings.publishedBy), mapEmbedUrl: "", profilePdf: "", manifestoPdf: "", pressKit: "",
+      headerAgenda: photoIds.publicRally, headerBlog: photoIds.pressBriefing, headerGallery: photoIds.podium,
+      headerEvents: photoIds.publicRally, headerProjects: photoIds.meeting, headerContact: photoIds.address },
     home: {
-      eyebrow: L(s.seedHome.eyebrow),
-      tagline: L(s.seedHome.tagline),
-      intro: L(s.seedHome.intro),
-      portrait: photoIds.cutout,
+      slides: s.seedSlides.map((sl) => ({
+        image: photoIds[sl.image],
+        office: sl.office,
+        role: L(sl.role),
+        period: L(sl.period),
+        year: sl.year,
+        quote: L(sl.quote),
+        isQuote: sl.isQuote,
+        source: L(sl.source),
+      })),
       videoThumb: photoIds.rally,
       aboutHeading: L(s.seedHome.aboutHeading),
       aboutBody: L(s.seedHome.aboutBody),
@@ -58,12 +66,33 @@ function seed() {
       personalStory: L(html(s.seedAbout.personalStory)),
       storyImage: photoIds.seated,
     },
-    party: { intro: L(s.seedParty.intro), image: photoIds.pressBriefing, role: L(html(s.seedParty.role)), agenda: s.seedParty.agenda.map((a) => ({ title: L(a.title), text: L(a.text) })) },
     legal: { lastUpdated: new Date().toISOString().slice(0, 10), privacy: L(html(s.seedLegal.privacy)), terms: L(html(s.seedLegal.terms)), cookies: L(html(s.seedLegal.cookies)) },
   });
 
   const now = new Date().toISOString();
   const stamp = (doc) => ({ id: require("./store").Store.id(), ...doc, createdAt: now, updatedAt: now });
+  store.write(
+    "offices",
+    s.seedOffices.map((o, i) =>
+      stamp({
+        slug: o.slug,
+        navLabel: L(o.navLabel),
+        title: L(o.title),
+        organisation: L(o.organisation),
+        period: L(o.period),
+        status: o.status,
+        image: photoIds[o.image] || "",
+        intro: L(o.intro),
+        body: L(html(o.body)),
+        highlights: (o.highlights || []).map(L),
+        quote: L(o.quote),
+        quoteSource: L(o.quoteSource),
+        agendaTitle: L(o.agendaTitle),
+        agenda: (o.agenda || []).map((a) => ({ title: L(a.title), text: L(a.text) })),
+        order: i + 1,
+      }),
+    ),
+  );
   let taken = new Set();
   store.write(
     "pillars",
@@ -86,6 +115,7 @@ function seed() {
         content: L(html(p.content)),
         coverImage: photoIds[p.image],
         category: p.category,
+        office: p.office || "",
         tags: p.tags || [],
         featured: p.featured,
         status: "published",
@@ -103,6 +133,8 @@ function seed() {
         summary: L(e.summary),
         description: L(html(e.description)),
         image: "",
+        gallery: [],
+        office: e.office || "",
         startDate: e.startDate,
         endDate: "",
         venue: e.venue,
@@ -128,6 +160,7 @@ function seed() {
         coverImage: photoIds[p.image],
         gallery: [],
         category: p.category,
+        office: p.office || "",
         stage: p.stage,
         status: "published",
         publishAt: "",
@@ -136,7 +169,7 @@ function seed() {
   );
   store.write(
     "gallery",
-    s.seedGallery.map((g) => stamp({ type: "photo", image: photoIds[g.image], youtubeUrl: "", caption: L(g.caption), album: g.album, date: "" })),
+    s.seedGallery.map((g) => stamp({ type: "photo", image: photoIds[g.image], youtubeUrl: "", caption: L(g.caption), album: g.album, office: g.office || "", date: "" })),
   );
   store.write("pressLinks", (s.seedPress || []).map((p) => stamp(p)));
 }

@@ -43,7 +43,7 @@
     <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {% for p in pillars %}
         <li data-reveal style="--reveal-delay: {{ (loop.index0 % 3) * 0.08 }}s">
-          <a href="/{{ locale }}/vision#{{ p.slug }}" class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lift sm:p-8">
+          <a href="/{{ locale }}/agenda#{{ p.slug }}" class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lift sm:p-8">
             <span aria-hidden="true" class="absolute top-0 right-0 h-1.5 w-0 bg-amber transition-all duration-500 group-hover:w-full"></span>
             <span class="grid size-14 place-items-center rounded-2xl bg-brand text-white transition-transform duration-300 group-hover:rotate-[-6deg]">{{ icon(pillarIcons[p.icon] or "briefcase", "size-7") }}</span>
             <span class="mt-6 font-display text-xl font-bold text-ink">{{ p.title }}</span>
@@ -62,7 +62,7 @@
   <div class="container-site">
     <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
       {{ ui.sectionHeading(t.home.newsEyebrow, t.home.newsTitle) }}
-      {{ ui.btn("/" ~ locale ~ "/news", t.home.allNews, "outline-dark", cls="self-start sm:self-auto") }}
+      {{ ui.btn("/" ~ locale ~ "/blog", t.home.allNews, "outline-dark", cls="self-start sm:self-auto") }}
     </div>
     <ul class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {% for post in posts %}
@@ -141,7 +141,7 @@
     <div class="max-w-2xl">
       <h2 class="text-3xl font-extrabold sm:text-4xl lg:text-5xl">{{ t.home.bannerTitle }}</h2>
       <p class="mt-4 text-base text-white sm:text-lg">{{ t.home.bannerText }}</p>
-      {{ ui.btn("/" ~ locale ~ "/vision", t.cta.learnMore, size="lg", cls="mt-8", srExtra=t.cta.aboutVision) }}
+      {{ ui.btn("/" ~ locale ~ "/agenda", t.cta.learnMore, size="lg", cls="mt-8", srExtra=t.cta.aboutVision) }}
     </div>
   </div>
 </section>

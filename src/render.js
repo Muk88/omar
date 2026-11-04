@@ -6,6 +6,7 @@ const sanitizeHtml = require("sanitize-html");
 const config = require("./config");
 const { formatDate } = require("./i18n");
 const icons = require("./icons.json");
+const signature = require("./signature.json");
 
 const { SafeString } = nunjucks.runtime;
 const escape = (s) => nunjucks.lib.escape(String(s ?? ""));
@@ -76,6 +77,15 @@ function createEnv(app) {
     const a11y = label ? `role="img" aria-label="${escape(label)}"` : 'aria-hidden="true"';
     return new SafeString(
       `<svg class="${escape(cls)}" ${a11y} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`,
+    );
+  });
+  /** "Hassan Omar" handwritten signature (vector). `draw` animates it as if being written. */
+  env.addGlobal("signature", (cls = "h-10 w-auto", draw = false) => {
+    const paths = signature.paths
+      .map((d, i) => `<path d="${d}" pathLength="1"${draw ? ` style="--d:${(i * 0.14).toFixed(2)}s"` : ""}/>`)
+      .join("");
+    return new SafeString(
+      `<svg class="${escape(cls)}${draw ? " sig-draw" : ""}" viewBox="0 0 ${signature.width} ${signature.height}" fill="currentColor" role="img" aria-label="Signature: Hassan Omar"><title>Hassan Omar</title>${paths}</svg>`,
     );
   });
   env.addGlobal("year", () => new Date().getFullYear());

@@ -63,7 +63,9 @@ test("all public pages render in both languages", async () => {
   // The starter content has no events or projects: add one of each to cover their pages.
   const event = store.insert("events", { title: { en: "Test event" }, slug: "test-event", startDate: "2099-01-01T09:00:00.000Z", status: "published", scope: "mombasa" }).slug;
   const project = store.insert("projects", { title: { en: "Test project" }, slug: "test-project", status: "published", category: "community", stage: "ongoing" }).slug;
-  const paths = ["", "/about", "/work", "/projects", `/projects/${project}`, "/vision", "/uda", "/news", `/news/${post}`, "/media", "/events", `/events/${event}`, "/contact", "/legal/privacy", "/legal/terms", "/legal/cookies"];
+  const offices = store.all("offices").map((o) => `/${o.slug}`);
+  assert.ok(offices.length >= 4, "starter offices are seeded");
+  const paths = ["", "/about", ...offices, "/projects", `/projects/${project}`, "/agenda", "/blog", `/blog/${post}`, "/gallery", "/events", `/events/${event}`, "/contact", "/legal/privacy", "/legal/terms", "/legal/cookies"];
   for (const locale of ["en", "sw"]) {
     for (const p of paths) {
       const { res, text } = await call(`/${locale}${p}`);
@@ -72,7 +74,20 @@ test("all public pages render in both languages", async () => {
     }
   }
   assert.equal((await call("/en/nothing-here")).res.status, 404);
-  assert.equal((await call("/en/news/unknown-slug")).res.status, 404);
+  assert.equal((await call("/en/blog/unknown-slug")).res.status, 404);
+});
+
+test("hero slider and old URLs", async () => {
+  const { call } = client();
+  const home = (await call("/en")).text;
+  assert.match(home, /SEN\. HASSAN/);
+  assert.ok((home.match(/data-slide-dot=/g) || []).length >= 2, "several hero slides");
+  const post = store.all("posts")[0].slug;
+  for (const [from, to] of [["/en/news", "/en/blog"], [`/en/news/${post}`, `/en/blog/${post}`], ["/sw/vision", "/sw/agenda"], ["/en/uda", "/en/secretary-general"], ["/en/media", "/en/gallery"], ["/en/work", "/en/about#journey"]]) {
+    const { res } = await call(from);
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("location"), to, from);
+  }
 });
 
 test("security headers are set", async () => {
@@ -89,7 +104,7 @@ test("SEO files and metadata", async () => {
   assert.match((await call("/robots.txt")).text, /Disallow: \/admin/);
   const sitemap = (await call("/sitemap.xml")).text;
   assert.match(sitemap, /hreflang="sw"/);
-  assert.match(sitemap, new RegExp(`/en/news/${store.all("posts")[0].slug}`));
+  assert.match(sitemap, new RegExp(`/en/blog/${store.all("posts")[0].slug}`));
   const home = (await call("/en")).text;
   assert.match(home, /"@type":"Person"/);
   assert.match(home, /property="og:image" content="http:\/\/localhost\/images\/og-default\.jpg"/);
@@ -157,15 +172,15 @@ test("admin: setup, login, CSRF, roles, drafts, preview, CSV", async () => {
   const draft = store.findBy("posts", "slug", "unpublished-statement");
   assert.ok(draft);
   assert.doesNotMatch(draft.content.en, /<script/, "rich text is sanitized");
-  assert.equal((await client().call("/en/news/unpublished-statement")).res.status, 404);
-  await admin.call("/admin/preview?path=/en/news/unpublished-statement");
-  const preview = await admin.call("/en/news/unpublished-statement");
+  assert.equal((await client().call("/en/blog/unpublished-statement")).res.status, 404);
+  await admin.call("/admin/preview?path=/en/blog/unpublished-statement");
+  const preview = await admin.call("/en/blog/unpublished-statement");
   assert.equal(preview.res.status, 200);
   assert.match(preview.text, /Preview mode/);
 
   // Scheduled post: published status with a future date stays hidden
   r = await admin.call("/admin/c/posts", { method: "POST", form: { _csrf: token, "title[en]": "Future statement", status: "published", publishAt: "2099-01-01T09:00", category: "news" } });
-  assert.equal((await client().call("/en/news/future-statement")).res.status, 404);
+  assert.equal((await client().call("/en/blog/future-statement")).res.status, 404);
   assert.equal(store.findBy("posts", "slug", "future-statement").publishAt, "2099-01-01T06:00:00.000Z", "Kenya time stored as UTC");
 
   // CSV export neutralises spreadsheet formulas

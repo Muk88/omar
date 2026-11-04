@@ -2,7 +2,7 @@
 {% import "macros.njk" as ui with context %}
 {% set p = t.pages.about %}
 {% block content %}
-  {{ ui.pageHeader(p.eyebrow, "Hassan Omar Hassan", about.intro, about.portrait, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.about }]) }}
+  {{ ui.pageHeader(p.eyebrow, "Sen. Hassan Omar Hassan", about.intro, about.portrait, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.about }]) }}
 
   <section class="py-16 sm:py-24">
     <div class="container-site grid gap-12 lg:grid-cols-12">
@@ -26,8 +26,28 @@
     </div>
   </section>
 
+  {% if nav.offices.length %}
+  <section class="pb-16 sm:pb-24">
+    <div class="container-site">
+      {{ ui.sectionHeading(t.nav.offices, t.home.numbersTitle) }}
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {% for item in nav.offices %}
+          <li><a href="/{{ locale }}{{ item.path }}" class="group flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand hover:shadow-lift">
+            <span>
+              <span class="block text-xs font-bold tracking-[0.15em] uppercase {{ 'text-brand' if item.current else 'text-muted' }}">{{ t.nav.current if item.current else t.nav.former }}</span>
+              <span class="mt-2 block font-display text-xl font-bold text-ink group-hover:text-brand">{{ item.label }}</span>
+              <span class="mt-1 block text-sm text-muted">{{ item.period }}</span>
+            </span>
+            <span class="inline-flex items-center gap-2 text-sm font-bold text-brand">{{ t.cta.learnMore }}<span class="sr-only"> {{ t.hero.learnAbout }}: {{ item.label }}</span> {{ icon("arrow-right", "size-4") }}</span>
+          </a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
   {% if timeline.length %}
-  <section class="bg-tint py-16 sm:py-24">
+  <section id="journey" class="scroll-mt-24 bg-tint py-16 sm:py-24">
     <div class="container-site">
       {{ ui.sectionHeading(p.journeyEyebrow, p.journeyTitle) }}
       {% include "partials/timeline.njk" %}

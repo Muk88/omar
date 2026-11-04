@@ -1,16 +1,14 @@
-{# Home hero: light grid, giant name behind a cut-out portrait, striped 2027 mark, video + next-event cards. #}
+{# Home hero: rotating slides (current offices → former offices → 2027), each with a portrait and quote; only the final slide shows its year. #}
 {% set hero = home.hero %}
-{% set words = hero.name | upper | replace("  ", " ") %}
-{% set parts = words.split(" ") %}
-{% set nameA = parts[0] %}{% set nameB = parts[1] or "" %}
+{% set slides = hero.slides %}
 {% set nextEvent = events[0] %}
 {% set hasVideo = home.featuredVideo.youtubeId %}
-{% set nameSize = "text-[17.5vw] sm:text-[16vw] lg:text-[min(14vw,13.5rem)]" %}
+{% set nameSize = "text-[11.5vw] sm:text-[10vw] lg:text-[min(8.4vw,8rem)]" %}
 
-{% macro yearMark(cls, id) %}
+{% macro yearMark(year, cls, id) %}
   <svg viewBox="0 0 250 118" class="{{ cls }}" aria-hidden="true">
     <defs><pattern id="stripes-{{ id }}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7" fill="var(--brand-green)"/></pattern></defs>
-    <text x="250" y="112" text-anchor="end" font-size="138" fill="url(#stripes-{{ id }})" stroke="var(--brand-green)" stroke-width="1.4" style="font-family: var(--font-poster)">2027</text>
+    <text x="250" y="112" text-anchor="end" font-size="138" fill="url(#stripes-{{ id }})" stroke="var(--brand-green)" stroke-width="1.4" style="font-family: var(--font-poster)">{{ year }}</text>
   </svg>
 {% endmacro %}
 
@@ -31,67 +29,105 @@
 {% endmacro %}
 
 {% macro eventCard(cls="") %}
-  <a href="/{{ locale }}/events{% if nextEvent %}/{{ nextEvent.slug }}{% endif %}" class="block rounded-2xl bg-ink p-5 text-white shadow-lift transition hover:-translate-y-1 {{ cls }}">
+  <a href="/{{ locale }}/events/{{ nextEvent.slug }}" class="block rounded-2xl bg-ink p-5 text-white shadow-lift transition hover:-translate-y-1 {{ cls }}">
     <span class="flex items-center justify-between gap-3">
       <span class="rounded-full bg-amber px-3 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">{{ t.home.nextEvent }}</span>
-      <span class="flex items-center gap-1.5 text-xs text-white/75">{{ icon("calendar-days", "size-3.5") }}
-        {{ (nextEvent.date | date(locale, { weekday: "short", day: "numeric", month: "short" })) if nextEvent else t.common.dateTbc }}</span>
+      <span class="flex items-center gap-1.5 text-xs text-white/75">{{ icon("calendar-days", "size-3.5") }} {{ nextEvent.date | date(locale, { weekday: "short", day: "numeric", month: "short" }) }}</span>
     </span>
-    <span class="mt-4 line-clamp-1 font-display text-lg leading-snug font-bold">{{ (nextEvent.title if nextEvent else t.home.eventsTitle) | ph }}</span>
-    {% if nextEvent %}<span class="mt-2 flex items-center gap-1.5 text-sm text-white/75">{{ icon("map-pin", "size-4 text-amber") }} {{ nextEvent.location | ph }}</span>{% endif %}
+    <span class="mt-4 line-clamp-1 font-display text-lg leading-snug font-bold">{{ nextEvent.title | ph }}</span>
+    <span class="mt-2 flex items-center gap-1.5 text-sm text-white/75">{{ icon("map-pin", "size-4 text-amber") }} {{ nextEvent.location | ph }}</span>
   </a>
 {% endmacro %}
 
-<section class="relative isolate overflow-hidden bg-[#f4f8f3] lg:h-[calc(100svh-5rem)] lg:min-h-[680px] lg:max-h-[940px]">
+{% macro controls(cls="") %}
+  {% if slides.length > 1 %}
+    <div class="flex items-center gap-3 {{ cls }}">
+      <button type="button" data-slide-toggle aria-label="{{ t.hero.pause }}" data-label-pause="{{ t.hero.pause }}" data-label-play="{{ t.hero.play }}"
+        class="grid size-10 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-brand hover:text-brand">
+        <span data-icon-pause><svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>
+        <span data-icon-play hidden>{{ icon("play", "ml-0.5 size-4 fill-current") }}</span>
+      </button>
+      <div class="flex items-center gap-2">
+        {% for s in slides %}
+          <button type="button" data-slide-dot="{{ loop.index0 }}" aria-label="{{ t.hero.goTo }} {{ loop.index }} {{ t.hero.of }} {{ slides.length }}: {{ s.role }}" {% if loop.first %}aria-current="true"{% endif %}
+            class="group grid h-10 place-items-center px-0.5"><span class="block h-1.5 w-6 rounded-full bg-brand/25 transition-all group-aria-[current=true]:w-10 group-aria-[current=true]:bg-brand"></span></button>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endmacro %}
+
+<section data-hero data-interval="5500" aria-roledescription="carousel" aria-label="Sen. Hassan Omar Hassan"
+  class="relative isolate overflow-hidden bg-[#f4f8f3] lg:h-[calc(100svh-7.5rem)] lg:min-h-[680px] lg:max-h-[940px]">
   <div aria-hidden="true" class="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(0_128_0/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_128_0/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_40%,#000_10%,transparent_75%)]"></div>
   <div aria-hidden="true" class="absolute bottom-0 left-1/2 -z-10 h-[70%] w-[min(900px,95vw)] -translate-x-1/2 rounded-t-full bg-white/80 blur-2xl"></div>
 
   <div class="relative z-30 container-site flex flex-col pt-10 sm:pt-14 lg:h-full lg:justify-between lg:pt-12 lg:pb-10">
     <div class="flex items-start justify-between gap-6">
-      <div class="max-w-md lg:max-w-sm xl:max-w-md">
-        <p class="inline-flex items-center gap-2 rounded-full bg-amber px-3.5 py-1.5 text-[11px] font-bold tracking-[0.18em] text-ink uppercase"><span aria-hidden="true" class="size-1.5 rounded-full bg-ink"></span>{{ hero.eyebrow }}</p>
-        <p class="mt-6 border-l-4 border-brand pl-4 font-display text-2xl leading-tight font-extrabold text-ink uppercase sm:text-[1.7rem]">
-          {% for part in hero.tagline.split("|") %}<span class="block {{ 'text-brand' if not loop.first }}">{{ part | trim }}</span>{% endfor %}
-        </p>
-        <p class="mt-5 text-[15px] leading-relaxed text-muted">{{ hero.intro }}</p>
-        <div class="mt-7 flex flex-wrap gap-3">
-          {{ ui.btn("/" ~ locale ~ "/about", t.cta.learnMore, size="lg", iconName="arrow-right", srExtra=t.cta.aboutHim) }}
-          {{ ui.btn("/" ~ locale ~ "/contact", t.cta.contact, "outline-dark", "lg") }}
-        </div>
+      {# Text for every slide sits in the same grid cell; the active one is shown. #}
+      <div class="grid max-w-md lg:max-w-sm xl:max-w-md">
+        {% for s in slides %}
+          <div data-slide="{{ loop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} {{ t.hero.of }} {{ slides.length }}"
+            {% if loop.first %}data-active{% else %}aria-hidden="true" inert{% endif %} class="col-start-1 row-start-1">
+            <p class="inline-flex items-center gap-2 rounded-full bg-amber px-3.5 py-1.5 text-[11px] font-bold tracking-[0.16em] text-ink uppercase">
+              <span aria-hidden="true" class="size-1.5 rounded-full bg-ink"></span>{{ s.role }}
+            </p>
+            {% if s.isQuote %}
+              <blockquote class="mt-6 border-l-4 border-brand pl-4">
+                <p class="font-display text-2xl leading-tight font-extrabold text-ink sm:text-[1.65rem]"><span aria-hidden="true" class="mr-1 font-poster text-4xl leading-none text-amber">“</span>{{ s.quote }}<span aria-hidden="true" class="text-amber">”</span></p>
+                {% if s.source %}<footer class="mt-3 text-xs font-semibold tracking-wide text-muted uppercase">{{ s.source }}</footer>{% endif %}
+              </blockquote>
+            {% else %}
+              <p class="mt-6 border-l-4 border-brand pl-4 font-display text-2xl leading-tight font-extrabold text-ink sm:text-[1.65rem]">{{ s.quote }}</p>
+            {% endif %}
+            <div class="mt-5 text-brand">{{ signature("h-12 w-auto sm:h-14", true) }}</div>
+            <div class="mt-6 flex flex-wrap gap-3">
+              {{ ui.btn("/" ~ locale ~ s.href, t.cta.learnMore, size="lg", iconName="arrow-right", srExtra=s.role) }}
+              {{ ui.btn("/" ~ locale ~ "/contact", t.cta.contact, "outline-dark", "lg") }}
+            </div>
+          </div>
+        {% endfor %}
       </div>
-      <div class="hidden text-right lg:block">
-        {{ yearMark("ml-auto w-56 xl:w-64", "lg") }}
-        <p class="mt-2 text-xs font-bold tracking-[0.18em] text-ink uppercase">{{ t.home.electionCaption }}</p>
+      <div class="hidden text-right lg:grid" aria-hidden="true">
+        {% for s in slides %}
+          <div data-slide="{{ loop.index0 }}" {% if loop.first %}data-active{% endif %} class="col-start-1 row-start-1">
+            {% if loop.last and s.year %}{{ yearMark(s.year, "ml-auto w-56 xl:w-64", "lg" ~ loop.index0) }}{% endif %}
+          </div>
+        {% endfor %}
       </div>
     </div>
     <div class="pointer-events-none hidden items-end justify-between gap-6 lg:flex [&>*]:pointer-events-auto">
-      {% if hasVideo %}{{ videoCard("w-80") }}{% else %}<span></span>{% endif %}
+      <div class="flex flex-col items-start gap-4">
+        {{ controls() }}
+        {% if hasVideo %}{{ videoCard("w-80") }}{% endif %}
+      </div>
       {% if nextEvent %}{{ eventCard("w-80") }}{% endif %}
     </div>
   </div>
 
-  <div class="relative mt-4 h-[360px] min-[480px]:h-[440px] sm:h-[560px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
-    <h1 class="absolute inset-x-0 bottom-[20%] z-0 text-center font-poster leading-[0.82] whitespace-nowrap text-brand lg:bottom-[22%]">
-      <span class="sr-only">{{ hero.name }}</span>
-      <span aria-hidden="true" class="{{ nameSize }}">{{ nameA }}</span> <span aria-hidden="true" class="{{ nameSize }}">{{ nameB }}</span>
+  <div class="relative mt-4 h-[380px] min-[480px]:h-[460px] sm:h-[580px] lg:absolute lg:inset-0 lg:mt-0 lg:h-auto">
+    <h1 class="absolute inset-x-0 bottom-[6%] z-0 text-center font-poster leading-[0.86] [word-spacing:0.12em] text-brand lg:bottom-[22%] lg:whitespace-nowrap">
+      <span class="block lg:inline {{ nameSize }}">SEN. HASSAN</span> <span class="block lg:inline {{ nameSize }}">OMAR HASSAN</span>
     </h1>
-    {% if hero.portrait %}
-      {{ ui.img(hero.portrait, "(min-width: 1024px) 720px, 95vw", "absolute bottom-0 left-1/2 z-10 h-[80%] w-auto max-w-none -translate-x-[46%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(2_61_16/0.25)] lg:h-[92%]", true) }}
-    {% endif %}
-    <p aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-[20%] z-20 text-center font-poster leading-[0.82] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgb(0_128_0/0.55)] lg:bottom-[22%] lg:[-webkit-text-stroke-width:1.5px]">
-      <span class="{{ nameSize }}">{{ nameA }}</span> <span class="{{ nameSize }}">{{ nameB }}</span>
+    {% for s in slides %}
+      {{ ui.img(s.image, "(min-width: 1024px) 720px, 95vw", "absolute bottom-0 left-1/2 z-10 h-[84%] w-auto max-w-none -translate-x-[46%] object-contain object-bottom drop-shadow-[0_30px_40px_rgb(2_61_16/0.25)] lg:h-[92%]", loop.first) | replace("<img ", '<img data-slide-image="' ~ loop.index0 ~ '"' ~ (' data-active' if loop.first else ' aria-hidden="true"') ~ " ") | safe }}
+    {% endfor %}
+    <p aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-[6%] z-20 text-center font-poster leading-[0.86] [word-spacing:0.12em] text-transparent [-webkit-text-stroke:1px_rgb(0_128_0/0.55)] lg:bottom-[22%] lg:whitespace-nowrap lg:[-webkit-text-stroke-width:1.5px]">
+      <span class="block lg:inline {{ nameSize }}">SEN. HASSAN</span> <span class="block lg:inline {{ nameSize }}">OMAR HASSAN</span>
     </p>
-    <div class="absolute top-0 right-4 z-0 text-right sm:right-6 lg:hidden">
-      {{ yearMark("ml-auto w-24 sm:w-36", "sm") }}
-      <p class="mt-1 text-[10px] font-bold tracking-[0.16em] text-ink uppercase sm:text-xs">{{ t.home.electionCaption }}</p>
+    <div class="absolute top-0 right-4 z-0 grid text-right sm:right-6 lg:hidden" aria-hidden="true">
+      {% for s in slides %}
+        <div data-slide="{{ loop.index0 }}" {% if loop.first %}data-active{% endif %} class="col-start-1 row-start-1">
+          {% if loop.last and s.year %}{{ yearMark(s.year, "ml-auto w-24 sm:w-36", "sm" ~ loop.index0) }}{% endif %}
+        </div>
+      {% endfor %}
     </div>
     <div aria-hidden="true" class="absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#f4f8f3] to-transparent lg:h-24"></div>
   </div>
 
-  {% if hasVideo or nextEvent %}
-  <div class="relative z-30 container-site grid gap-3 pt-2 pb-10 sm:grid-cols-2 lg:hidden">
+  <div class="relative z-30 container-site grid gap-3 pt-3 pb-10 sm:grid-cols-2 lg:hidden">
+    {{ controls("sm:col-span-2") }}
     {% if hasVideo %}{{ videoCard() }}{% endif %}
     {% if nextEvent %}{{ eventCard() }}{% endif %}
   </div>
-  {% else %}<div class="pb-10 lg:hidden"></div>{% endif %}
 </section>

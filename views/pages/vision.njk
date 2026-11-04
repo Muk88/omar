@@ -3,11 +3,11 @@
 {% set p = t.pages.vision %}
 {% set pillarIcons = { "briefcase": "briefcase", "anchor": "anchor", "heart-pulse": "heart-pulse", "graduation-cap": "graduation-cap", "droplets": "droplets", "users": "users", "building": "building-2", "palmtree": "palmtree", "shield": "shield" } %}
 {% block content %}
-  {% call ui.pageHeader(p.eyebrow, p.title, p.intro, null, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.vision }]) %}
+  {% call ui.pageHeader(p.eyebrow, p.title, p.intro, site.headers.agenda, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.agenda }]) %}
     {% if site.manifestoPdf %}
       <a href="{{ site.manifestoPdf.url }}" download class="inline-flex min-h-12 items-center gap-2 rounded-full bg-amber px-6 font-display font-bold text-ink shadow-soft transition hover:-translate-y-0.5 hover:bg-amber-dark">{{ icon("download", "size-4") }} {{ p.manifesto }}</a>
     {% else %}
-      <p class="inline-flex rounded-full border border-dashed border-amber-dark px-5 py-2.5 text-sm font-semibold text-ink">{{ p.manifestoSoon }}</p>
+      <p class="inline-flex rounded-full border border-dashed border-amber px-5 py-2.5 text-sm font-semibold text-white">{{ p.manifestoSoon }}</p>
     {% endif %}
   {% endcall %}
   <section class="py-14 sm:py-20">

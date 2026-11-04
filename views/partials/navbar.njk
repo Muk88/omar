@@ -1,19 +1,48 @@
+{% set currentOffice = nav.offices[0] %}
+{# Slim top strip: who he is now + language #}
+<aside aria-label="Sen. Hassan Omar Hassan" class="hidden bg-brand-deep text-white sm:block">
+  <div class="container-site flex h-10 items-center justify-between gap-4 text-xs">
+    <p class="truncate font-semibold tracking-wide">
+      <span class="text-amber">Sen. Hassan Omar Hassan</span>
+      {% for o in nav.offices %}{% if o.current %}<span class="text-white/50"> · </span>{{ o.label }}{% endif %}{% endfor %}
+    </p>
+    <div class="flex items-center gap-3">
+      {% for s in site.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.socialLabels[s.platform] }}" class="text-white/80 hover:text-amber">{{ ui.socialIcon(s.platform, "size-4") }}</a>{% endfor %}
+      {% set langCls = "inline-flex" %}{% set langDark = true %}{% include "partials/lang.njk" %}{% set langDark = false %}
+    </div>
+  </div>
+</aside>
+
+{% set linkCls = "relative rounded-full px-3 py-2 text-[13px] font-semibold tracking-wide uppercase transition-colors hover:text-brand after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded after:bg-amber after:transition-transform hover:after:scale-x-100" %}
 <header data-navbar class="sticky top-0 z-50 border-b border-transparent bg-white transition-[background-color,box-shadow,border-color] duration-300 data-[scrolled]:border-line data-[scrolled]:bg-white/95 data-[scrolled]:shadow-[0_6px_24px_-16px_rgb(0_0_0/0.35)] data-[scrolled]:backdrop-blur">
   <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
     {% include "partials/logo.njk" %}
     <nav aria-label="Main" class="hidden xl:block">
-      <ul class="flex items-center gap-1">
-        {% for item in nav %}
-          {% set active = item.active %}
+      <ul class="flex items-center gap-0.5">
+        {% for item in nav.before %}
+          <li><a href="/{{ locale }}{{ item.path }}" {% if item.active %}aria-current="page"{% endif %} class="{{ linkCls }} {{ 'text-brand after:scale-x-100' if item.active else 'text-ink' }}">{{ item.label }}</a></li>
+        {% endfor %}
+        {% if nav.offices.length %}
           <li>
-            <a href="/{{ locale }}{{ item.path }}" {% if active %}aria-current="page"{% endif %}
-              class="relative rounded-full px-3 py-2 text-sm font-semibold transition-colors hover:text-brand after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded after:bg-amber after:transition-transform hover:after:scale-x-100 {{ 'text-brand after:scale-x-100' if active else 'text-ink' }}">{{ item.label }}</a>
+            <ul aria-label="{{ t.nav.offices }}" class="mx-1 flex items-center rounded-full bg-tint px-1 py-1">
+              {% for o in nav.offices %}
+                <li>
+                  <a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %} title="{{ o.period }}"
+                    class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold tracking-wide uppercase transition-colors {{ 'bg-brand text-white' if o.active else 'text-ink hover:bg-white hover:text-brand' }}">
+                    {% if o.current %}<span aria-hidden="true" class="size-1.5 rounded-full {{ 'bg-amber' if not o.active else 'bg-white' }}"></span>{% endif %}{{ o.label }}
+                    <span class="sr-only">({{ t.nav.current if o.current else t.nav.former }})</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
           </li>
+        {% endif %}
+        {% for item in nav.after %}
+          <li><a href="/{{ locale }}{{ item.path }}" {% if item.active %}aria-current="page"{% endif %} class="{{ linkCls }} {{ 'text-brand after:scale-x-100' if item.active else 'text-ink' }}">{{ item.label }}</a></li>
         {% endfor %}
       </ul>
     </nav>
     <div class="flex items-center gap-2 sm:gap-3">
-      {% set langCls = "hidden sm:inline-flex" %}{% include "partials/lang.njk" %}
       <a href="/{{ locale }}/contact" class="hidden min-h-11 items-center rounded-full bg-amber px-5 font-display text-sm font-bold text-ink shadow-[0_8px_24px_-10px_rgb(245_166_35/0.7)] transition hover:-translate-y-0.5 hover:bg-amber-dark sm:inline-flex">{{ t.nav.contact }}</a>
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ t.nav.menu }}"
         data-label-open="{{ t.nav.menu }}" data-label-close="{{ t.nav.close }}"
@@ -25,11 +54,24 @@
 </header>
 <div id="mobile-menu" hidden class="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white lg:top-20 xl:hidden">
   <nav aria-label="Mobile" class="container-site flex flex-col py-6">
-    <a href="/{{ locale }}" class="border-b border-line py-4 font-display text-xl font-bold text-ink">{{ t.nav.home }}</a>
-    {% for item in nav %}
-      {% set active = item.active %}
-      <a href="/{{ locale }}{{ item.path }}" {% if active %}aria-current="page"{% endif %} class="border-b border-line py-4 font-display text-xl font-bold {{ 'text-brand' if active else 'text-ink' }}">{{ item.label }}</a>
+    {% for item in nav.before %}
+      <a href="/{{ locale }}{{ item.path }}" {% if item.active %}aria-current="page"{% endif %} class="border-b border-line py-4 font-display text-xl font-bold {{ 'text-brand' if item.active else 'text-ink' }}">{{ item.label }}</a>
     {% endfor %}
+    {% if nav.offices.length %}
+      <p class="mt-5 text-xs font-bold tracking-[0.2em] text-brand uppercase">{{ t.nav.offices }}</p>
+      <ul class="mt-2 grid gap-2 sm:grid-cols-2">
+        {% for o in nav.offices %}
+          <li><a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %} class="flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 {{ 'border-brand bg-tint' if o.active else 'border-line' }}">
+            <span class="font-display text-lg font-bold text-ink">{{ o.label }}</span>
+            <span class="text-xs font-semibold {{ 'text-brand' if o.current else 'text-muted' }}">{{ o.period }}</span></a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="mt-3">
+      {% for item in nav.after %}
+        <a href="/{{ locale }}{{ item.path }}" {% if item.active %}aria-current="page"{% endif %} class="block border-b border-line py-4 font-display text-xl font-bold {{ 'text-brand' if item.active else 'text-ink' }}">{{ item.label }}</a>
+      {% endfor %}
+    </div>
     <div class="mt-8 flex flex-col gap-4">
       <a href="/{{ locale }}/contact" class="inline-flex min-h-12 items-center justify-center rounded-full bg-amber font-display text-base font-bold text-ink">{{ t.nav.contact }}</a>
       {% set langCls = "inline-flex self-center" %}{% include "partials/lang.njk" %}

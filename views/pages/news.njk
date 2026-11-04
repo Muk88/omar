@@ -2,9 +2,7 @@
 {% import "macros.njk" as ui with context %}
 {% set p = t.pages.news %}
 {% block content %}
-  {% call ui.pageHeader(p.eyebrow, p.title, p.intro, null, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.news }]) %}
-    {% set activeTab = "news" %}{% include "partials/media-tabs.njk" %}
-  {% endcall %}
+  {{ ui.pageHeader(p.eyebrow, p.title, p.intro, site.headers.blog, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.blog }]) }}
   <section class="py-14 sm:py-20">
     <div class="container-site">
       {% set catFilters = [] %}{% for key, label in t.categories %}{% set catFilters = (catFilters.push({ value: key, label: label }), catFilters) %}{% endfor %}
