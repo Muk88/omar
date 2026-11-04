@@ -42,11 +42,6 @@
 {% macro controls(cls="") %}
   {% if slides.length > 1 %}
     <div class="flex items-center gap-3 {{ cls }}">
-      <button type="button" data-slide-toggle aria-label="{{ t.hero.pause }}" data-label-pause="{{ t.hero.pause }}" data-label-play="{{ t.hero.play }}"
-        class="grid size-10 place-items-center rounded-full border border-line bg-white text-ink transition hover:border-brand hover:text-brand">
-        <span data-icon-pause><svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></span>
-        <span data-icon-play hidden>{{ icon("play", "ml-0.5 size-4 fill-current") }}</span>
-      </button>
       <div class="flex items-center gap-2">
         {% for s in slides %}
           <button type="button" data-slide-dot="{{ loop.index0 }}" aria-label="{{ t.hero.goTo }} {{ loop.index }} {{ t.hero.of }} {{ slides.length }}: {{ s.role }}" {% if loop.first %}aria-current="true"{% endif %}
@@ -69,16 +64,12 @@
         {% for s in slides %}
           <div data-slide="{{ loop.index0 }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} {{ t.hero.of }} {{ slides.length }}"
             {% if loop.first %}data-active{% else %}aria-hidden="true" inert{% endif %} class="col-start-1 row-start-1">
-            <p class="inline-flex items-center gap-2 rounded-full bg-amber px-3.5 py-1.5 text-[11px] font-bold tracking-[0.16em] text-ink uppercase">
-              <span aria-hidden="true" class="size-1.5 rounded-full bg-ink"></span>{{ s.role }}
-            </p>
             {% if s.isQuote %}
-              <blockquote class="mt-6 border-l-4 border-brand pl-4">
+              <blockquote class="border-l-4 border-brand pl-4">
                 <p class="font-display text-2xl leading-tight font-extrabold text-ink sm:text-[1.65rem]"><span aria-hidden="true" class="mr-1 font-poster text-4xl leading-none text-amber">“</span>{{ s.quote }}<span aria-hidden="true" class="text-amber">”</span></p>
-                {% if s.source %}<footer class="mt-3 text-xs font-semibold tracking-wide text-muted uppercase">{{ s.source }}</footer>{% endif %}
               </blockquote>
             {% else %}
-              <p class="mt-6 border-l-4 border-brand pl-4 font-display text-2xl leading-tight font-extrabold text-ink sm:text-[1.65rem]">{{ s.quote }}</p>
+              <p class="border-l-4 border-brand pl-4 font-display text-2xl leading-tight font-extrabold text-ink sm:text-[1.65rem]">{{ s.quote }}</p>
             {% endif %}
             <div class="mt-5 text-brand">{{ signature("h-12 w-auto sm:h-14", true) }}</div>
             <div class="mt-6 flex flex-wrap gap-3">

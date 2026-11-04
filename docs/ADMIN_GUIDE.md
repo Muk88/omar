@@ -53,8 +53,8 @@ Pages → **Home page**: the hero slides, the about section, the key numbers (ve
 **Hero slides** play in the order listed, about every 5.5 seconds (visitors can pause them). Keep the order: current offices first, then former offices, with the 2027 slide last. For each slide:
 - **Image**: a **cut-out** portrait (transparent background, PNG or WebP) looks best.
 - **Office**: the page the *Learn More* button opens (an office, the Agenda, or About).
-- **Role**: the short label in the amber pill.
-- **Quote / statement**: tick *This is a direct quote* **only** for words he is reported to have said, and fill in the **Source** (where and when). Otherwise write a plain factual statement.
+- **Role**: not shown on the slide; screen readers use it to name the slide.
+- **Quote / statement**: tick *This is a direct quote* **only** for words he is reported to have said, and fill in the **Source** (where and when; kept for your records, not shown). Otherwise write a plain factual statement.
 - **Year**: shown as the large striped number, **on the last slide only** (2027).
 
 ### Offices (his pages: Secretary General, EALA, Senator, Human Rights)
