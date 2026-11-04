@@ -105,7 +105,6 @@ router.get(
       meta: { title: t.pages.media.eyebrow, description: t.pages.media.intro },
       photos: gallery.filter((g) => g.type === "photo" && g.image),
       videos: gallery.filter((g) => g.type === "video" && g.youtubeId),
-      press: content.getPressLinks(),
     };
   }),
 );

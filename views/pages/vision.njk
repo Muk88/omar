@@ -3,13 +3,14 @@
 {% set p = t.pages.vision %}
 {% set pillarIcons = { "briefcase": "briefcase", "anchor": "anchor", "heart-pulse": "heart-pulse", "graduation-cap": "graduation-cap", "droplets": "droplets", "users": "users", "building": "building-2", "palmtree": "palmtree", "shield": "shield" } %}
 {% block content %}
-  {% call ui.pageHeader(p.eyebrow, p.title, p.intro, site.headers.agenda, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.agenda }]) %}
-    {% if site.manifestoPdf %}
+  {% set agendaCrumbs = [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.agenda }] %}
+  {% if site.manifestoPdf %}
+    {% call ui.pageHeader(p.eyebrow, p.title, p.intro, site.headers.agenda, agendaCrumbs) %}
       <a href="{{ site.manifestoPdf.url }}" download class="inline-flex min-h-12 items-center gap-2 rounded-full bg-amber px-6 font-display font-bold text-ink shadow-soft transition hover:-translate-y-0.5 hover:bg-amber-dark">{{ icon("download", "size-4") }} {{ p.manifesto }}</a>
-    {% else %}
-      <p class="inline-flex rounded-full border border-dashed border-amber px-5 py-2.5 text-sm font-semibold text-white">{{ p.manifestoSoon }}</p>
-    {% endif %}
-  {% endcall %}
+    {% endcall %}
+  {% else %}
+    {{ ui.pageHeader(p.eyebrow, p.title, p.intro, site.headers.agenda, agendaCrumbs) }}
+  {% endif %}
   <section class="py-14 sm:py-20">
     <div class="container-site grid gap-10 lg:grid-cols-12">
       <nav aria-label="{{ p.pillarsNav }}" class="lg:col-span-3">
@@ -30,11 +31,12 @@
               <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-amber text-ink">{{ icon(pillarIcons[pillar.icon] or "briefcase", "size-7") }}</span>
               <h2 class="relative font-display text-2xl font-extrabold sm:text-3xl">{{ pillar.title }}</h2>
             </header>
-            <div class="p-6 sm:p-8">
-              <p class="text-lg text-ink">{{ pillar.summary | ph }}</p>
-              {% if pillar.body | hasText %}<div class="prose-site mt-6">{{ pillar.body | rich }}</div>
-              {% else %}<p class="mt-6 rounded-xl bg-tint p-4 text-sm text-muted">{{ p.planPending }}</p>{% endif %}
-            </div>
+            {% if pillar.summary or (pillar.body | hasText) %}
+              <div class="p-6 sm:p-8">
+                {% if pillar.summary %}<p class="text-lg text-ink">{{ pillar.summary | ph }}</p>{% endif %}
+                {% if pillar.body | hasText %}<div class="prose-site {{ 'mt-6' if pillar.summary }}">{{ pillar.body | rich }}</div>{% endif %}
+              </div>
+            {% endif %}
           </article>
         {% endfor %}
       </div>

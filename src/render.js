@@ -51,10 +51,16 @@ function createEnv(app) {
       escape(text).replace(/\[([^\]]+)\]/g, (_, inner) => `<span class="placeholder-text">[${inner}]</span>`),
     ),
   );
-  /** Escapes a quote and highlights key words written between *asterisks*. */
-  env.addFilter("hl", (text, cls = "font-semibold text-brand") =>
-    new SafeString(escape(text).replace(/\*([^*]+)\*/g, (_, w) => `<strong class="${cls}">${w}</strong>`)),
+  /** Escapes text and marks key words written between *asterisks* with the amber highlight. */
+  env.addFilter("hl", (text, cls = "hl") =>
+    new SafeString(
+      escape(text)
+        .replace(/\*([^*]+)\*/g, (_, w) => `<mark class="${cls}">${w}</mark>`)
+        .replace(/\[([^\]]+)\]/g, (_, inner) => `<span class="placeholder-text">[${inner}]</span>`),
+    ),
   );
+  /** Plain text without the *highlight* markers (page titles, share text). */
+  env.addFilter("unstar", (text) => String(text ?? "").replace(/\*([^*]+)\*/g, "$1"));
   // Sanitized rich text; "[Add …]" placeholders in text are highlighted for editors.
   env.addFilter("rich", (html) =>
     new SafeString(cleanHtml(html).replace(/\[([^\]<>"]+)\]/g, (_, inner) => `<span class="placeholder-text">[${inner}]</span>`)),

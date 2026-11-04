@@ -30,12 +30,12 @@
   "home": {
     "aboutEyebrow": "About Sen. Hassan Omar Hassan",
     "numbersEyebrow": "At a glance",
-    "numbersTitle": "A record of public service",
+    "numbersTitle": "A record of *public service*",
     "visionEyebrow": "Vision for Mombasa",
-    "visionTitle": "The pillars of the plan",
+    "visionTitle": "The *pillars* of the plan",
     "visionIntro": "The priority areas for Mombasa County. Detailed plans for each pillar are published on the Vision page.",
     "newsEyebrow": "Latest",
-    "newsTitle": "News and updates",
+    "newsTitle": "*News* and updates",
     "allNews": "All news",
     "eventsEyebrow": "Engagements",
     "eventsTitle": "Events",
@@ -45,7 +45,7 @@
     "playVideo": "Play video",
     "noVideo": "Add a featured YouTube video in the admin panel.",
     "socialEyebrow": "Follow",
-    "socialTitle": "Stay connected",
+    "socialTitle": "Stay *connected*",
     "socialIntro": "Follow the official accounts for daily updates.",
     "contactTitle": "Have a question or a request?",
     "contactText": "Reach the office directly.",
@@ -81,11 +81,11 @@
       "eyebrow": "About",
       "bioTitle": "Biography",
       "journeyEyebrow": "Journey",
-      "journeyTitle": "From student leader to Secretary General",
+      "journeyTitle": "From student leader to *Secretary General*",
       "valuesEyebrow": "Values",
-      "valuesTitle": "What guides his work",
+      "valuesTitle": "What guides *his work*",
       "storyEyebrow": "Personal story",
-      "storyTitle": "In his own words",
+      "storyTitle": "In his *own words*",
       "factsTitle": "At a glance",
       "downloadProfile": "Download profile (PDF)",
       "profileSoon": "Profile PDF coming soon",
@@ -97,7 +97,7 @@
         "Former Commissioner and Vice Chairperson, Kenya National Commission on Human Rights",
         "Lawyer (LLB, Moi University) and human rights advocate"
       ],
-      "bioHeading": "Who is Hassan Omar?"
+      "bioHeading": "Who is *Hassan Omar*?"
     },
     "work": {
       "eyebrow": "Track record",
@@ -143,7 +143,7 @@
     "vision": {
       "eyebrow": "Agenda",
       "title": "Agenda for Mombasa",
-      "intro": "The agenda for Mombasa County, pillar by pillar. Detailed plans are published as they are approved.",
+      "intro": "The agenda for Mombasa County, pillar by pillar.",
       "manifesto": "Download the manifesto (PDF)",
       "manifestoSoon": "The manifesto will be published here.",
       "pillarsNav": "Pillars",
@@ -175,8 +175,8 @@
     },
     "media": {
       "eyebrow": "Gallery",
-      "title": "Photos, videos and press",
-      "intro": "Official photos and videos, media coverage and the press kit for journalists.",
+      "title": "*Photos* and videos",
+      "intro": "Official photos and videos of Sen. Hassan Omar Hassan at work.",
       "photos": "Photos",
       "videos": "Videos",
       "inMedia": "In the media",
@@ -219,7 +219,7 @@
     "contact": {
       "eyebrow": "Contact Us",
       "title": "Get in touch",
-      "intro": "Questions, invitations or media requests: write to the office and we will get back to you.",
+      "intro": "Questions, invitations or requests: write to the office and we will get back to you.",
       "formTitle": "Send a message",
       "typeLabel": "What is this about?",
       "types": {
@@ -294,9 +294,8 @@
     "learnAbout": "about this office"
   },
   "office": {
-    "work": "His work in this office",
-    "highlights": "Key achievements",
-    "programmes": "Programmes and initiatives",
+    "work": "His *work* in this office",
+    "programmes": "*Programmes* and initiatives",
     "events": "Events",
     "upcoming": "Upcoming",
     "past": "Past events",
@@ -304,7 +303,8 @@
     "gallery": "Gallery",
     "current": "Current office",
     "former": "Former office",
-    "others": "Other offices held",
-    "onRecord": "On the record"
+    "others": "More of *his work*",
+    "onRecord": "On the record",
+    "impact": "His *impact*"
   }
 }

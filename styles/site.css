@@ -295,3 +295,12 @@
     transition: none;
   }
 }
+
+/* Key-word highlight: amber marker behind words written as *word* in titles, headings and quotes. */
+mark.hl {
+  background: var(--amber);
+  color: var(--ink, #111);
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

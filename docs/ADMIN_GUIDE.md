@@ -58,7 +58,10 @@ Pages → **Home page**: the hero slides, the about section, the key numbers (ve
 - **Year**: shown as the large striped number, **on the last slide only** (2027).
 
 ### Offices (his pages: Secretary General, EALA, Senator, Human Rights)
-Offices → open one, or **Add office** for a new role. Each office gets its own menu item and page: title, organisation, period, *Current* or *Former*, header photo, introduction, his work, key achievements, an optional quote **with its source**, and optional agenda points. Blog posts, events, projects and gallery photos tagged with that office appear on its page automatically. Current offices are listed first in the menu.
+Offices → open one, or **Add office** for a new role. Each office gets its own menu item and page: title, organisation, period, *Current* or *Former*, header photo, a photo shown beside his work, introduction, his work, **Impact** (each with a short title and details; verified facts only), an optional quote (its source is kept for your records and not shown), and optional agenda points. Blog posts, events, projects and gallery photos tagged with that office appear on its page automatically. Current offices are listed first in the menu.
+
+### Highlighting key words
+In quotes, Impact titles, slide quotes and many headings, put asterisks around the words to highlight, for example `not a *moment*`. They appear with an amber marker. The asterisks never show on the site or in search results.
 
 ### Page header photos
 Pages → **Site settings & contacts** has a header photo for Agenda, Blog, Gallery, Events, Projects and Contact. Office pages use the photo set on each office. Wide landscape photos work best: the photo sits on the right and fades into the dark panel.

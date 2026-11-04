@@ -27,32 +27,5 @@
     </div>
   </section>
   {% endif %}
-  <section class="py-14 sm:py-20">
-    <div class="container-site grid gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        {{ ui.sectionHeading(p.eyebrow, p.inMedia) }}
-        {% if press.length %}
-          <ul class="mt-8 divide-y divide-line rounded-card border border-line bg-white">
-            {% for l in press %}
-              <li><a href="{{ l.url }}" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 p-5 hover:bg-tint">
-                {{ icon("newspaper", "mt-1 size-5 shrink-0 text-brand") }}
-                <span class="flex-1"><span class="block font-semibold text-ink group-hover:text-brand">{{ l.title }}</span>
-                <span class="mt-1 block text-sm text-muted">{{ l.outlet }}{% if l.date %} · {{ l.date | date(locale) }}{% endif %}</span></span>
-                {{ icon("external-link", "size-4 shrink-0 text-muted") }}</a></li>
-            {% endfor %}
-          </ul>
-        {% else %}<p class="mt-8 text-muted">{{ p.noPress }}</p>{% endif %}
-      </div>
-      <aside class="lg:col-span-5">
-        <div class="rounded-card bg-brand p-6 text-white shadow-lift sm:p-8">
-          <h2 class="font-display text-2xl font-bold">{{ p.pressKit }}</h2>
-          <p class="mt-2 text-white">{{ p.pressKitText }}</p>
-          {% if site.pressKit %}<a href="{{ site.pressKit.url }}" download class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-amber px-5 font-display text-sm font-bold text-ink hover:bg-amber-dark">{{ icon("download", "size-4") }} {{ p.download }}</a>
-          {% else %}<p class="mt-6 text-sm text-white">{{ p.pressKitSoon }}</p>{% endif %}
-          {% if site.mediaEmail %}<p class="mt-6 flex flex-wrap items-center gap-2 border-t border-white/20 pt-5 text-sm">{{ icon("mail", "size-4 text-amber") }} {{ p.mediaContact }}: <a href="mailto:{{ site.mediaEmail }}" class="font-semibold underline">{{ site.mediaEmail }}</a></p>{% endif %}
-        </div>
-      </aside>
-    </div>
-  </section>
   {% include "partials/contact-strip.njk" %}
 {% endblock %}

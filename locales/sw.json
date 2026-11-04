@@ -30,12 +30,12 @@
   "home": {
     "aboutEyebrow": "Kumhusu Sen. Hassan Omar Hassan",
     "numbersEyebrow": "Kwa muhtasari",
-    "numbersTitle": "Rekodi ya utumishi wa umma",
+    "numbersTitle": "Rekodi ya *utumishi wa umma*",
     "visionEyebrow": "Maono kwa Mombasa",
-    "visionTitle": "Nguzo za mpango",
+    "visionTitle": "*Nguzo* za mpango",
     "visionIntro": "Maeneo ya kipaumbele kwa Kaunti ya Mombasa. Mipango kamili ya kila nguzo inapatikana kwenye ukurasa wa Maono.",
     "newsEyebrow": "Mpya",
-    "newsTitle": "Habari na taarifa",
+    "newsTitle": "*Habari* na taarifa",
     "allNews": "Habari zote",
     "eventsEyebrow": "Shughuli",
     "eventsTitle": "Matukio",
@@ -45,7 +45,7 @@
     "playVideo": "Cheza video",
     "noVideo": "Ongeza video ya YouTube kwenye paneli ya usimamizi.",
     "socialEyebrow": "Fuatilia",
-    "socialTitle": "Endelea kuwasiliana",
+    "socialTitle": "Endelea *kuwasiliana*",
     "socialIntro": "Fuatilia akaunti rasmi kwa taarifa za kila siku.",
     "contactTitle": "Una swali au ombi?",
     "contactText": "Wasiliana na ofisi moja kwa moja.",
@@ -81,11 +81,11 @@
       "eyebrow": "Kumhusu",
       "bioTitle": "Wasifu",
       "journeyEyebrow": "Safari",
-      "journeyTitle": "Kutoka kiongozi wa wanafunzi hadi Katibu Mkuu",
+      "journeyTitle": "Kutoka kiongozi wa wanafunzi hadi *Katibu Mkuu*",
       "valuesEyebrow": "Maadili",
-      "valuesTitle": "Kinachoongoza kazi yake",
+      "valuesTitle": "Kinachoongoza *kazi yake*",
       "storyEyebrow": "Hadithi yake",
-      "storyTitle": "Kwa maneno yake mwenyewe",
+      "storyTitle": "Kwa *maneno yake* mwenyewe",
       "factsTitle": "Kwa muhtasari",
       "downloadProfile": "Pakua wasifu (PDF)",
       "profileSoon": "Wasifu wa PDF unakuja hivi karibuni",
@@ -97,7 +97,7 @@
         "Aliyekuwa Kamishna na Naibu Mwenyekiti, Tume ya Kitaifa ya Haki za Binadamu (KNCHR)",
         "Wakili (LLB, Chuo Kikuu cha Moi) na mtetezi wa haki za binadamu"
       ],
-      "bioHeading": "Hassan Omar ni nani?"
+      "bioHeading": "*Hassan Omar* ni nani?"
     },
     "work": {
       "eyebrow": "Rekodi ya kazi",
@@ -143,7 +143,7 @@
     "vision": {
       "eyebrow": "Ajenda",
       "title": "Ajenda kwa Mombasa",
-      "intro": "Ajenda ya Kaunti ya Mombasa, nguzo kwa nguzo. Mipango kamili huchapishwa inapoidhinishwa.",
+      "intro": "Ajenda ya Kaunti ya Mombasa, nguzo kwa nguzo.",
       "manifesto": "Pakua manifesto (PDF)",
       "manifestoSoon": "Manifesto itachapishwa hapa.",
       "pillarsNav": "Nguzo",
@@ -175,8 +175,8 @@
     },
     "media": {
       "eyebrow": "Picha",
-      "title": "Picha, video na vyombo vya habari",
-      "intro": "Picha na video rasmi, habari kwenye vyombo vya habari na kifurushi cha wanahabari.",
+      "title": "*Picha* na video",
+      "intro": "Picha na video rasmi za Sen. Hassan Omar Hassan kazini.",
       "photos": "Picha",
       "videos": "Video",
       "inMedia": "Kwenye vyombo vya habari",
@@ -219,7 +219,7 @@
     "contact": {
       "eyebrow": "Wasiliana Nasi",
       "title": "Wasiliana nasi",
-      "intro": "Maswali, mialiko au maombi ya vyombo vya habari: andikia ofisi nasi tutakujibu.",
+      "intro": "Maswali, mialiko au maombi: andikia ofisi nasi tutakujibu.",
       "formTitle": "Tuma ujumbe",
       "typeLabel": "Ujumbe unahusu nini?",
       "types": {
@@ -294,9 +294,8 @@
     "learnAbout": "kuhusu wadhifa huu"
   },
   "office": {
-    "work": "Kazi yake katika wadhifa huu",
-    "highlights": "Mafanikio makuu",
-    "programmes": "Programu na mipango",
+    "work": "*Kazi yake* katika wadhifa huu",
+    "programmes": "*Programu* na mipango",
     "events": "Matukio",
     "upcoming": "Yajayo",
     "past": "Matukio yaliyopita",
@@ -304,7 +303,8 @@
     "gallery": "Picha",
     "current": "Wadhifa wa sasa",
     "former": "Wadhifa wa zamani",
-    "others": "Nyadhifa nyingine alizoshika",
-    "onRecord": "Kwa maneno yake"
+    "others": "Zaidi ya *kazi yake*",
+    "onRecord": "Kwa maneno yake",
+    "impact": "*Athari* ya kazi yake"
   }
 }

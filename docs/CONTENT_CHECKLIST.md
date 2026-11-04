@@ -31,7 +31,7 @@ The starter content now uses verified public facts (see [CONTENT_SOURCES.md](CON
 
 ## Offices and agenda (Admin → Offices, Agenda pillars)
 - [ ] Approved summary and plan for each pillar: Jobs and Youth, Port and Blue Economy, Healthcare, Education, Water, Housing, Tourism, Security, Women and PWD Inclusion
-- [ ] For each office: confirm the work, key achievements and any quote (with its source)
+- [ ] For each office: confirm the work, the **Impact** items (figures especially) and any quote (with its source)
 - [ ] Responsibilities of the Secretary General (approved by the party)
 - [ ] Party agenda: confirm the five manifesto pillars or replace them with the party's official wording
 

@@ -34,16 +34,7 @@
               <div role="alert" class="flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800">{{ icon("circle-alert", "size-5 shrink-0") }} {{ c.errors[form.code] }}</div>
             {% endif %}
 
-            <fieldset>
-              <legend class="text-sm font-bold text-ink">{{ c.typeLabel }}</legend>
-              <div class="mt-2 grid gap-2 sm:grid-cols-2">
-                {% for k in ["general", "media"] %}
-                  <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line bg-white px-4 font-semibold text-ink transition hover:border-brand has-checked:border-brand has-checked:bg-tint has-checked:text-brand">
-                    <input type="radio" name="type" value="{{ k }}" {% if (v.type or "general") == k %}checked{% endif %} class="size-4 accent-[var(--brand-green)]"> {{ c.types[k] }}
-                  </label>
-                {% endfor %}
-              </div>
-            </fieldset>
+            <input type="hidden" name="type" value="general">
 
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
@@ -60,10 +51,6 @@
                 <label for="phone" class="text-sm font-bold text-ink">{{ c.phone }}</label>
                 <input id="phone" name="phone" type="tel" value="{{ v.phone }}" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+254" class="{{ field }}" {{ a11y("phone") }}>
                 {{ fieldError("phone") }}
-              </div>
-              <div data-org-field {% if v.type != "media" %}hidden{% endif %}>
-                <label for="organisation" class="text-sm font-bold text-ink">{{ c.organisation }}</label>
-                <input id="organisation" name="organisation" value="{{ v.organisation }}" autocomplete="organization" maxlength="150" class="{{ field }}">
               </div>
             </div>
 
@@ -123,15 +110,6 @@
             </ul>
           </div>
           {% endif %}
-        </div>
-        <div class="rounded-card border border-line bg-white p-6 sm:p-8">
-          <div class="flex items-center gap-3">
-            <span class="grid size-10 place-items-center rounded-xl bg-amber text-ink">{{ icon("newspaper") }}</span>
-            <h2 class="font-display text-xl font-bold text-ink">{{ c.mediaTitle }}</h2>
-          </div>
-          <p class="mt-3 text-sm text-muted">{{ c.mediaText }}</p>
-          {% if site.mediaEmail %}<a href="mailto:{{ site.mediaEmail }}" class="mt-3 block font-semibold text-brand underline">{{ site.mediaEmail }}</a>{% endif %}
-          <a href="/{{ locale }}/gallery" class="mt-4 inline-block text-sm font-bold text-brand hover:underline">{{ c.mediaCentre }} →</a>
         </div>
       </aside>
     </div>

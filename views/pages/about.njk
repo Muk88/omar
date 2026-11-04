@@ -59,14 +59,14 @@
         {% for v in about.values %}
           {% if loop.first %}
             <li data-reveal class="relative col-span-2 overflow-hidden rounded-card bg-amber p-6 text-ink sm:p-10 lg:col-span-1 lg:row-span-2 lg:flex lg:flex-col lg:justify-end">
-              <span aria-hidden="true" class="absolute -top-6 -right-2 font-poster text-[9rem] leading-none text-ink/10 sm:text-[13rem]">{{ loop.index | pad2 }}</span>
-              <span class="relative font-poster text-4xl text-brand-deep sm:text-5xl">{{ loop.index | pad2 }}</span>
+              <svg aria-hidden="true" viewBox="0 0 200 200" class="absolute -top-16 -right-16 size-48 text-ink/10 sm:-top-20 sm:-right-20 sm:size-72" fill="none" stroke="currentColor" stroke-width="10"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="80"/></svg>
+              <span class="relative grid size-12 place-items-center rounded-2xl bg-brand-deep text-amber sm:size-16">{{ icon("shield", "size-6 sm:size-8") }}</span>
               <h3 class="relative mt-3 font-display text-2xl font-extrabold sm:mt-5 sm:text-4xl">{{ v.title }}</h3>
               <p class="relative mt-2 max-w-md text-sm text-ink/80 sm:mt-3 sm:text-base">{{ v.text | ph }}</p>
             </li>
           {% else %}
             <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.08 }}s" class="{{ 'col-span-2' if (loop.last and minorCount % 2) }} rounded-card border border-white/10 bg-white/5 p-4 transition hover:border-amber sm:p-6">
-              <span class="font-poster text-2xl text-amber sm:text-3xl">{{ loop.index | pad2 }}</span>
+              <span aria-hidden="true" class="block size-3 rotate-45 rounded-[3px] bg-amber sm:size-4"></span>
               <h3 class="mt-2 font-display text-base font-bold sm:mt-3 sm:text-xl">{{ v.title }}</h3>
               <p class="mt-1 text-xs text-white/80 sm:mt-2 sm:text-sm">{{ v.text | ph }}</p>
             </li>

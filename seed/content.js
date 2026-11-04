@@ -81,7 +81,7 @@ const seedSlides = [
 ];
 
 const seedHome = {
-  aboutHeading: "A life of public service",
+  aboutHeading: "A life of *public service*",
   aboutBody:
     "Born and raised in Mombasa's Old Town, Hassan Omar Hassan has served as a student leader, human rights commissioner, Mombasa County's first Senator and a Member of the East African Legislative Assembly. Since August 2024 he has been Secretary General of the United Democratic Alliance.",
   keyNumbers: [
@@ -124,19 +124,32 @@ const seedOffices = [
     period: "August 2024 – present",
     status: "current",
     image: "pressBriefing",
+    photo: "rallyPortrait",
     intro: "Hassan Omar leads the secretariat of the United Democratic Alliance, Kenya's ruling party, as its Secretary General.",
     body: [
       "On 2 August 2024 the party's National Executive Committee appointed Hassan Omar Secretary General. The Registrar of Political Parties confirmed the appointment, finding that the process complied with the party's constitution.",
       "Before his appointment he served as the party's Vice Chairperson from February 2023. He brings to the role earlier experience as Secretary General of the Wiper Democratic Movement.",
       "As Secretary General he oversees the party secretariat and works with party organs across the country.",
     ],
-    highlights: [
-      "Appointed Secretary General by the National Executive Committee, 2 August 2024",
-      "Appointment confirmed by the Registrar of Political Parties",
-      "Vice Chairperson of the party from February 2023",
-      "Earlier Secretary General of the Wiper Democratic Movement",
+    impact: [
+      {
+        title: "Winning *by-elections* across the country",
+        text: "Under his leadership of the secretariat, the party has campaigned in successive rounds of by-elections. After the 27 November 2025 polls the party reported winning a majority of the seats it contested, including the Baringo Senate seat and the Banissa parliamentary seat, and further wins followed in 2026. He has described these results as an endorsement of the government's delivery of its manifesto.",
+      },
+      {
+        title: "*Grassroots* elections in every region",
+        text: "He has coordinated the party's phased grassroots elections across the counties, run on an electronic voting and tallying system with results published on a public portal. For the repeat Phase II polls the secretariat distributed some 9,000 electronic voting tablets to polling centres, and the party reported more than 235,000 grassroots officials elected in its earlier phases.",
+      },
+      {
+        title: "Building the party's *membership*",
+        text: "In December 2025 the party launched a nationwide drive ahead of its grassroots elections, reaching members in the counties to strengthen the party's structures from the polling station up.",
+      },
+      {
+        title: "Working within the *broad-based* government",
+        text: "He has spoken for the party's cooperation with partners in the broad-based government, which he has credited for the party's by-election results.",
+      },
     ],
-    quote: "The UDA Party is not a moment, it is a movement, and it is here to stay.",
+    quote: "The UDA Party is not a *moment*, it is a *movement*, and it is here to stay.",
     quoteSource: "Addressing party aspirants at State House, Nairobi, February 2026 (reported by People Daily)",
     agendaTitle: "The party's agenda",
     // Manifesto pillars as described by the party leadership (People Daily, November 2024).
@@ -156,13 +169,23 @@ const seedOffices = [
     period: "December 2022 – present",
     status: "current",
     image: "podium",
+    photo: "address",
     intro: "Hassan Omar represents Kenya in the East African Legislative Assembly (EALA), the legislative organ of the East African Community.",
     body: [
       "On 17 November 2022 Kenya's Parliament elected him as one of the country's nine members of the 5th East African Legislative Assembly. He led the Kenya Kwanza nominees in the vote.",
       "He took the oath of office with the other Kenyan members in Arusha, Tanzania, in December 2022.",
       "The Assembly makes laws for the East African Community and oversees its work on regional integration.",
     ],
-    highlights: ["Elected by Parliament on 17 November 2022", "Led the Kenya Kwanza nominees in the vote", "Sworn in at Arusha, December 2022"],
+    impact: [
+      {
+        title: "A strong *mandate* from Parliament",
+        text: "Kenya's Parliament elected him to the 5th East African Legislative Assembly on 17 November 2022, where he led the Kenya Kwanza nominees in the vote.",
+      },
+      {
+        title: "Kenya's voice in *regional integration*",
+        text: "As one of Kenya's nine members, he takes part in making laws for the East African Community and in the Assembly's oversight of the Community's work on regional integration.",
+      },
+    ],
     quote: "",
     quoteSource: "",
     agendaTitle: "",
@@ -176,6 +199,7 @@ const seedOffices = [
     period: "2013 – 2017",
     status: "former",
     image: "address",
+    photo: "podium",
     intro: "In March 2013 Hassan Omar was elected Mombasa County's first Senator under the Constitution of Kenya 2010.",
     body: [
       "He was elected on the Wiper Democratic Movement ticket, within the Coalition for Reforms and Democracy (CORD).",
@@ -184,14 +208,25 @@ const seedOffices = [
       "He institutionalised the Office of the Senator, Mombasa County, to give practical effect to the Senate's oversight role, and launched the Renaissance Centre, a hub for research and discussion on public policy, good governance, public finance management and the arts.",
       "During this period he also served as Secretary General of the Wiper Democratic Movement, as a member of the Management Committee of CORD, and as Secretary of the Coast Senate Group.",
     ],
-    highlights: [
-      "Mombasa County's first Senator, elected March 2013",
-      "Vice Chairperson, Sessional Committee on County Public Accounts and Investments",
-      "Member, Standing Committee on Legal Affairs and Human Rights",
-      "Sponsor of the Preservation of Human Dignity and Enforcement of Economic and Social Rights Bill, 2015",
-      "Founded the Renaissance Centre for public policy and good governance",
+    impact: [
+      {
+        title: "Mombasa's *first* Senator",
+        text: "Elected in March 2013 as Mombasa County's first Senator under the Constitution of Kenya 2010, he was part of the Senate that set devolution in motion.",
+      },
+      {
+        title: "*Oversight* of county finances",
+        text: "As Vice Chairperson of the Sessional Committee on County Public Accounts and Investments, he took part in the Senate's scrutiny of how counties used public funds.",
+      },
+      {
+        title: "*Economic and social rights* in law",
+        text: "He sponsored the Preservation of Human Dignity and Enforcement of Economic and Social Rights Bill, 2015, to give effect to Article 43 of the Constitution and address inequality.",
+      },
+      {
+        title: "The *Renaissance Centre*",
+        text: "He institutionalised the Office of the Senator in Mombasa and launched the Renaissance Centre, a hub for research and discussion on public policy, good governance, public finance and the arts.",
+      },
     ],
-    quote: "Devolution was about how we divide the national cake and grow the national cake.",
+    quote: "Devolution was about how we divide the national cake *and grow* the national cake.",
     quoteSource: "As Senator for Mombasa County, speaking on devolution (reported by Nation)",
     agendaTitle: "",
     agenda: [],
@@ -204,6 +239,7 @@ const seedOffices = [
     period: "2007 – 2012",
     status: "former",
     image: "meeting",
+    photo: "address",
     intro: "Appointed in January 2007 at the age of 31, Hassan Omar was the youngest person ever appointed to a constitutional or legislative commission in Kenya.",
     body: [
       "Religious institutions including SUPKEM, the National Muslim Leaders Forum, the Jamia Mosque Committee and the Coast Interfaith Council of Clerics nominated him in May 2006. After parliamentary vetting he was appointed in January 2007 for a five-year term.",
@@ -212,14 +248,25 @@ const seedOffices = [
       "He also led Agenda 5, a series of human rights television programmes on KTN that helped Kenyans understand the proposed constitution before the 2010 referendum.",
       "In recognition of this work he received the Polish Sergio Vieira de Mello Human Rights Prize at Villa Decius in Kraków, Poland, in 2011.",
     ],
-    highlights: [
-      "Youngest person ever appointed to a constitutional or legislative commission in Kenya",
-      "Vice Chairperson of the Commission, 2008 – 2010",
-      "Led election monitoring for the 2007 General Election and the 2010 referendum",
-      "Led the work behind The Cry of Blood report (2008)",
-      "Polish Sergio Vieira de Mello Human Rights Prize, 2011",
+    impact: [
+      {
+        title: "Exposing *extrajudicial killings*",
+        text: "He led the Commission's security sector reform work behind The Cry of Blood report (September 2008), which informed the findings of the UN Special Rapporteur on extrajudicial executions during his mission to Kenya in February 2009.",
+      },
+      {
+        title: "Protecting the *vote*",
+        text: "He led the Commission's monitoring of the 2007 General Election and the 2010 constitutional referendum.",
+      },
+      {
+        title: "Explaining the *new constitution*",
+        text: "Through Agenda 5, a series of human rights programmes on KTN, he helped Kenyans understand the proposed constitution before the 2010 referendum.",
+      },
+      {
+        title: "*International* recognition",
+        text: "His work earned him the Polish Sergio Vieira de Mello Human Rights Prize in Kraków, Poland, in 2011.",
+      },
     ],
-    quote: "In essence, those murders are a perfect reflection of the culture of impunity.",
+    quote: "In essence, those murders are a perfect reflection of the *culture of impunity*.",
     quoteSource: "On the killing of human rights activists, March 2009 (reported by NPR)",
     agendaTitle: "",
     agenda: [],

@@ -1,5 +1,5 @@
-{% set pageTitle = (meta.title ~ " | Hassan Omar") if meta.title else ("Hassan Omar | " ~ t.seo.defaultTitle) %}
-{% set pageDesc = (meta.description or t.seo.defaultDescription) | truncateText(160) %}
+{% set pageTitle = ((meta.title | unstar) ~ " | Hassan Omar") if meta.title else ("Hassan Omar | " ~ t.seo.defaultTitle) %}
+{% set pageDesc = (meta.description or t.seo.defaultDescription) | unstar | truncateText(160) %}
 {% set ogImage = siteUrl ~ (meta.image or "/images/og-default.jpg") %}
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDesc }}">
@@ -10,7 +10,7 @@
 {% if meta.noindex or preview %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:site_name" content="Hassan Omar">
 <meta property="og:type" content="{{ meta.type or 'website' }}">
-<meta property="og:title" content="{{ meta.title or pageTitle }}">
+<meta property="og:title" content="{{ (meta.title | unstar) or pageTitle }}">
 <meta property="og:description" content="{{ pageDesc }}">
 <meta property="og:url" content="{{ siteUrl }}/{{ locale }}{{ rest }}">
 <meta property="og:image" content="{{ ogImage }}">
