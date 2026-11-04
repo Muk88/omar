@@ -34,7 +34,7 @@
       <div class="container-site relative max-w-4xl">
         <p class="text-xs font-bold tracking-[0.3em] text-white uppercase">{{ o.onRecord }}</p>
         <blockquote class="mt-4">
-          <p class="font-display text-3xl leading-tight font-light sm:text-4xl lg:text-5xl">“{{ office.quote }}”</p>
+          <p class="font-display text-3xl leading-tight font-light sm:text-4xl lg:text-5xl">“{{ office.quote | hl("font-semibold text-amber") }}”</p>
           <footer class="mt-6 flex flex-wrap items-end gap-4">
             <span class="text-white">{{ signature("h-12 w-auto sm:h-14") }}</span>
             {% if office.quoteSource %}<span class="mb-2 text-sm text-white">{{ office.quoteSource }}</span>{% endif %}

@@ -54,7 +54,7 @@ Pages → **Home page**: the hero slides, the about section, the key numbers (ve
 - **Image**: a **cut-out** portrait (transparent background, PNG or WebP) looks best.
 - **Office**: the page the *Learn More* button opens (an office, the Agenda, or About).
 - **Role**: not shown on the slide; screen readers use it to name the slide.
-- **Quote / statement**: tick *This is a direct quote* **only** for words he is reported to have said, and fill in the **Source** (where and when; kept for your records, not shown). Otherwise write a plain factual statement.
+- **Quote / statement**: wrap key words in asterisks (`*word*`) to highlight them in green, e.g. `not a *moment*`. Tick *This is a direct quote* **only** for words he is reported to have said, and fill in the **Source** (where and when; kept for your records, not shown). Otherwise write a plain factual statement.
 - **Year**: shown as the large striped number, **on the last slide only** (2027).
 
 ### Offices (his pages: Secretary General, EALA, Senator, Human Rights)
