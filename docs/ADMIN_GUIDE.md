@@ -50,7 +50,7 @@ To use a photo, click **Choose image** on any edit screen.
 ### Edit the home page and its slides
 Pages → **Home page**: the hero slides, the about section, the key numbers (verified figures only), and the featured YouTube video link.
 
-**Hero slides** play in the order listed, about every 5.5 seconds (visitors can pause them). Keep the order: current offices first, then former offices, with the 2027 slide last. For each slide:
+**Hero slides** play in the order listed, about every 5.5 seconds and start again from the first after the last. Keep the order: current offices first, then former offices, with the 2027 slide last. For each slide:
 - **Image**: a **cut-out** portrait (transparent background, PNG or WebP) looks best.
 - **Office**: the page the *Learn More* button opens (an office, the Agenda, or About).
 - **Role**: not shown on the slide; screen readers use it to name the slide.

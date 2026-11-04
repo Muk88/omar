@@ -27,7 +27,7 @@
             <ul aria-label="{{ t.nav.offices }}" class="mx-1 flex items-center rounded-full bg-tint px-1 py-1">
               {% for o in nav.offices %}
                 <li>
-                  <a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %} title="{{ o.period }}"
+                  <a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %}
                     class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold tracking-wide uppercase transition-colors {{ 'bg-brand text-white' if o.active else 'text-ink hover:bg-white hover:text-brand' }}">
                     {% if o.current %}<span aria-hidden="true" class="size-1.5 rounded-full {{ 'bg-amber' if not o.active else 'bg-white' }}"></span>{% endif %}{{ o.label }}
                     <span class="sr-only">({{ t.nav.current if o.current else t.nav.former }})</span>
@@ -58,14 +58,18 @@
       <a href="/{{ locale }}{{ item.path }}" {% if item.active %}aria-current="page"{% endif %} class="border-b border-line py-4 font-display text-xl font-bold {{ 'text-brand' if item.active else 'text-ink' }}">{{ item.label }}</a>
     {% endfor %}
     {% if nav.offices.length %}
-      <p class="mt-5 text-xs font-bold tracking-[0.2em] text-brand uppercase">{{ t.nav.offices }}</p>
-      <ul class="mt-2 grid gap-2 sm:grid-cols-2">
-        {% for o in nav.offices %}
-          <li><a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %} class="flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 {{ 'border-brand bg-tint' if o.active else 'border-line' }}">
-            <span class="font-display text-lg font-bold text-ink">{{ o.label }}</span>
-            <span class="text-xs font-semibold {{ 'text-brand' if o.current else 'text-muted' }}">{{ o.period }}</span></a></li>
-        {% endfor %}
-      </ul>
+      {% set workActive = false %}{% for o in nav.offices %}{% if o.active %}{% set workActive = true %}{% endif %}{% endfor %}
+      <details class="group border-b border-line" {% if workActive %}open{% endif %}>
+        <summary class="flex cursor-pointer list-none items-center justify-between py-4 font-display text-xl font-bold [&::-webkit-details-marker]:hidden {{ 'text-brand' if workActive else 'text-ink' }}">
+          {{ t.nav.offices }}{{ icon("chevron-down", "size-5 text-brand transition-transform group-open:rotate-180") }}
+        </summary>
+        <ul class="mb-4 ml-1 grid gap-1 border-l-2 border-amber pl-4">
+          {% for o in nav.offices %}
+            <li><a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %} class="flex items-center gap-2 py-2 font-display text-lg font-semibold {{ 'text-brand' if o.active else 'text-ink' }}">
+              {% if o.current %}<span aria-hidden="true" class="size-1.5 rounded-full bg-amber"></span>{% endif %}{{ o.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
     {% endif %}
     <div class="mt-3">
       {% for item in nav.after %}

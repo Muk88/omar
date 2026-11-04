@@ -2,27 +2,21 @@
 {% import "macros.njk" as ui with context %}
 {% set p = t.pages.about %}
 {% block content %}
-  {{ ui.pageHeader(p.eyebrow, "Sen. Hassan Omar Hassan", about.intro, about.portrait, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.about }]) }}
+  {{ ui.pageHeader(p.eyebrow, "Sen. Hassan Omar Hassan", about.intro, about.portrait, [{ label: t.nav.home, href: "/" ~ locale }, { label: t.nav.about }], "object-[50%_12%] scale-[1.12] origin-top") }}
 
+  {# Biography: photo beside the text; it stays in view while reading on PC and sits beside the opening lines on phones. #}
+  {% set bioImage = about.storyImage or about.portrait %}
   <section class="py-16 sm:py-24">
-    <div class="container-site grid gap-12 lg:grid-cols-12">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+      <div data-reveal class="relative mx-auto w-full max-w-[17rem] sm:max-w-sm lg:sticky lg:top-28 lg:col-span-5 lg:max-w-none">
+        <div aria-hidden="true" class="absolute -bottom-3 -left-3 h-2/3 w-2/3 rounded-card bg-amber sm:-bottom-6 sm:-left-6"></div>
+        <div aria-hidden="true" class="absolute -top-3 -right-3 size-20 rounded-card border-4 border-brand sm:-top-6 sm:-right-6 sm:size-28"></div>
+        {{ ui.brandImage(bioImage, "4/5", "(min-width: 1024px) 40vw, 300px", duotone=true, cls="relative") }}
+      </div>
       <div class="lg:col-span-7">
         {{ ui.sectionHeading(p.bioTitle, p.bioHeading) }}
         <div class="prose-site mt-8">{{ about.biography | rich }}</div>
       </div>
-      <aside class="lg:col-span-5">
-        <div class="rounded-card bg-brand-deep p-6 text-white shadow-lift sm:p-8 lg:sticky lg:top-28">
-          <h2 class="font-display text-xl font-bold">{{ p.factsTitle }}</h2>
-          <ul class="mt-5 space-y-3">
-            {% for f in p.facts %}<li class="flex gap-3 text-sm text-white/90">{{ icon("circle-check", "mt-0.5 size-4 shrink-0 text-amber") }}{{ f }}</li>{% endfor %}
-          </ul>
-          {% if site.profilePdf %}
-            <a href="{{ site.profilePdf.url }}" download class="mt-7 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-amber px-5 font-display text-sm font-bold text-ink transition hover:bg-amber-dark">{{ icon("download", "size-4") }} {{ p.downloadProfile }}</a>
-          {% else %}
-            <p class="mt-7 rounded-full border border-white/20 px-5 py-3 text-center text-xs text-white/70">{{ p.profileSoon }}</p>
-          {% endif %}
-        </div>
-      </aside>
     </div>
   </section>
 
@@ -59,13 +53,24 @@
   <section class="bg-brand-deep py-16 text-white sm:py-24">
     <div class="container-site">
       {{ ui.sectionHeading(p.valuesEyebrow, p.valuesTitle, tone="dark") }}
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {# One major card, the rest minor; same pattern on phones at a smaller size. #}
+      {% set minorCount = about.values.length - 1 %}
+      <ul class="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-[1.25fr_1fr_1fr]">
         {% for v in about.values %}
-          <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.08 }}s" class="rounded-card border border-white/10 bg-white/5 p-6">
-            <span class="font-poster text-4xl text-amber">{{ loop.index | pad2 }}</span>
-            <h3 class="mt-4 font-display text-xl font-bold">{{ v.title }}</h3>
-            <p class="mt-2 text-sm text-white/80">{{ v.text | ph }}</p>
-          </li>
+          {% if loop.first %}
+            <li data-reveal class="relative col-span-2 overflow-hidden rounded-card bg-amber p-6 text-ink sm:p-10 lg:col-span-1 lg:row-span-2 lg:flex lg:flex-col lg:justify-end">
+              <span aria-hidden="true" class="absolute -top-6 -right-2 font-poster text-[9rem] leading-none text-ink/10 sm:text-[13rem]">{{ loop.index | pad2 }}</span>
+              <span class="relative font-poster text-4xl text-brand-deep sm:text-5xl">{{ loop.index | pad2 }}</span>
+              <h3 class="relative mt-3 font-display text-2xl font-extrabold sm:mt-5 sm:text-4xl">{{ v.title }}</h3>
+              <p class="relative mt-2 max-w-md text-sm text-ink/80 sm:mt-3 sm:text-base">{{ v.text | ph }}</p>
+            </li>
+          {% else %}
+            <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.08 }}s" class="{{ 'col-span-2' if (loop.last and minorCount % 2) }} rounded-card border border-white/10 bg-white/5 p-4 transition hover:border-amber sm:p-6">
+              <span class="font-poster text-2xl text-amber sm:text-3xl">{{ loop.index | pad2 }}</span>
+              <h3 class="mt-2 font-display text-base font-bold sm:mt-3 sm:text-xl">{{ v.title }}</h3>
+              <p class="mt-1 text-xs text-white/80 sm:mt-2 sm:text-sm">{{ v.text | ph }}</p>
+            </li>
+          {% endif %}
         {% endfor %}
       </ul>
     </div>

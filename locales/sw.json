@@ -16,7 +16,7 @@
     "agenda": "Ajenda",
     "blog": "Blogu",
     "gallery": "Picha",
-    "offices": "Nyadhifa alizoshika",
+    "offices": "Kazi yake",
     "current": "Wadhifa wa sasa",
     "former": "Wadhifa wa zamani"
   },
@@ -37,8 +37,8 @@
     "newsEyebrow": "Mpya",
     "newsTitle": "Habari na taarifa",
     "allNews": "Habari zote",
-    "eventsEyebrow": "Ratiba",
-    "eventsTitle": "Matukio yajayo",
+    "eventsEyebrow": "Shughuli",
+    "eventsTitle": "Matukio",
     "allEvents": "Matukio yote",
     "videoEyebrow": "Tazama",
     "videoTitle": "Video maalum",
@@ -47,12 +47,11 @@
     "socialEyebrow": "Fuatilia",
     "socialTitle": "Endelea kuwasiliana",
     "socialIntro": "Fuatilia akaunti rasmi kwa taarifa za kila siku.",
-    "bannerTitle": "Jifunze zaidi kuhusu maono yake kwa Mombasa",
-    "bannerText": "Soma ajenda nguzo kwa nguzo na upakue manifesto.",
-    "contactTitle": "Una swali au ombi la vyombo vya habari?",
-    "contactText": "Wasiliana na ofisi moja kwa moja. Tunasoma kila ujumbe.",
+    "contactTitle": "Una swali au ombi?",
+    "contactText": "Wasiliana na ofisi moja kwa moja.",
     "nextEvent": "Tukio lijalo",
-    "electionCaption": "Uchaguzi Mkuu · 10 Ago 2027"
+    "electionCaption": "Uchaguzi Mkuu · 10 Ago 2027",
+    "noEvents": "Matukio yataorodheshwa hapa."
   },
   "footer": {
     "explore": "Gundua",

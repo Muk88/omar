@@ -16,7 +16,7 @@
     "agenda": "Agenda",
     "blog": "Blog",
     "gallery": "Gallery",
-    "offices": "Offices held",
+    "offices": "His work",
     "current": "Current office",
     "former": "Former office"
   },
@@ -37,8 +37,8 @@
     "newsEyebrow": "Latest",
     "newsTitle": "News and updates",
     "allNews": "All news",
-    "eventsEyebrow": "Diary",
-    "eventsTitle": "Upcoming events",
+    "eventsEyebrow": "Engagements",
+    "eventsTitle": "Events",
     "allEvents": "All events",
     "videoEyebrow": "Watch",
     "videoTitle": "Featured video",
@@ -47,12 +47,11 @@
     "socialEyebrow": "Follow",
     "socialTitle": "Stay connected",
     "socialIntro": "Follow the official accounts for daily updates.",
-    "bannerTitle": "Learn more about his vision for Mombasa",
-    "bannerText": "Read the agenda pillar by pillar and download the manifesto.",
-    "contactTitle": "Have a question or a media request?",
-    "contactText": "Reach the office directly. We read every message.",
+    "contactTitle": "Have a question or a request?",
+    "contactText": "Reach the office directly.",
     "nextEvent": "Next event",
-    "electionCaption": "General Election · 10 Aug 2027"
+    "electionCaption": "General Election · 10 Aug 2027",
+    "noEvents": "Events will be listed here."
   },
   "footer": {
     "explore": "Explore",

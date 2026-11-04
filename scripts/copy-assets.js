@@ -28,7 +28,7 @@ fs.copyFileSync(nm("trix/dist/trix.umd.min.js"), path.join(root, "public/vendor/
 fs.copyFileSync(nm("trix/dist/trix.css"), path.join(root, "public/vendor/trix/trix.css"));
 
 // Icons: only the ones the templates use, as { name: "<svg inner markup>" }
-const icons = `arrow-right arrow-left arrow-up-right map-pin phone mail calendar-days calendar-plus clock play menu x circle-check
+const icons = `arrow-right arrow-left chevron-down arrow-up-right map-pin phone mail calendar-days calendar-plus clock play menu x circle-check
 download chevron-left chevron-right external-link newspaper list link check briefcase anchor heart-pulse graduation-cap droplets
 users building-2 palmtree shield message-square target flag tag send circle-alert eye log-out image file-text inbox settings
 layout-dashboard plus trash-2 pencil upload user house search`.split(/\s+/);

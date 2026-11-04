@@ -71,7 +71,7 @@
     $$("[data-reveal]").forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  // ---- Hero slider: rotates portraits, quotes and years; pausable; still for reduced motion ----
+  // ---- Hero slider: loops through the slides continuously (last slide → first) ----
   var hero = $("[data-hero]");
   if (hero) initHero(hero);
 
@@ -80,7 +80,7 @@
     var count = Math.max.apply(null, texts.map(function (el) { return Number(el.dataset.slide); })) + 1;
     if (!(count > 1)) return;
     var images = $$("[data-slide-image]", root), dots = $$("[data-slide-dot]", root), toggles = $$("[data-slide-toggle]", root);
-    var current = 0, timer = null, playing = !reduceMotion, hovering = false;
+    var current = 0, timer = null, playing = true, hovering = false;
     var interval = Number(root.dataset.interval) || 5500;
     var replaySignature = function (sig) {
       sig.classList.toggle("sig-draw", false);
@@ -124,12 +124,10 @@
       });
       schedule();
     };
-    dots.forEach(function (d) { d.addEventListener("click", function () { show(Number(d.dataset.slideDot)); setPlaying(false); }); });
+    dots.forEach(function (d) { d.addEventListener("click", function () { show(Number(d.dataset.slideDot)); schedule(); }); });
     toggles.forEach(function (b) { b.addEventListener("click", function () { setPlaying(!playing); }); });
-    // Pause while the visitor points at or tabs into the hero, and while the browser tab is hidden.
-    root.addEventListener("mouseenter", function () { hovering = true; schedule(); });
-    root.addEventListener("mouseleave", function () { hovering = false; schedule(); });
-    root.addEventListener("focusin", function () { hovering = true; schedule(); });
+    // Pause only while a keyboard user is inside the slide text, and while the browser tab is hidden.
+    root.addEventListener("focusin", function (e) { hovering = !!(e.target.closest && e.target.closest("[data-slide]")) && e.target.matches(":focus-visible"); schedule(); });
     root.addEventListener("focusout", function () { hovering = false; schedule(); });
     document.addEventListener("visibilitychange", schedule);
     setPlaying(playing);

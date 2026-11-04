@@ -67,11 +67,11 @@
 {% set socialLabels = { "x": "X (Twitter)", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube" } %}
 
 {# Inner page header: dark panel with a fine rule, eyebrow and light title; photo on the right fading into it. #}
-{% macro pageHeader(eyebrow, title, intro="", image=null, crumbs=[]) %}
+{% macro pageHeader(eyebrow, title, intro="", image=null, crumbs=[], imgPos="object-center") %}
   <section class="relative isolate overflow-hidden bg-[#141a15] text-white">
     {% if image %}
       <div aria-hidden="true" class="absolute inset-y-0 right-0 -z-10 w-full lg:w-[58%]">
-        {{ img(image, "(min-width: 1024px) 58vw, 100vw", "size-full object-cover", true, alt="") }}
+        {{ img(image, "(min-width: 1024px) 58vw, 100vw", "size-full object-cover " ~ imgPos, true, alt="") }}
         <div class="absolute inset-0 bg-[#141a15]/80 lg:bg-[linear-gradient(90deg,#141a15_0%,rgb(20_26_21/0.85)_22%,rgb(20_26_21/0.25)_60%,rgb(20_26_21/0.1)_100%)]"></div>
       </div>
     {% else %}

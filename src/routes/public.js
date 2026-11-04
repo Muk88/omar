@@ -28,14 +28,20 @@ const page = (view, load) => async (req, res, next) => {
 
 router.get(
   "/:locale",
-  page("pages/home.njk", ({ locale, preview, site }) => ({
-    meta: { jsonld: [seo.person(site, content.getHome(locale).hero.slides[0]?.image)] },
-    home: content.getHome(locale),
-    posts: content.getPosts(locale, { preview, featured: true, limit: 3 }),
-    events: content.getEvents(locale, { when: "upcoming", preview, limit: 3 }),
-    pillars: content.getPillars(locale, true),
-    isHome: true,
-  })),
+  page("pages/home.njk", ({ locale, preview, site }) => {
+    // Home shows events whether past or upcoming: upcoming first, then the most recent.
+    const upcoming = content.getEvents(locale, { when: "upcoming", preview, limit: 3 });
+    const past = content.getEvents(locale, { when: "past", preview, limit: 3 });
+    return {
+      meta: { jsonld: [seo.person(site, content.getHome(locale).hero.slides[0]?.image)] },
+      home: content.getHome(locale),
+      posts: content.getPosts(locale, { preview, featured: true, limit: 3 }),
+      events: [...upcoming, ...past].slice(0, 3),
+      nextEvent: upcoming[0],
+      pillars: content.getPillars(locale, true),
+      isHome: true,
+    };
+  }),
 );
 
 router.get(
