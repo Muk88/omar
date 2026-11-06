@@ -9,6 +9,7 @@ const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "ho-test-"));
 process.env.DATA_DIR = dataDir;
 process.env.NODE_ENV = "test";
 process.env.SITE_URL = "http://localhost";
+process.env.CONTENT_SOURCE = "database"; // these tests edit content through the admin
 delete process.env.SMTP_HOST;
 
 const { createApp } = require("../src/server");

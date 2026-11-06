@@ -2,7 +2,8 @@
 
 A small, fast **Express** app built for **cPanel shared hosting**. It needs no database server and no build step on the server.
 
-- Public site in **English and Kiswahili** (`/en`, `/sw`): Home, About, Track Record, Projects, Vision, UDA & the Party, News & Media, Events, Contact Us, Legal.
+- Public site in **English and Kiswahili** (`/en`, `/sw`): Home, About, His work (one page per office), Agenda, Blog, Gallery, Events, Projects, Contact Us, Legal.
+- Read-only **JSON API** at `/api/v1` for His work, Agenda, Contacts, Blog and Gallery, which can be served from **static files** (`content/static/`) or the **database**. See [docs/API.md](docs/API.md).
 - Built-in **admin panel** at `/admin`: Admin and Editor roles, drafts, scheduled publishing, preview, a media library with automatic image optimisation, PDFs, the contact inbox with CSV export, and team management.
 - Pages are rendered on the server with Nunjucks and styled with Tailwind CSS (pre-built). A few kilobytes of plain JavaScript add progressive enhancements; everything works without JavaScript.
 - Content is stored in JSON files in `data/` (easy to back up). Uploads go to `public/uploads/`.
@@ -34,6 +35,10 @@ node scripts/build-images.js  # only after changing photos in public/images/hass
 
 The outputs are committed, so the server only runs `npm install` and `node app.js`.
 
+## Content source and API
+
+His work, Agenda, Contacts, Blog and Gallery come from `content/static/` while `CONTENT_SOURCE=static` (the default), and from the database once `CONTENT_SOURCE=database`. The same data is available as JSON at `/api/v1`. Rebuild the static files with `npm run static:export`. Details: **[docs/API.md](docs/API.md)**.
+
 ## Deploy
 
 See **[docs/DEPLOY_CPANEL.md](docs/DEPLOY_CPANEL.md)**. Short version: create a Node.js app in cPanel with `app.js` as the startup file, add the `.env` values, run npm install, and restart.
@@ -47,6 +52,9 @@ See **[docs/DEPLOY_CPANEL.md](docs/DEPLOY_CPANEL.md)**. Short version: create a 
 | `src/routes/public.js` | Public pages (`/:locale/...`: about, office pages such as `/secretary-general`, agenda, blog, gallery, events, projects, contact), 301 redirects from old URLs, contact form, `.ics` calendar files |
 | `src/routes/admin.js` | Admin panel |
 | `src/routes/seo.js` | `sitemap.xml`, `robots.txt` |
+| `src/routes/api.js` | Read-only JSON API (`/api/v1`) |
+| `src/sources.js` | Static files or database for His work, Agenda, Contacts, Blog, Gallery |
+| `content/static/` | Static content served while `CONTENT_SOURCE=static` (`npm run static:export` rebuilds it) |
 | `src/admin/schemas.js` | The fields editors see for each content type |
 | `src/content.js` | Reads stored content and prepares it for templates (drafts, scheduling, languages) |
 | `src/store.js` | JSON file storage (atomic writes, `.bak` copies) |

@@ -8,6 +8,7 @@ const { saveUpload, saveDocument, deleteFiles, IMAGE_TYPES, DOC_TYPES, hasSharp 
 const { uniqueSlug } = require("../seed");
 const { verifyCsrf, loginLimiter } = require("../security");
 const { tr } = require("../i18n");
+const sources = require("../sources");
 
 const router = express.Router();
 router.use((req, res, next) => {
@@ -34,7 +35,11 @@ const view = (req, res, name, data = {}) => {
   if (f) req.session.flash = null;
   const newMessages = store.all("messages").filter((m) => m.status === "new").length;
   const officeList = store.all("offices").sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-  res.render(`admin/${name}.njk`, { ...data, flash: f, nav: { collections, pages }, newMessages, currentPath: req.path, tr, officeList });
+  // Sections served from content/static/ while CONTENT_SOURCE=static: edits are saved but not shown yet.
+  const m = /^\/(?:c\/([\w-]+)|pages\/(site))/.exec(req.path);
+  const section = m && sources.sectionOfCollection(m[1] || "pages.site");
+  const staticNotice = section && sources.isStatic(section) ? sources.SECTIONS[section].label : "";
+  res.render(`admin/${name}.njk`, { ...data, flash: f, nav: { collections, pages }, newMessages, currentPath: req.path, tr, officeList, staticNotice });
 };
 const mediaList = () => store.all("media").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 const docList = () => store.all("documents").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));

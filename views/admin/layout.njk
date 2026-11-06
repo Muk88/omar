@@ -61,6 +61,12 @@
         <a href="/en" target="_blank" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold hover:border-brand hover:text-brand">{{ icon("house", "size-4") }} View website</a>
       </header>
       <main class="mx-auto max-w-6xl p-4 sm:p-8">
+        {% if staticNotice %}
+          <div role="note" class="mb-6 rounded-xl border border-amber/60 bg-amber/10 p-4 text-sm text-ink">
+            <strong>{{ staticNotice }}</strong> is currently shown on the website from the static content files (<code>CONTENT_SOURCE=static</code>).
+            Changes you save here are kept in the database and appear on the website once the site is switched to <code>CONTENT_SOURCE=database</code>.
+          </div>
+        {% endif %}
         {% if flash %}
           <div role="status" class="mb-6 rounded-xl border p-4 text-sm font-medium {{ 'border-brand/30 bg-tint text-brand-dark' if flash.type == 'success' else 'border-red-200 bg-red-50 text-red-800' }}">{{ flash.text }}</div>
         {% endif %}

@@ -23,8 +23,8 @@ const uniqueSlug = (title, taken) => {
 
 const isEmpty = () => !store.getDoc("pages").site;
 
-/** Replaces all content (keeps users and messages) with the starter content. */
-function seed() {
+/** Replaces all content (keeps users and messages) with the starter content. `target` defaults to the database. */
+function seed(target = store) {
   const manifest = require(path.join(config.root, "public/images/hassan/manifest.json"));
   const photoIds = {};
   const media = Object.entries(s.seedPhotos).map(([key, { file, alt }]) => {
@@ -32,10 +32,10 @@ function seed() {
     photoIds[key] = id;
     return { id, ...manifest[file], alt: L(alt), caption: L(""), credit: "", createdAt: new Date().toISOString() };
   });
-  store.write("media", media);
-  store.write("documents", []);
+  target.write("media", media);
+  target.write("documents", []);
 
-  store.setDoc("pages", {
+  target.setDoc("pages", {
     site: { ...s.seedSettings, address: L(s.seedSettings.address), publishedBy: L(s.seedSettings.publishedBy), mapEmbedUrl: "", profilePdf: "", manifestoPdf: "", pressKit: "",
       headerAgenda: photoIds.publicRally, headerBlog: photoIds.pressBriefing, headerGallery: photoIds.podium,
       headerEvents: photoIds.publicRally, headerProjects: photoIds.meeting, headerContact: photoIds.address },
@@ -71,7 +71,7 @@ function seed() {
 
   const now = new Date().toISOString();
   const stamp = (doc) => ({ id: require("./store").Store.id(), ...doc, createdAt: now, updatedAt: now });
-  store.write(
+  target.write(
     "offices",
     s.seedOffices.map((o, i) =>
       stamp({
@@ -95,18 +95,18 @@ function seed() {
     ),
   );
   let taken = new Set();
-  store.write(
+  target.write(
     "pillars",
     s.seedPillars.map((p) => stamp({ title: L(p.title), slug: uniqueSlug(p.title, taken), summary: L(p.summary), body: L(""), icon: p.icon, order: p.order, featured: p.featured })),
   );
-  store.write(
+  target.write(
     "timeline",
     s.seedTimeline.map((t) =>
       stamp({ title: L(t.title), period: t.period, role: t.role, description: L(t.description), highlights: (t.highlights || []).map(L), image: "", order: t.order }),
     ),
   );
   taken = new Set();
-  store.write(
+  target.write(
     "posts",
     s.seedPosts.map((p) =>
       stamp({
@@ -125,7 +125,7 @@ function seed() {
     ),
   );
   taken = new Set();
-  store.write(
+  target.write(
     "events",
     s.seedEvents.map((e) =>
       stamp({
@@ -148,7 +148,7 @@ function seed() {
     ),
   );
   taken = new Set();
-  store.write(
+  target.write(
     "projects",
     s.seedProjects.map((p) =>
       stamp({
@@ -168,11 +168,11 @@ function seed() {
       }),
     ),
   );
-  store.write(
+  target.write(
     "gallery",
     s.seedGallery.map((g) => stamp({ type: "photo", image: photoIds[g.image], youtubeUrl: "", caption: L(g.caption), album: g.album, office: g.office || "", date: "" })),
   );
-  store.write("pressLinks", (s.seedPress || []).map((p) => stamp(p)));
+  target.write("pressLinks", (s.seedPress || []).map((p) => stamp(p)));
 }
 
 /** First start on a new server: load the starter content so the site is never blank. */

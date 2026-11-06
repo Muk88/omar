@@ -1,0 +1,191 @@
+[
+  {
+    "id": "jobs-and-youth",
+    "title": {
+      "en": "Jobs and Youth",
+      "sw": ""
+    },
+    "slug": "jobs-and-youth",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "briefcase",
+    "order": 1,
+    "featured": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "port-and-blue-economy",
+    "title": {
+      "en": "Port and Blue Economy",
+      "sw": ""
+    },
+    "slug": "port-and-blue-economy",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "anchor",
+    "order": 2,
+    "featured": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "healthcare",
+    "title": {
+      "en": "Healthcare",
+      "sw": ""
+    },
+    "slug": "healthcare",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "heart-pulse",
+    "order": 3,
+    "featured": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "education",
+    "title": {
+      "en": "Education",
+      "sw": ""
+    },
+    "slug": "education",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "graduation-cap",
+    "order": 4,
+    "featured": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "water",
+    "title": {
+      "en": "Water",
+      "sw": ""
+    },
+    "slug": "water",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "droplets",
+    "order": 5,
+    "featured": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "women-and-pwd-inclusion",
+    "title": {
+      "en": "Women and PWD Inclusion",
+      "sw": ""
+    },
+    "slug": "women-and-pwd-inclusion",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "users",
+    "order": 6,
+    "featured": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "housing",
+    "title": {
+      "en": "Housing",
+      "sw": ""
+    },
+    "slug": "housing",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "building",
+    "order": 7,
+    "featured": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tourism",
+    "title": {
+      "en": "Tourism",
+      "sw": ""
+    },
+    "slug": "tourism",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "palmtree",
+    "order": 8,
+    "featured": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "security",
+    "title": {
+      "en": "Security",
+      "sw": ""
+    },
+    "slug": "security",
+    "summary": {
+      "en": "",
+      "sw": ""
+    },
+    "body": {
+      "en": "",
+      "sw": ""
+    },
+    "icon": "shield",
+    "order": 9,
+    "featured": false,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+]

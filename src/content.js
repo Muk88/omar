@@ -1,4 +1,5 @@
 const { store } = require("./store");
+const sources = require("./sources");
 const { tr } = require("./i18n");
 const { toImage } = require("./media");
 
@@ -10,7 +11,7 @@ const { toImage } = require("./media");
 const isLive = (doc, preview) =>
   preview || (doc.status === "published" && (!doc.publishAt || new Date(doc.publishAt) <= new Date()));
 
-const mediaById = () => new Map(store.all("media").map((m) => [m.id, m]));
+const mediaById = () => new Map(sources.allMedia().map((m) => [m.id, m]));
 const docsById = () => new Map(store.all("documents").map((d) => [d.id, d]));
 
 const img = (media, id, locale) => (id ? toImage(media.get(id), locale) : undefined);
@@ -25,8 +26,11 @@ const pages = () => store.getDoc("pages");
 
 // ---------- singletons ----------
 
+// Contacts and site settings: static file or database (see src/sources.js).
+const siteDoc = () => sources.storeFor("contact").getDoc("pages").site || {};
+
 function getSite(locale) {
-  const s = pages().site || {};
+  const s = siteDoc();
   const docs = docsById();
   const media = mediaById();
   return {
@@ -115,14 +119,15 @@ const mapOffice = (o, locale, media) => ({
 function getOffices(locale) {
   const media = mediaById();
   const rank = (o) => (o.status === "current" ? 0 : 1);
-  return store
+  return sources
+    .storeFor("offices")
     .all("offices")
     .sort((a, b) => rank(a) - rank(b) || (Number(a.order) || 0) - (Number(b.order) || 0))
     .map((o) => mapOffice(o, locale, media));
 }
 
 const getOffice = (locale, slug) => {
-  const o = store.findBy("offices", "slug", slug);
+  const o = sources.storeFor("offices").findBy("offices", "slug", slug);
   return o ? mapOffice(o, locale, mediaById()) : undefined;
 };
 
@@ -151,7 +156,8 @@ const mapPost = (p, locale, media) => ({
 
 function getPosts(locale, { preview = false, featured = false, category, office, limit = 100 } = {}) {
   const media = mediaById();
-  return store
+  return sources
+    .storeFor("blog")
     .all("posts")
     .filter((p) => isLive(p, preview) && (!featured || p.featured) && (!category || p.category === category) && (!office || p.office === office))
     .map((p) => mapPost(p, locale, media))
@@ -160,7 +166,7 @@ function getPosts(locale, { preview = false, featured = false, category, office,
 }
 
 const getPost = (locale, slug, preview) => {
-  const p = store.findBy("posts", "slug", slug);
+  const p = sources.storeFor("blog").findBy("posts", "slug", slug);
   return p && isLive(p, preview) ? mapPost(p, locale, mediaById()) : undefined;
 };
 
@@ -232,7 +238,8 @@ const getProject = (locale, slug, preview) => {
 const byOrder = (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0);
 
 function getPillars(locale, featuredOnly = false) {
-  return store
+  return sources
+    .storeFor("agenda")
     .all("pillars")
     .filter((p) => !featuredOnly || p.featured)
     .sort(byOrder)
@@ -257,7 +264,8 @@ function getTimeline(locale) {
 
 function getGallery(locale, office) {
   const media = mediaById();
-  return store
+  return sources
+    .storeFor("gallery")
     .all("gallery")
     .filter((g) => !office || g.office === office)
     .sort((a, b) => ((a.date || a.createdAt) < (b.date || b.createdAt) ? 1 : -1))

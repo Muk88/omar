@@ -1,0 +1,52 @@
+[
+  {
+    "id": "hassan-omar-confirmed-as-uda-secretary-general",
+    "title": {
+      "en": "Hassan Omar confirmed as UDA Secretary General",
+      "sw": ""
+    },
+    "slug": "hassan-omar-confirmed-as-uda-secretary-general",
+    "excerpt": {
+      "en": "The Registrar of Political Parties confirmed Hassan Omar's appointment as Secretary General of the United Democratic Alliance.",
+      "sw": ""
+    },
+    "content": {
+      "en": "<p>The Registrar of Political Parties has confirmed Hassan Omar as Secretary General of the United Democratic Alliance (UDA), finding that the appointment complied with the party's constitution.</p><p>The party's National Executive Committee appointed him on 2 August 2024. He previously served as the party's Vice Chairperson.</p><p>Source: The Star and Citizen Digital, August 2024.</p>",
+      "sw": ""
+    },
+    "coverImage": "seed-pressBriefing",
+    "category": "party",
+    "office": "secretary-general",
+    "tags": [],
+    "featured": true,
+    "status": "published",
+    "publishAt": "2024-08-06T09:00:00.000Z",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "hassan-omar-elected-to-the-east-african-legislative-assembly",
+    "title": {
+      "en": "Hassan Omar elected to the East African Legislative Assembly",
+      "sw": ""
+    },
+    "slug": "hassan-omar-elected-to-the-east-african-legislative-assembly",
+    "excerpt": {
+      "en": "Parliament elected former Mombasa Senator Hassan Omar as one of Kenya's nine members of the East African Legislative Assembly.",
+      "sw": ""
+    },
+    "content": {
+      "en": "<p>Parliament elected former Mombasa Senator Hassan Omar as one of Kenya's nine representatives to the 5th East African Legislative Assembly (EALA). He led the Kenya Kwanza nominees in the vote.</p><p>The new members took the oath of office in Arusha, Tanzania, in December 2022.</p><p>Source: The Star, November and December 2022.</p>",
+      "sw": ""
+    },
+    "coverImage": "seed-podium",
+    "category": "news",
+    "office": "eala",
+    "tags": [],
+    "featured": true,
+    "status": "published",
+    "publishAt": "2022-11-17T12:00:00.000Z",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+]

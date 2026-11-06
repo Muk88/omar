@@ -32,6 +32,10 @@ To **schedule** something, set the status to Published and choose a future **Pub
 
 **Preview**: click *Preview* on the right of the edit screen to see the saved version exactly as visitors will, including drafts. A yellow bar at the top shows you are in preview mode; click *Exit preview* when done. Only signed-in staff can see drafts.
 
+## Static content (before the switch to the database)
+
+While the website runs with `CONTENT_SOURCE=static`, **His work, Agenda, Contacts (site settings), Blog and Gallery** are shown from files shipped with the website, not from the admin. The admin shows an amber notice on those sections. You can still prepare content there: it is saved, and appears on the website as soon as the developer switches to `CONTENT_SOURCE=database` (see [API.md](API.md)).
+
 ## Common tasks
 
 ### Post to the blog

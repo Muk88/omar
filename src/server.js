@@ -24,6 +24,9 @@ function createApp() {
   for (const dir of ["css", "js", "fonts", "vendor", "uploads"]) app.use(`/${dir}`, express.static(path.join(pub, dir), long));
   app.use(express.static(pub, { maxAge: "7d", index: false }));
 
+  // Read-only JSON API (no cookies, no sessions).
+  app.use("/api/v1", require("./routes/api"));
+
   app.use(express.urlencoded({ extended: true, limit: "300kb", parameterLimit: 2000 }));
   app.use(
     cookieSession({

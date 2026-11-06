@@ -15,6 +15,12 @@ module.exports = {
   port: Number(env.PORT) || 3000,
   siteUrl: (env.SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   dataDir: env.DATA_DIR ? path.resolve(env.DATA_DIR) : path.join(root, "data"),
+  // His work, Agenda, Contacts, Blog and Gallery: "static" serves content/static/*.json (shipped with the code),
+  // "database" serves what editors save in the admin. Everything else always comes from the database.
+  contentSource: (env.CONTENT_SOURCE || "static").trim().toLowerCase() === "database" ? "database" : "static",
+  staticDir: path.join(root, "content", "static"),
+  // Other websites/apps allowed to call /api/v1 from a browser (comma-separated origins). Same-site calls need nothing.
+  apiCorsOrigins: (env.API_CORS_ORIGINS || "").split(",").map((o) => o.trim().replace(/\/$/, "")).filter(Boolean),
   uploadsDir: path.join(root, "public", "uploads"),
   sessionSecret: env.SESSION_SECRET || "dev-only-session-secret-change-me-0123456789",
   trustProxy: env.TRUST_PROXY ?? "1",

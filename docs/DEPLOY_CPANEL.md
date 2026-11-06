@@ -39,6 +39,8 @@ In the same screen, either add the variables there (Environment variables → Ad
 
 Optional: `DATA_DIR` (to keep content outside the app folder), `TURNSTILE_*`, `PLAUSIBLE_DOMAIN`.
 
+Content source: `CONTENT_SOURCE` = `static` (default: His work, Agenda, Contacts, Blog and Gallery come from `content/static/`) or `database` (they come from the admin). Restart the app after changing it. See [API.md](API.md). `API_CORS_ORIGINS` is only needed if another website will call the API from a browser.
+
 ## 5. Install and start
 
 In Setup Node.js App, click **Run NPM Install**, then **Restart**. (With Terminal access you can instead run the `source …/activate` command shown at the top of the screen, then `npm install --omit=dev`.)

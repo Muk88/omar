@@ -1,0 +1,28 @@
+{
+  "site": {
+    "phone": "",
+    "email": "",
+    "mediaEmail": "",
+    "address": {
+      "en": "Mombasa, Kenya",
+      "sw": ""
+    },
+    "whatsapp": "",
+    "socials": [],
+    "publishedBy": {
+      "en": "",
+      "sw": ""
+    },
+    "partyUrl": "",
+    "mapEmbedUrl": "",
+    "profilePdf": "",
+    "manifestoPdf": "",
+    "pressKit": "",
+    "headerAgenda": "seed-publicRally",
+    "headerBlog": "seed-pressBriefing",
+    "headerGallery": "seed-podium",
+    "headerEvents": "seed-publicRally",
+    "headerProjects": "seed-meeting",
+    "headerContact": "seed-address"
+  }
+}

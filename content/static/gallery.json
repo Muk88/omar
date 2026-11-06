@@ -1,0 +1,122 @@
+[
+  {
+    "id": "photo-1",
+    "type": "photo",
+    "image": "seed-podium",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "Addressing a public gathering",
+      "sw": ""
+    },
+    "album": "Public engagements",
+    "office": "eala",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-2",
+    "type": "photo",
+    "image": "seed-address",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "Speaking at a forum",
+      "sw": ""
+    },
+    "album": "Public engagements",
+    "office": "",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-3",
+    "type": "photo",
+    "image": "seed-publicRally",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "Addressing a large public gathering",
+      "sw": ""
+    },
+    "album": "Public engagements",
+    "office": "",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-4",
+    "type": "photo",
+    "image": "seed-pressBriefing",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "Addressing a UDA press briefing",
+      "sw": ""
+    },
+    "album": "UDA",
+    "office": "secretary-general",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-5",
+    "type": "photo",
+    "image": "seed-rally",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "Speaking at a UDA gathering",
+      "sw": ""
+    },
+    "album": "UDA",
+    "office": "secretary-general",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-6",
+    "type": "photo",
+    "image": "seed-meeting",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "At a UDA meeting",
+      "sw": ""
+    },
+    "album": "UDA",
+    "office": "secretary-general",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-7",
+    "type": "photo",
+    "image": "seed-seated",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "At a UDA event",
+      "sw": ""
+    },
+    "album": "UDA",
+    "office": "secretary-general",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-8",
+    "type": "photo",
+    "image": "seed-rallyPortrait",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "Addressing supporters",
+      "sw": ""
+    },
+    "album": "UDA",
+    "office": "secretary-general",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  }
+]
