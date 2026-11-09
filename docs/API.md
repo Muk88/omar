@@ -88,6 +88,10 @@ const res = await fetch("https://your-domain/api/v1/posts?limit=3&locale=sw");
 const { data, meta } = await res.json();
 ```
 
+## Supabase
+
+The SQL for a Supabase (PostgreSQL) database with the same structure is in [`supabase/`](../supabase/README.md): `schema.sql` creates the tables and security rules, and `seed.sql` loads the content (`npm run sql:export` regenerates it). Connecting the website to Supabase is a separate step: it would read from Supabase where `src/sources.js` now reads the database.
+
 ## Where the code is
 
 | File | Purpose |

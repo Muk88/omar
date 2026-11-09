@@ -18,6 +18,7 @@
     "seed": "node scripts/seed.js",
     "create-admin": "node scripts/create-admin.js",
     "static:export": "node scripts/export-static.js",
+    "sql:export": "node scripts/export-sql.js",
     "test": "node --test \"tests/**/*.test.js\""
   },
   "dependencies": {
