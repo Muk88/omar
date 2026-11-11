@@ -34,6 +34,8 @@ fs.mkdirSync(out, { recursive: true });
     manifest[file] = { src: `/images/hassan/v/${full}`, width: meta.width, height: meta.height, variants, blur, og: `/images/hassan/v/${og}` };
   }
   fs.writeFileSync(path.join(dir, "manifest.json"), JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(path.join(root, "src/manifest.json"), JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(path.join(root, "seed/manifest.json"), JSON.stringify(manifest, null, 2));
 
   // Default share image (1200×630) for WhatsApp, X and Facebook previews.
   const cut = await sharp(path.join(dir, "hassan-omar-cutout.webp")).resize({ height: 600 }).toBuffer();

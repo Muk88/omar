@@ -25,12 +25,25 @@ const isEmpty = () => !store.getDoc("pages").site;
 
 /** Replaces all content (keeps users and messages) with the starter content. `target` defaults to the database. */
 function seed(target = store) {
-  const manifest = require(path.join(config.root, "public/images/hassan/manifest.json"));
+  let manifest = {};
+  try {
+    manifest = require("./manifest.json");
+  } catch {
+    try {
+      manifest = require("../seed/manifest.json");
+    } catch {
+      try {
+        manifest = require(path.join(config.root, "public/images/hassan/manifest.json"));
+      } catch (err) {
+        console.warn("[seed] Photo manifest could not be loaded:", err.message);
+      }
+    }
+  }
   const photoIds = {};
   const media = Object.entries(s.seedPhotos).map(([key, { file, alt }]) => {
     const id = `seed-${key}`;
     photoIds[key] = id;
-    return { id, ...manifest[file], alt: L(alt), caption: L(""), credit: "", createdAt: new Date().toISOString() };
+    return { id, ...(manifest[file] || {}), alt: L(alt), caption: L(""), credit: "", createdAt: new Date().toISOString() };
   });
   target.write("media", media);
   target.write("documents", []);
