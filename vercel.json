@@ -3,7 +3,25 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/api/index.js"
+      "destination": "/api"
     }
-  ]
+  ],
+  "functions": {
+    "api/index.js": {
+      "includeFiles": [
+        "views/**",
+        "locales/**",
+        "content/**",
+        "public/**"
+      ]
+    },
+    "src/server.js": {
+      "includeFiles": [
+        "views/**",
+        "locales/**",
+        "content/**",
+        "public/**"
+      ]
+    }
+  }
 }

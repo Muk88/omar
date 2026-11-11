@@ -69,4 +69,14 @@ function createApp() {
   return app;
 }
 
-module.exports = { createApp };
+let _app = null;
+function defaultHandler(req, res) {
+  if (!_app) _app = createApp();
+  return _app(req, res);
+}
+
+defaultHandler.createApp = createApp;
+
+module.exports = defaultHandler;
+module.exports.createApp = createApp;
+module.exports.default = defaultHandler;
