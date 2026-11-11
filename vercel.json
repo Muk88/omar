@@ -15,6 +15,14 @@
         "public/**"
       ]
     },
+    "app.js": {
+      "includeFiles": [
+        "views/**",
+        "locales/**",
+        "content/**",
+        "public/**"
+      ]
+    },
     "src/server.js": {
       "includeFiles": [
         "views/**",
