@@ -9,6 +9,7 @@ const { store } = require("./store");
 
 function createApp() {
   require("./seed").ensureSeeded();
+  require("./supabase").syncFromSupabase(store).catch(() => {});
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", /^\d+$/.test(config.trustProxy) ? Number(config.trustProxy) : config.trustProxy);

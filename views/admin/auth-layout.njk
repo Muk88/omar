@@ -10,7 +10,9 @@
 <body class="grid min-h-svh place-items-center bg-[#f4f8f3] p-4">
   <main class="w-full max-w-md rounded-card border border-line bg-white p-6 shadow-soft sm:p-10">
     <div class="mb-6 flex items-center gap-3">
-      <span class="inline-flex size-12 items-center justify-center rounded-xl bg-brand font-display text-xl font-extrabold text-white">H<span class="text-amber">O</span></span>
+      <span class="relative inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand shadow-soft ring-1 ring-black/10">
+        <img src="/images/hassan/logo-portrait.webp" alt="Hassan Omar" class="size-full object-cover object-top" width="48" height="48">
+      </span>
       <span class="leading-tight"><strong class="block font-display text-lg">Hassan Omar</strong><span class="text-xs font-bold tracking-[0.15em] text-brand">WEBSITE ADMIN</span></span>
     </div>
     {% block content %}{% endblock %}

@@ -29,7 +29,7 @@
                 <li>
                   <a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %}
                     class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold tracking-wide uppercase transition-colors {{ 'bg-brand text-white' if o.active else 'text-ink hover:bg-white hover:text-brand' }}">
-                    {% if o.current %}<span aria-hidden="true" class="size-1.5 rounded-full {{ 'bg-amber' if not o.active else 'bg-white' }}"></span>{% endif %}{{ o.label }}
+                    {{ o.label }}
                     <span class="sr-only">({{ t.nav.current if o.current else t.nav.former }})</span>
                   </a>
                 </li>
@@ -66,7 +66,7 @@
         <ul class="mb-4 ml-1 grid gap-1 border-l-2 border-amber pl-4">
           {% for o in nav.offices %}
             <li><a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %} class="flex items-center gap-2 py-2 font-display text-lg font-semibold {{ 'text-brand' if o.active else 'text-ink' }}">
-              {% if o.current %}<span aria-hidden="true" class="size-1.5 rounded-full bg-amber"></span>{% endif %}{{ o.label }}</a></li>
+              {{ o.label }}</a></li>
           {% endfor %}
         </ul>
       </details>

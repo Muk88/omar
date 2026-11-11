@@ -13,7 +13,7 @@
     "dev": "node --watch-path=src --watch-path=views --watch-path=locales app.js",
     "build:css": "tailwindcss -i styles/site.css -o public/css/site.css --minify",
     "watch:css": "tailwindcss -i styles/site.css -o public/css/site.css --watch",
-    "build:assets": "node scripts/copy-assets.js",
+    "build:assets": "node scripts/copy-assets.js && node scripts/make-logo-portrait.js",
     "build": "npm run build:assets && npm run build:css",
     "seed": "node scripts/seed.js",
     "create-admin": "node scripts/create-admin.js",

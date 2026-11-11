@@ -12,6 +12,33 @@
   </div>
   {% if not hasSharp %}<p class="mt-6 rounded-xl border border-amber-dark bg-amber/10 p-4 text-sm">Image optimisation is off on this server (the “sharp” module could not load). Uploads still work, but resize large photos before uploading (max ~2000px wide).</p>{% endif %}
 
+  {# Content source switch card #}
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-card border {{ 'border-brand/40 bg-white' if contentMode == 'database' else 'border-amber/50 bg-amber/5' }} p-6 shadow-soft">
+    <div class="max-w-2xl">
+      <div class="flex items-center gap-2">
+        <span class="size-2.5 rounded-full {{ 'bg-brand' if contentMode == 'database' else 'bg-amber' }}"></span>
+        <h2 class="font-display text-lg font-bold">Public Website Source: <span class="{{ 'text-brand' if contentMode == 'database' else 'text-ink' }}">{{ 'Live Database (Dynamic)' if contentMode == 'database' else 'Static Review Mode' }}</span></h2>
+      </div>
+      <p class="mt-1 text-sm text-muted">
+        {% if contentMode == "database" %}
+          The public website is currently reading live from the database. Any updates you save in this admin are immediately visible to visitors.
+        {% else %}
+          The public website is currently in <strong>Static Review Mode</strong> (serving pre-verified static files). Your admin edits are stored safely in the database and will go live once you toggle this switch.
+        {% endif %}
+      </p>
+    </div>
+    <form method="post" action="/admin/content-source">
+      <input type="hidden" name="_csrf" value="{{ csrf }}">
+      <button type="submit" class="inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-display text-sm font-bold transition shadow-soft {{ 'border border-line bg-white text-ink hover:bg-tint' if contentMode == 'database' else 'bg-brand text-white hover:bg-brand-dark' }}">
+        {% if contentMode == "database" %}
+          Switch Public Site to Static Review
+        {% else %}
+          {{ icon("check", "size-4") }} Make Database Live on Public Site
+        {% endif %}
+      </button>
+    </form>
+  </div>
+
   <div class="mt-8 grid gap-6 lg:grid-cols-2">
     <section class="rounded-card border border-line bg-white p-6">
       <div class="flex items-center justify-between"><h2 class="font-display text-lg font-bold">Latest messages</h2><a href="/admin/messages" class="text-sm font-semibold text-brand">All messages →</a></div>

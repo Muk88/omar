@@ -9,6 +9,7 @@ const { uniqueSlug } = require("../seed");
 const { verifyCsrf, loginLimiter } = require("../security");
 const { tr } = require("../i18n");
 const sources = require("../sources");
+const supabase = require("../supabase");
 
 const router = express.Router();
 router.use((req, res, next) => {
@@ -39,7 +40,8 @@ const view = (req, res, name, data = {}) => {
   const m = /^\/(?:c\/([\w-]+)|pages\/(site))/.exec(req.path);
   const section = m && sources.sectionOfCollection(m[1] || "pages.site");
   const staticNotice = section && sources.isStatic(section) ? sources.SECTIONS[section].label : "";
-  res.render(`admin/${name}.njk`, { ...data, flash: f, nav: { collections, pages }, newMessages, currentPath: req.path, tr, officeList, staticNotice });
+  const contentMode = sources.getMode();
+  res.render(`admin/${name}.njk`, { ...data, flash: f, nav: { collections, pages }, newMessages, currentPath: req.path, tr, officeList, staticNotice, contentMode });
 };
 const mediaList = () => store.all("media").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 const docList = () => store.all("documents").sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
@@ -71,6 +73,7 @@ router.post("/setup", verifyCsrf, async (req, res) => {
           : "";
   if (error) return view(req, res, "setup", { error, values: { email, name } });
   const user = store.insert("users", { email, name, role: "admin", passwordHash: await bcrypt.hash(password, 12), sessionVersion: 1 });
+  supabase.saveAdminUser(user).catch(() => {});
   newSession(req, user);
   flash(req, "success", "Your Admin account is ready. Welcome!");
   res.redirect("/admin");
@@ -124,6 +127,22 @@ router.get("/preview", (req, res) => {
 router.post("/preview/exit", (req, res) => {
   req.session.preview = false;
   res.redirect(safePreviewPath(req.body.path) || "/");
+});
+
+// ---------- toggle public site content source ----------
+router.post("/content-source", verifyCsrf, (req, res) => {
+  const current = sources.getMode();
+  const next = current === "static" ? "database" : "static";
+  sources.setMode(next);
+  flash(
+    req,
+    "success",
+    next === "database"
+      ? "Public website is now LIVE on the dynamic database! Visitors see all content saved in the admin."
+      : "Public website switched to STATIC mode. Visitors see pre-verified static files.",
+  );
+  const back = req.get("Referrer") || "/admin";
+  res.redirect(back);
 });
 
 // ---------- media library ----------
@@ -261,7 +280,8 @@ router.post("/users", requireAdmin, async (req, res) => {
     flash(req, "error", error);
     return res.redirect("/admin/users");
   }
-  store.insert("users", { email, name, role, passwordHash: await bcrypt.hash(password, 12), sessionVersion: 1 });
+  const createdUser = store.insert("users", { email, name, role, passwordHash: await bcrypt.hash(password, 12), sessionVersion: 1 });
+  supabase.saveAdminUser(createdUser).catch(() => {});
   flash(req, "success", `${name} can now sign in. Share the temporary password privately and ask them to change it under “My account”.`);
   res.redirect("/admin/users");
 });
@@ -284,7 +304,8 @@ router.post("/users/:id", requireAdmin, async (req, res) => {
     patch.passwordHash = await bcrypt.hash(password, 12);
   }
   if (password || role !== u.role) patch.sessionVersion = (u.sessionVersion || 1) + 1; // sign them out everywhere
-  store.update("users", u.id, patch);
+  const updatedUser = store.update("users", u.id, patch);
+  supabase.saveAdminUser(updatedUser).catch(() => {});
   if (u.id === req.user.id && patch.sessionVersion) req.session.sv = patch.sessionVersion;
   flash(req, "success", "Team member updated.");
   res.redirect("/admin/users");
@@ -309,7 +330,8 @@ router.post("/account", async (req, res) => {
   else if (password !== req.body.confirm) flash(req, "error", "The new passwords do not match.");
   else {
     const sv = (req.user.sessionVersion || 1) + 1;
-    store.update("users", req.user.id, { passwordHash: await bcrypt.hash(password, 12), sessionVersion: sv });
+    const updatedSelf = store.update("users", req.user.id, { passwordHash: await bcrypt.hash(password, 12), sessionVersion: sv });
+    supabase.saveAdminUser(updatedSelf).catch(() => {});
     req.session.sv = sv;
     flash(req, "success", "Password changed. Other devices have been signed out.");
   }

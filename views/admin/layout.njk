@@ -22,7 +22,9 @@
     <aside class="border-b border-line bg-white lg:sticky lg:top-0 lg:h-svh lg:overflow-y-auto lg:border-r lg:border-b-0">
       <div class="flex items-center justify-between gap-3 p-4">
         <a href="/admin" class="flex items-center gap-3">
-          <span class="inline-flex size-10 items-center justify-center rounded-xl bg-brand font-display text-lg font-extrabold text-white">H<span class="text-amber">O</span></span>
+          <span class="relative inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand shadow-soft ring-1 ring-black/10">
+            <img src="/images/hassan/logo-portrait.webp" alt="Hassan Omar" class="size-full object-cover object-top" width="40" height="40">
+          </span>
           <span class="leading-tight"><strong class="block font-display">Hassan Omar</strong><span class="text-[11px] font-bold tracking-[0.15em] text-brand">WEBSITE ADMIN</span></span>
         </a>
         <button type="button" data-admin-menu aria-expanded="false" aria-controls="admin-nav" class="grid size-11 place-items-center rounded-xl hover:bg-tint lg:hidden" aria-label="Menu">{{ icon("menu", "size-6") }}</button>
@@ -57,14 +59,44 @@
     </aside>
     <div class="min-w-0">
       <header class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-white px-4 py-3 sm:px-8">
-        <p class="text-sm text-muted">Signed in as <strong class="text-ink">{{ user.name }}</strong> · {{ "Admin" if user.role == "admin" else "Editor" }}</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="text-sm text-muted">Signed in as <strong class="text-ink">{{ user.name }}</strong> · {{ "Admin" if user.role == "admin" else "Editor" }}</p>
+          <span class="hidden text-line sm:inline">·</span>
+          <form method="post" action="/admin/content-source" class="inline-flex items-center gap-2">
+            <input type="hidden" name="_csrf" value="{{ csrf }}">
+            <span class="text-xs font-semibold text-muted">Public site:</span>
+            {% if contentMode == "database" %}
+              <button type="submit" title="Click to switch public site to Static Review mode"
+                class="inline-flex items-center gap-1.5 rounded-full border border-brand/40 bg-tint px-3 py-1 text-xs font-bold text-brand hover:bg-brand hover:text-white transition">
+                <span class="size-2 rounded-full bg-brand"></span>
+                <span>Live Database</span>
+                <span class="text-[10px] font-normal opacity-75">(click for static)</span>
+              </button>
+            {% else %}
+              <button type="submit" title="Click to switch public site to Live Dynamic Database mode"
+                class="inline-flex items-center gap-1.5 rounded-full border border-amber/60 bg-amber/20 px-3 py-1 text-xs font-bold text-ink hover:bg-amber transition">
+                <span class="size-2 rounded-full bg-amber"></span>
+                <span>Static Review</span>
+                <span class="text-[10px] font-normal text-muted">(click to go live)</span>
+              </button>
+            {% endif %}
+          </form>
+        </div>
         <a href="/en" target="_blank" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold hover:border-brand hover:text-brand">{{ icon("house", "size-4") }} View website</a>
       </header>
       <main class="mx-auto max-w-6xl p-4 sm:p-8">
-        {% if staticNotice %}
-          <div role="note" class="mb-6 rounded-xl border border-amber/60 bg-amber/10 p-4 text-sm text-ink">
-            <strong>{{ staticNotice }}</strong> is currently shown on the website from the static content files (<code>CONTENT_SOURCE=static</code>).
-            Changes you save here are kept in the database and appear on the website once the site is switched to <code>CONTENT_SOURCE=database</code>.
+        {% if staticNotice and contentMode == "static" %}
+          <div role="note" class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber/60 bg-amber/10 p-4 text-sm text-ink">
+            <div>
+              <strong>{{ staticNotice }}</strong> is currently shown on the website from static content files.
+              Changes you save here are kept in the database.
+            </div>
+            <form method="post" action="/admin/content-source">
+              <input type="hidden" name="_csrf" value="{{ csrf }}">
+              <button type="submit" class="inline-flex items-center rounded-full bg-amber px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-amber-dark transition shadow-soft">
+                Switch Public Site to Live Database
+              </button>
+            </form>
           </div>
         {% endif %}
         {% if flash %}

@@ -4,6 +4,7 @@ const config = require("./config");
 const { store } = require("./store");
 const { baseContext } = require("./routes/context");
 const { sendMail } = require("./mail");
+const supabase = require("./supabase");
 
 const MIN_FILL_MS = 3000; // humans take longer than this to fill the form
 const MAX_PER_HOUR = 5; // per connection (salted IP hash)
@@ -94,7 +95,8 @@ async function handle(req, res) {
   const input = parsed.data;
   try {
     const { consent: _consent, ...data } = input;
-    store.insert("messages", { ...data, status: "new", notes: "", consentAt: new Date().toISOString(), locale, ipHash });
+    const savedMsg = store.insert("messages", { ...data, status: "new", notes: "", consentAt: new Date().toISOString(), locale, ipHash });
+    supabase.saveMessage(savedMsg).catch(() => {});
   } catch (err) {
     console.error("[contact] could not save message", err);
     return fail(500, "server");

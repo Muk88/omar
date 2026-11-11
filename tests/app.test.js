@@ -200,4 +200,9 @@ test("admin: setup, login, CSRF, roles, drafts, preview, CSV", async () => {
   assert.equal(r.res.status, 302);
   assert.equal((await editor.call("/admin/users")).res.status, 403);
   assert.equal((await editor.call("/admin/c/posts")).res.status, 200);
+
+  // Switch content source from admin
+  const dash = await admin.call("/admin");
+  const toggleRes = await admin.call("/admin/content-source", { method: "POST", form: { _csrf: admin.csrf(dash.text) } });
+  assert.equal(toggleRes.res.status, 302);
 });
