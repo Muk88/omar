@@ -16,9 +16,9 @@
     "agenda": "Agenda",
     "blog": "Blog",
     "gallery": "Gallery",
-    "offices": "His work",
-    "current": "Current office",
-    "former": "Former office"
+    "offices": "His Work",
+    "current": "Current Office",
+    "former": "Former Office"
   },
   "cta": {
     "learnMore": "Learn More",
@@ -30,12 +30,12 @@
   "home": {
     "aboutEyebrow": "About Sen. Hassan Omar Hassan",
     "numbersEyebrow": "At a glance",
-    "numbersTitle": "A record of *public service*",
+    "numbersTitle": "A Record of *Public Service*",
     "visionEyebrow": "Vision for Mombasa",
-    "visionTitle": "The *pillars* of the plan",
+    "visionTitle": "The *Pillars* of the Plan",
     "visionIntro": "The priority areas for Mombasa County. Detailed plans for each pillar are published on the Vision page.",
     "newsEyebrow": "Latest",
-    "newsTitle": "*News* and updates",
+    "newsTitle": "*News* and Updates",
     "allNews": "All news",
     "eventsEyebrow": "Engagements",
     "eventsTitle": "Events",
@@ -45,7 +45,7 @@
     "playVideo": "Play video",
     "noVideo": "Add a featured YouTube video in the admin panel.",
     "socialEyebrow": "Follow",
-    "socialTitle": "Stay *connected*",
+    "socialTitle": "Stay *Connected*",
     "socialIntro": "Follow the official accounts for daily updates.",
     "contactTitle": "Have a question or a request?",
     "contactText": "Reach the office directly.",
@@ -81,11 +81,11 @@
       "eyebrow": "About",
       "bioTitle": "Biography",
       "journeyEyebrow": "Journey",
-      "journeyTitle": "From student leader to *Secretary General*",
+      "journeyTitle": "From Student Leader to *Secretary General*",
       "valuesEyebrow": "Values",
-      "valuesTitle": "What guides *his work*",
-      "storyEyebrow": "Personal story",
-      "storyTitle": "In his *own words*",
+      "valuesTitle": "What Guides *His Work*",
+      "storyEyebrow": "Personal Story",
+      "storyTitle": "In His *Own Words*",
       "factsTitle": "At a glance",
       "downloadProfile": "Download profile (PDF)",
       "profileSoon": "Profile PDF coming soon",
@@ -100,14 +100,14 @@
       "bioHeading": "Who is *Hassan Omar*?"
     },
     "work": {
-      "eyebrow": "Track record",
-      "title": "Work and track record",
+      "eyebrow": "Track Record",
+      "title": "Work and Track Record",
       "intro": "The roles he has held and what was done in each. Every item is verified before publication.",
-      "all": "All roles",
-      "highlights": "Key achievements",
+      "all": "All Roles",
+      "highlights": "Key Achievements",
       "roles": {
-        "student": "Student leadership",
-        "rights": "Law & human rights",
+        "student": "Student Leadership",
+        "rights": "Law & Human Rights",
         "senate": "Senate",
         "eala": "EALA",
         "uda": "UDA"
@@ -115,7 +115,7 @@
     },
     "projects": {
       "eyebrow": "Projects",
-      "title": "Projects and initiatives",
+      "title": "Projects and Initiatives",
       "intro": "Initiatives he has led or supported, with their goals, locations and verified impact.",
       "all": "All",
       "empty": "No projects published yet.",
@@ -125,17 +125,17 @@
       "category": "Category",
       "impact": "Impact",
       "gallery": "Gallery",
-      "back": "All projects",
+      "back": "All Projects",
       "statuses": {
         "planned": "Planned",
         "ongoing": "Ongoing",
         "completed": "Completed"
       },
       "categories": {
-        "youth": "Youth & jobs",
+        "youth": "Youth & Jobs",
         "education": "Education",
         "health": "Health",
-        "rights": "Human rights & justice",
+        "rights": "Human Rights & Justice",
         "community": "Community",
         "legislation": "Legislation"
       }
@@ -144,7 +144,7 @@
       "eyebrow": "Agenda",
       "title": "Agenda for Mombasa",
       "intro": "The agenda for Mombasa County, pillar by pillar.",
-      "manifesto": "Download the manifesto (PDF)",
+      "manifesto": "Download the Manifesto (PDF)",
       "manifestoSoon": "The manifesto will be published here.",
       "pillarsNav": "Pillars",
       "planPending": "The detailed plan for this pillar will be published soon."
@@ -152,30 +152,30 @@
     "uda": {
       "eyebrow": "UDA and the Party",
       "title": "Secretary General, United Democratic Alliance",
-      "roleEyebrow": "His role",
-      "roleTitle": "Leading the party secretariat",
-      "agendaEyebrow": "Party agenda",
-      "agendaTitle": "What the party stands for",
-      "newsTitle": "Party news",
-      "eventsTitle": "Nationwide events",
+      "roleEyebrow": "His Role",
+      "roleTitle": "Leading the Party Secretariat",
+      "agendaEyebrow": "Party Agenda",
+      "agendaTitle": "What the Party Stands For",
+      "newsTitle": "Party News",
+      "eventsTitle": "Nationwide Events",
       "bannerTitle": "The United Democratic Alliance",
       "bannerText": "Read about the party, its leadership and its programmes on the official UDA website.",
       "noEvents": "No nationwide events scheduled."
     },
     "news": {
       "eyebrow": "Blog",
-      "title": "News and updates",
+      "title": "News and Updates",
       "intro": "Press statements, speeches and updates from Hassan Omar and his office.",
       "all": "All",
       "empty": "No posts yet.",
       "share": "Share",
-      "back": "All news",
+      "back": "All News",
       "tags": "Tags",
       "mediaCentre": "Media centre"
     },
     "media": {
       "eyebrow": "Gallery",
-      "title": "*Photos* and videos",
+      "title": "*Photos* and Videos",
       "intro": "Official photos and videos of Sen. Hassan Omar Hassan at work.",
       "photos": "Photos",
       "videos": "Videos",
@@ -202,7 +202,7 @@
       "calendar": "Calendar",
       "noUpcoming": "No upcoming events. Check back soon.",
       "noPast": "No past events.",
-      "back": "All events",
+      "back": "All Events",
       "when": "When",
       "where": "Where",
       "map": "Open map",
@@ -218,9 +218,9 @@
     "breadcrumb": "Breadcrumb",
     "contact": {
       "eyebrow": "Contact Us",
-      "title": "Get in touch",
+      "title": "Get in Touch",
       "intro": "Questions, invitations or requests: write to the office and we will get back to you.",
-      "formTitle": "Send a message",
+      "formTitle": "Send a Message",
       "typeLabel": "What is this about?",
       "types": {
         "general": "General message",
@@ -294,17 +294,17 @@
     "learnAbout": "about this office"
   },
   "office": {
-    "work": "His *work* in this office",
-    "programmes": "*Programmes* and initiatives",
+    "work": "His *Work* in This Office",
+    "programmes": "*Programmes* and Initiatives",
     "events": "Events",
     "upcoming": "Upcoming",
-    "past": "Past events",
+    "past": "Past Events",
     "news": "News",
     "gallery": "Gallery",
-    "current": "Current office",
-    "former": "Former office",
-    "others": "More of *his work*",
-    "onRecord": "On the record",
-    "impact": "His *impact*"
+    "current": "Current Office",
+    "former": "Former Office",
+    "others": "More of *His Work*",
+    "onRecord": "On the Record",
+    "impact": "His *Impact*"
   }
 }

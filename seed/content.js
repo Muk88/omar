@@ -81,7 +81,7 @@ const seedSlides = [
 ];
 
 const seedHome = {
-  aboutHeading: "A life of *public service*",
+  aboutHeading: "A Life of *Public Service*",
   aboutBody:
     "Born and raised in Mombasa's Old Town, Hassan Omar Hassan has served as a student leader, human rights commissioner, Mombasa County's first Senator and a Member of the East African Legislative Assembly. Since August 2024 he has been Secretary General of the United Democratic Alliance.",
   keyNumbers: [
@@ -151,7 +151,7 @@ const seedOffices = [
     ],
     quote: "The UDA Party is not a *moment*, it is a *movement*, and it is here to stay.",
     quoteSource: "Addressing party aspirants at State House, Nairobi, February 2026 (reported by People Daily)",
-    agendaTitle: "The party's agenda",
+    agendaTitle: "The Party's Agenda",
     // Manifesto pillars as described by the party leadership (People Daily, November 2024).
     agenda: [
       { title: "Agriculture", text: "" },
@@ -397,9 +397,9 @@ const seedProjects = [
 ];
 
 const seedGallery = [
-  { image: "podium", caption: "Addressing a public gathering", album: "Public engagements", office: "eala" },
-  { image: "address", caption: "Speaking at a forum", album: "Public engagements", office: "" },
-  { image: "publicRally", caption: "Addressing a large public gathering", album: "Public engagements", office: "" },
+  { image: "podium", caption: "Addressing a public gathering", album: "Public Engagements", office: "eala" },
+  { image: "address", caption: "Speaking at a forum", album: "Public Engagements", office: "" },
+  { image: "publicRally", caption: "Addressing a large public gathering", album: "Public Engagements", office: "" },
   { image: "pressBriefing", caption: "Addressing a UDA press briefing", album: "UDA", office: "secretary-general" },
   { image: "rally", caption: "Speaking at a UDA gathering", album: "UDA", office: "secretary-general" },
   { image: "meeting", caption: "At a UDA meeting", album: "UDA", office: "secretary-general" },
