@@ -250,5 +250,37 @@
     },
     "credit": "",
     "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "seed-threeKFc",
+    "src": "/images/hassan/v/hassan-omar-3k-fc.webp",
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-3k-fc-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-3k-fc-960.webp"
+      },
+      {
+        "w": 1024,
+        "src": "/images/hassan/v/hassan-omar-3k-fc.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAQCdASoQABAAA4BaJbACdADPyQlrJZoA/ufe54wtnDNlAoFdou/X0uPG7BOV3dht17z7u2DSH8LFTUrUYuQyY1ODXHtf22r1Wt4D1AbrWuEka5/gHUrkUAsKeHv+gFfITTtuDasX/5H7WyCHIFH9i5v8j4j5Lp4+VQRlllZ0Q0P8H03OC8oMcWXuIAAA",
+    "og": "/images/hassan/v/hassan-omar-3k-fc-og.jpg",
+    "alt": {
+      "en": "Hassan Omar speaking as Chief Guest at the 3K FC resource mobilization dinner in Embu",
+      "sw": ""
+    },
+    "caption": {
+      "en": "",
+      "sw": ""
+    },
+    "credit": "",
+    "createdAt": "2026-01-01T00:00:00.000Z"
   }
 ]

@@ -2,14 +2,14 @@
   {
     "id": "photo-1",
     "type": "photo",
-    "image": "seed-podium",
+    "image": "seed-threeKFc",
     "youtubeUrl": "",
     "caption": {
-      "en": "Addressing a public gathering",
+      "en": "Speaking as Chief Guest at the 3K FC resource mobilization dinner in Embu",
       "sw": ""
     },
-    "album": "Public engagements",
-    "office": "eala",
+    "album": "UDA",
+    "office": "secretary-general",
     "date": "",
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z"
@@ -17,14 +17,14 @@
   {
     "id": "photo-2",
     "type": "photo",
-    "image": "seed-address",
+    "image": "seed-podium",
     "youtubeUrl": "",
     "caption": {
-      "en": "Speaking at a forum",
+      "en": "Addressing a public gathering",
       "sw": ""
     },
-    "album": "Public engagements",
-    "office": "",
+    "album": "Public Engagements",
+    "office": "eala",
     "date": "",
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z"
@@ -32,13 +32,13 @@
   {
     "id": "photo-3",
     "type": "photo",
-    "image": "seed-publicRally",
+    "image": "seed-address",
     "youtubeUrl": "",
     "caption": {
-      "en": "Addressing a large public gathering",
+      "en": "Speaking at a forum",
       "sw": ""
     },
-    "album": "Public engagements",
+    "album": "Public Engagements",
     "office": "",
     "date": "",
     "createdAt": "2026-01-01T00:00:00.000Z",
@@ -46,6 +46,21 @@
   },
   {
     "id": "photo-4",
+    "type": "photo",
+    "image": "seed-publicRally",
+    "youtubeUrl": "",
+    "caption": {
+      "en": "Addressing a large public gathering",
+      "sw": ""
+    },
+    "album": "Public Engagements",
+    "office": "",
+    "date": "",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "photo-5",
     "type": "photo",
     "image": "seed-pressBriefing",
     "youtubeUrl": "",
@@ -60,7 +75,7 @@
     "updatedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "id": "photo-5",
+    "id": "photo-6",
     "type": "photo",
     "image": "seed-rally",
     "youtubeUrl": "",
@@ -75,7 +90,7 @@
     "updatedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "id": "photo-6",
+    "id": "photo-7",
     "type": "photo",
     "image": "seed-meeting",
     "youtubeUrl": "",
@@ -90,7 +105,7 @@
     "updatedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "id": "photo-7",
+    "id": "photo-8",
     "type": "photo",
     "image": "seed-seated",
     "youtubeUrl": "",
@@ -105,7 +120,7 @@
     "updatedAt": "2026-01-01T00:00:00.000Z"
   },
   {
-    "id": "photo-8",
+    "id": "photo-9",
     "type": "photo",
     "image": "seed-rallyPortrait",
     "youtubeUrl": "",

@@ -19,6 +19,7 @@ const seedPhotos = {
   publicRally: { file: "hassan-omar-public-rally.jpg", alt: "Hassan Omar addressing a large public gathering" },
   podium: { file: "hassan-omar-podium.jpg", alt: "Hassan Omar addressing a public gathering from a podium" },
   address: { file: "hassan-omar-address.jpg", alt: "Hassan Omar speaking at a forum" },
+  threeKFc: { file: "hassan-omar-3k-fc.jpg", alt: "Hassan Omar speaking as Chief Guest at the 3K FC resource mobilization dinner in Embu" },
 };
 
 // Contact details and social links are left empty until the office confirms them (Admin → Site settings).
@@ -315,6 +316,23 @@ const seedTimeline = [
 // Two factual news items, written in our own words from public reporting (with the source in the text).
 const seedPosts = [
   {
+    title: "Supporting Grassroots Football and Youth Talent at 3K FC Resource Mobilization Dinner",
+    category: "party",
+    office: "secretary-general",
+    image: "threeKFc",
+    featured: true,
+    publishedAt: "2026-11-29T18:00:00.000Z",
+    excerpt: "3K FC has shown that tapping into the talent, energy, and creativity of young people is not only a sound investment but also a deliberate choice by the UDA government.",
+    content: [
+      "3K FC has shown that tapping into the talent, energy, and creativity of young people is not only a sound investment but also a deliberate choice by the UDA government.",
+      "Last evening, at a resource mobilization dinner held to raise funds for the club's activities, UDA National Chairperson and Embu County Governor HE Cecily Mbarire hosted me to help the team implement its work plan.",
+      "As Chief Guest, I pledged continued support for the club and reaffirmed President William Ruto's commitment to investing in talent and promoting sports as a commercial venture.",
+      "UDA Executive Director Nicodemus Bore urged the Embu County Assembly to consider a budget allocation in support of 3K FC and other grassroots teams.",
+      "We are grateful for the partnership and support of the private sector players who are co-creating solutions in the commercializing sports sector.",
+      "Also present were Embu County Senator, Hon. Alexander Munyi Mundigi, Dr. Esther Muoria, Principal Secretary for the State Department for Technical, Vocational Education and Training (TVET), Hon. John Muchiri, Commissioner at IPOA, UDA Director of Membership, Grace Gicovi, Charles Njagi, the club's officials, and other guests.",
+    ],
+  },
+  {
     title: "Hassan Omar confirmed as UDA Secretary General",
     category: "party",
     office: "secretary-general",
@@ -397,6 +415,7 @@ const seedProjects = [
 ];
 
 const seedGallery = [
+  { image: "threeKFc", caption: "Speaking as Chief Guest at the 3K FC resource mobilization dinner in Embu", album: "UDA", office: "secretary-general" },
   { image: "podium", caption: "Addressing a public gathering", album: "Public Engagements", office: "eala" },
   { image: "address", caption: "Speaking at a forum", album: "Public Engagements", office: "" },
   { image: "publicRally", caption: "Addressing a large public gathering", album: "Public Engagements", office: "" },

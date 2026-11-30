@@ -1,4 +1,25 @@
 {
+  "hassan-omar-3k-fc.jpg": {
+    "src": "/images/hassan/v/hassan-omar-3k-fc.webp",
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/images/hassan/v/hassan-omar-3k-fc-480.webp"
+      },
+      {
+        "w": 960,
+        "src": "/images/hassan/v/hassan-omar-3k-fc-960.webp"
+      },
+      {
+        "w": 1024,
+        "src": "/images/hassan/v/hassan-omar-3k-fc.webp"
+      }
+    ],
+    "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAQCdASoQABAAA4BaJbACdADPyQlrJZoA/ufe54wtnDNlAoFdou/X0uPG7BOV3dht17z7u2DSH8LFTUrUYuQyY1ODXHtf22r1Wt4D1AbrWuEka5/gHUrkUAsKeHv+gFfITTtuDasX/5H7WyCHIFH9i5v8j4j5Lp4+VQRlllZ0Q0P8H03OC8oMcWXuIAAA",
+    "og": "/images/hassan/v/hassan-omar-3k-fc-og.jpg"
+  },
   "hassan-omar-address.jpg": {
     "src": "/images/hassan/v/hassan-omar-address.webp",
     "width": 1280,
@@ -226,5 +247,31 @@
     ],
     "blur": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAABQBQCdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoMskYZkeB7Yz6jKmLDejR+WZWgMr0AAzhAOOeHOq+na2BiKmgGbUWWPKFwDKnz4ATnmcJPdY1hoWb1f68XW3MWMWfAWax771jyQK8nB3rLg/TxtR1UM0nOrQ7TMbLlw2zDQja8qWsOH99N6b/Bq9FHNh/oZId547va60CyWCDs1otl+XTlvozbMSMvIONWxR2GuRtJHPHEkcUAgvz7ZYT7BJMJKkIbpn4d32zA5pyOt2TVI9JBt+XAvengAAA==",
     "og": "/images/hassan/v/hassan-omar-seated-og.jpg"
+  },
+  "logo-portrait.png": {
+    "src": "/images/hassan/v/logo-portrait.webp",
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "src": "/images/hassan/v/logo-portrait.webp"
+      }
+    ],
+    "blur": "",
+    "og": "/images/hassan/v/logo-portrait-og.jpg"
+  },
+  "logo-portrait.webp": {
+    "src": "/images/hassan/v/logo-portrait.webp",
+    "width": 200,
+    "height": 200,
+    "variants": [
+      {
+        "w": 200,
+        "src": "/images/hassan/v/logo-portrait.webp"
+      }
+    ],
+    "blur": "",
+    "og": "/images/hassan/v/logo-portrait-og.jpg"
   }
 }
