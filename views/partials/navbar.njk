@@ -53,7 +53,7 @@
                     <a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %}
                       class="block rounded-lg px-3.5 py-2.5 transition-colors {{ 'bg-tint text-brand' if o.active else 'text-ink hover:bg-tint hover:text-brand' }}">
                       <span class="block text-[13px] font-semibold leading-snug">{{ o.label }}</span>
-                      {% if o.period %}<span class="mt-0.5 block text-[11px] font-normal text-muted">{{ t.nav.current if o.current else t.nav.former }} · {{ o.period }}</span>{% endif %}
+                      {% if o.period %}<span class="mt-0.5 block text-[11px] font-normal text-muted">{{ o.period }}</span>{% endif %}
                     </a>
                   </li>
                 {% endfor %}
