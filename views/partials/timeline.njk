@@ -4,7 +4,7 @@
     {% set odd = loop.index0 % 2 %}
     <li data-reveal class="relative pl-10 lg:w-1/2 lg:pl-0 {{ 'lg:ml-auto lg:pl-12' if odd else 'lg:pr-12 lg:text-right' }}">
       <span aria-hidden="true" class="absolute top-1.5 left-0 size-6 rounded-full border-4 border-tint bg-brand ring-2 ring-brand {{ 'lg:-left-3' if odd else 'lg:right-[-12px] lg:left-auto' }}"></span>
-      <div class="rounded-card border border-line bg-white p-6 shadow-soft">
+      <div class="rounded-card border border-line bg-white p-6">
         <p class="flex flex-wrap items-center gap-2 {{ '' if odd else 'lg:justify-end' }}">
           <span class="rounded-full bg-amber px-3 py-1 text-xs font-bold text-ink">{{ item.period | ph }}</span>
           <span class="text-xs font-bold tracking-[0.15em] text-brand uppercase">{{ t.pages.work.roles[item.role] or item.role }}</span>

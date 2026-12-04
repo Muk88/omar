@@ -26,7 +26,7 @@
       {{ ui.sectionHeading(t.nav.offices, t.home.numbersTitle) }}
       <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {% for item in nav.offices %}
-          <li><a href="/{{ locale }}{{ item.path }}" class="group flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-brand hover:shadow-lift">
+          <li><a href="/{{ locale }}{{ item.path }}" class="group flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-white p-6 transition-colors hover:border-brand">
             <span>
               <span class="block text-xs font-bold tracking-[0.15em] uppercase {{ 'text-brand' if item.current else 'text-muted' }}">{{ t.nav.current if item.current else t.nav.former }}</span>
               <span class="mt-2 block font-display text-xl font-bold text-ink group-hover:text-brand">{{ item.label }}</span>
@@ -59,7 +59,6 @@
         {% for v in about.values %}
           {% if loop.first %}
             <li data-reveal class="relative col-span-2 overflow-hidden rounded-card bg-amber p-6 text-ink sm:p-10 lg:col-span-1 lg:row-span-2 lg:flex lg:flex-col lg:justify-end">
-              <svg aria-hidden="true" viewBox="0 0 200 200" class="absolute -top-16 -right-16 size-48 text-ink/10 sm:-top-20 sm:-right-20 sm:size-72" fill="none" stroke="currentColor" stroke-width="10"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="80"/></svg>
               <span class="relative grid size-12 place-items-center rounded-2xl bg-brand-deep text-amber sm:size-16">{{ icon("shield", "size-6 sm:size-8") }}</span>
               <h3 class="relative mt-3 font-display text-2xl font-extrabold sm:mt-5 sm:text-4xl">{{ v.title }}</h3>
               <p class="relative mt-2 max-w-md text-sm text-ink/80 sm:mt-3 sm:text-base">{{ v.text | ph }}</p>

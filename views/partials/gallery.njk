@@ -4,7 +4,7 @@
     {% for g in galleryItems %}
       <li class="mb-3 break-inside-avoid sm:mb-4">
         <a href="{{ (g.image.variants | last).src if g.image.variants.length else g.image.src }}" data-lightbox-item data-caption="{{ g.caption }}" data-alt="{{ g.image.alt }}"
-          class="group relative block overflow-hidden rounded-2xl bg-tint shadow-soft">
+          class="group relative block overflow-hidden rounded-2xl border border-line bg-tint">
           {{ ui.img(g.image, "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw", "h-auto w-full transition duration-500 group-hover:scale-105") }}
           {% if g.caption %}<span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-3 pt-10 text-xs font-semibold text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">{{ g.caption }}</span>{% endif %}
         </a>

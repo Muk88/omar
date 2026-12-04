@@ -12,12 +12,12 @@
 {% endmacro %}
 
 {% macro videoCard(cls="") %}
-  <a href="#featured-video" class="group flex items-center gap-4 rounded-2xl bg-white p-2.5 pr-5 shadow-soft ring-1 ring-line transition hover:-translate-y-1 hover:shadow-lift {{ cls }}">
+  <a href="#featured-video" class="group flex items-center gap-4 rounded-2xl border border-line bg-white p-2.5 pr-5 transition hover:border-brand {{ cls }}">
     <span class="relative block aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl">
       {% if home.videoThumb %}{{ ui.img(home.videoThumb, "112px", "absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105", alt="") }}
       {% else %}<span class="absolute inset-0 bg-[linear-gradient(135deg,var(--brand-green),var(--brand-deep))]"></span>{% endif %}
       <span class="absolute inset-0 grid place-items-center bg-ink/25">
-        <span class="grid size-10 place-items-center rounded-full bg-amber text-ink shadow-lift transition group-hover:scale-110">{{ icon("play", "ml-0.5 size-4 fill-current") }}</span>
+        <span class="grid size-10 place-items-center rounded-full bg-amber text-ink transition group-hover:scale-110">{{ icon("play", "ml-0.5 size-4 fill-current") }}</span>
       </span>
     </span>
     <span>
@@ -28,7 +28,7 @@
 {% endmacro %}
 
 {% macro eventCard(cls="") %}
-  <a href="/{{ locale }}/events/{{ nextEvent.slug }}" class="block rounded-2xl bg-ink p-5 text-white shadow-lift transition hover:-translate-y-1 {{ cls }}">
+  <a href="/{{ locale }}/events/{{ nextEvent.slug }}" class="block rounded-2xl border border-line bg-ink p-5 text-white transition hover:border-brand {{ cls }}">
     <span class="flex items-center justify-between gap-3">
       <span class="rounded-full bg-amber px-3 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">{{ t.home.nextEvent }}</span>
       <span class="flex items-center gap-1.5 text-xs text-white/75">{{ icon("calendar-days", "size-3.5") }} {{ nextEvent.date | date(locale, { weekday: "short", day: "numeric", month: "short" }) }}</span>
@@ -52,9 +52,7 @@
 {% endmacro %}
 
 <section data-hero data-interval="5500" aria-roledescription="carousel" aria-label="Sen. Hassan Omar Hassan"
-  class="relative isolate overflow-hidden bg-[#f4f8f3] lg:h-[calc(100svh-7.5rem)] lg:min-h-[680px] lg:max-h-[940px]">
-  <div aria-hidden="true" class="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(0_128_0/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(0_128_0/0.07)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_50%_40%,#000_10%,transparent_75%)]"></div>
-  <div aria-hidden="true" class="absolute right-0 bottom-0 -z-10 h-[70%] w-[70%] rounded-tl-full bg-white/80 blur-2xl lg:w-[55%]"></div>
+  class="relative isolate overflow-hidden border-b border-line bg-[#f4f8f3] lg:h-[calc(100svh-7.5rem)] lg:min-h-[680px] lg:max-h-[940px]">
 
   {# Stage: text in the left column, portrait on the right (phone and PC). #}
   <div class="relative min-h-[600px] min-[480px]:min-h-[660px] sm:min-h-[720px] lg:h-full lg:min-h-0">
@@ -93,13 +91,12 @@
       </h1>
       <div class="absolute right-0 bottom-0 z-10 h-[62%] w-[62%] [mask-image:linear-gradient(90deg,transparent,#000_26%)] sm:h-[70%] sm:w-[55%] lg:right-[3%] lg:h-[94%] lg:w-[47%] lg:[mask-image:none]">
         {% for s in slides %}
-          {{ ui.img(s.image, "(min-width: 1024px) 680px, 50vw", "absolute inset-0 size-full object-cover object-[55%_0%] drop-shadow-[0_30px_40px_rgb(2_61_16/0.25)] lg:object-contain lg:object-[50%_100%]", loop.first) | replace("<img ", '<img data-slide-image="' ~ loop.index0 ~ '"' ~ (' data-active' if loop.first else ' aria-hidden="true"') ~ " ") | safe }}
+          {{ ui.img(s.image, "(min-width: 1024px) 680px, 50vw", "absolute inset-0 size-full object-cover object-[55%_0%] lg:object-contain lg:object-[50%_100%]", loop.first) | replace("<img ", '<img data-slide-image="' ~ loop.index0 ~ '"' ~ (' data-active' if loop.first else ' aria-hidden="true"') ~ " ") | safe }}
         {% endfor %}
       </div>
       <p aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-[5%] z-20 text-center font-poster {{ nameSize }} leading-[0.86] tracking-normal [word-spacing:0.12em] text-transparent [-webkit-text-stroke:1px_rgb(0_128_0/0.55)] lg:bottom-[22%] lg:whitespace-nowrap lg:[-webkit-text-stroke-width:1.5px]">
         <span class="block lg:inline {{ nameSize }}">SEN. HASSAN</span> <span class="block lg:inline {{ nameSize }}">OMAR HASSAN</span>
       </p>
-      <div aria-hidden="true" class="absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#f4f8f3] to-transparent lg:h-24"></div>
     </div>
   </div>
 

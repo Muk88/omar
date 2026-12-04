@@ -304,3 +304,10 @@ mark.hl {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/* Desktop dropdown open state when toggled via click/touch */
+[data-dropdown][data-open] [data-dropdown-menu] {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}

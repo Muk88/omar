@@ -50,10 +50,5 @@ fs.mkdirSync(out, { recursive: true });
   </svg>`);
   await sharp(bg).composite([{ input: cut, left: 640, top: 30 }]).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(root, "public/images/og-default.jpg"));
 
-  // Favicon (SVG) — HO monogram
-  fs.writeFileSync(
-    path.join(root, "public/icon.svg"),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#008000"/><text x="32" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="30" fill="#fff">H<tspan fill="#f5a623">O</tspan></text></svg>`,
-  );
-  console.log("Images built:", Object.keys(manifest).length, "photos + og-default.jpg + icon.svg");
+  console.log("Images built:", Object.keys(manifest).length, "photos + og-default.jpg");
 })();

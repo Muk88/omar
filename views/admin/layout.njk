@@ -5,7 +5,11 @@
   <meta name="robots" content="noindex, nofollow">
   <title>{% block title %}Admin{% endblock %} · Hassan Omar website</title>
   <link rel="stylesheet" href="{{ asset('/css/site.css') }}">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('/favicon-32x32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('/favicon-16x16.png') }}">
+  <link rel="icon" href="{{ asset('/favicon.ico') }}" sizes="any">
+  <link rel="icon" href="{{ asset('/icon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('/apple-touch-icon.png') }}">
   {% block head %}{% endblock %}
   <script src="{{ asset('/js/admin.js') }}" defer></script>
 </head>

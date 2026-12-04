@@ -19,7 +19,6 @@
 {# Key numbers #}
 {% if home.keyNumbers.length %}
 <section class="relative overflow-hidden bg-brand-deep py-16 text-white sm:py-24">
-  <div aria-hidden="true" class="absolute -right-24 -bottom-24 size-80 rotate-12 rounded-[3rem] border-[10px] border-amber/20"></div>
   <div class="container-site relative">
     {{ ui.sectionHeading(t.home.numbersEyebrow, t.home.numbersTitle, tone="dark") }}
     <ul class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
@@ -37,15 +36,15 @@
 {% endif %}
 
 {# Vision pillars #}
-<section class="bg-tint py-16 sm:py-24">
+<section class="border-y border-line bg-tint py-16 sm:py-24">
   <div class="container-site">
     {{ ui.sectionHeading(t.home.visionEyebrow, t.home.visionTitle, t.home.visionIntro) }}
     <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {% for p in pillars %}
         <li data-reveal style="--reveal-delay: {{ (loop.index0 % 3) * 0.08 }}s">
-          <a href="/{{ locale }}/agenda#{{ p.slug }}" class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lift sm:p-8">
+          <a href="/{{ locale }}/agenda#{{ p.slug }}" class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white p-6 transition-colors duration-200 hover:border-brand sm:p-8">
             <span aria-hidden="true" class="absolute top-0 right-0 h-1.5 w-0 bg-amber transition-all duration-500 group-hover:w-full"></span>
-            <span class="grid size-14 place-items-center rounded-2xl bg-brand text-white transition-transform duration-300 group-hover:rotate-[-6deg]">{{ icon(pillarIcons[p.icon] or "briefcase", "size-7") }}</span>
+            <span class="grid size-14 place-items-center rounded-2xl bg-brand text-white">{{ icon(pillarIcons[p.icon] or "briefcase", "size-7") }}</span>
             <span class="mt-6 font-display text-xl font-bold text-ink">{{ p.title }}</span>
             <span class="mt-2 text-sm text-muted">{{ p.summary | ph }}</span>
             <span class="mt-6 text-sm font-bold text-brand">{{ t.cta.learnMore }} →</span>
@@ -103,7 +102,7 @@
     {% if hasVideo %}
     <div id="featured-video" class="scroll-mt-24 lg:col-span-7">
       {{ ui.sectionHeading(t.home.videoEyebrow, t.home.videoTitle, tone="dark") }}
-      <div data-reveal class="relative mt-10 aspect-video overflow-hidden rounded-card bg-brand-deep shadow-lift">
+      <div data-reveal class="relative mt-10 aspect-video overflow-hidden rounded-card border border-white/10 bg-brand-deep">
         {% if home.featuredVideo.youtubeId %}
           {% set yt = home.featuredVideo %}{% include "partials/youtube.njk" %}
         {% endif %}
@@ -121,7 +120,7 @@
     <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
       {% for s in site.socials %}
         <li data-reveal style="--reveal-delay: {{ loop.index0 * 0.06 }}s" class="{{ 'col-span-2 sm:col-span-1' if (loop.last and site.socials.length % 2) }}">
-          <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col items-center gap-3 rounded-card border border-line bg-white p-6 text-center transition hover:-translate-y-1 hover:border-brand hover:bg-brand hover:text-white hover:shadow-lift">
+          <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" class="group flex h-full flex-col items-center gap-3 rounded-card border border-line bg-white p-6 text-center transition-colors hover:border-brand hover:bg-brand hover:text-white">
             <span class="grid size-14 place-items-center rounded-full bg-tint text-brand transition group-hover:bg-amber group-hover:text-ink">{{ ui.socialIcon(s.platform, "size-6") }}</span>
             <span class="font-display font-bold">{{ ui.socialLabels[s.platform] }}</span>
             {% if s.handle %}<span class="text-xs text-muted group-hover:text-white/80">{{ s.handle | ph }}</span>{% endif %}

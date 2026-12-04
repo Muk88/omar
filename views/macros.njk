@@ -2,13 +2,13 @@
 
 {% macro btn(href, label, variant="primary", size="md", cls="", iconName="", attrs="", srExtra="") %}
   {% set variants = {
-    "primary": "bg-amber text-ink hover:bg-amber-dark shadow-[0_8px_24px_-8px_rgb(245_166_35/0.6)]",
+    "primary": "bg-amber text-ink hover:bg-amber-dark",
     "outline": "border-2 border-white/80 text-white hover:bg-white hover:text-ink",
     "outline-dark": "border-2 border-brand text-brand hover:bg-brand hover:text-white",
     "green": "bg-brand text-white hover:bg-brand-dark"
   } %}
   <a href="{{ href }}" {{ attrs | safe }}
-    class="inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 {{ 'min-h-12 px-7 text-base' if size == 'lg' else 'min-h-11 px-5 text-sm' }} {{ variants[variant] }} {{ cls }}">
+    class="inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold transition-colors duration-200 {{ 'min-h-12 px-7 text-base' if size == 'lg' else 'min-h-11 px-5 text-sm' }} {{ variants[variant] }} {{ cls }}">
     {{ label }}{% if srExtra %}<span class="sr-only"> {{ srExtra }}</span>{% endif %}{% if iconName %} {{ icon(iconName, "size-4") }}{% endif %}
   </a>
 {% endmacro %}
@@ -36,7 +36,7 @@
 {# The standard image treatment: fixed ratio, crop, soft shadow, optional green duotone; branded tile when empty. #}
 {% macro brandImage(image, ratio="4/3", sizes="100vw", crop="rounded", duotone=false, cls="", priority=false, fallbackLabel="") %}
   {% set crops = { "rounded": "rounded-card", "diagonal": "clip-diagonal rounded-t-card", "diagonal-left": "clip-diagonal-left rounded-r-card", "none": "" } %}
-  <div class="relative overflow-hidden bg-brand-deep shadow-soft {{ crops[crop] }} {{ 'duotone' if duotone }} {{ cls }}" style="aspect-ratio: {{ ratio }}">
+  <div class="relative overflow-hidden bg-brand-deep {{ crops[crop] }} {{ 'duotone' if duotone }} {{ cls }}" style="aspect-ratio: {{ ratio }}">
     {% if image %}
       {{ img(image, sizes, "absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105", priority) }}
     {% else %}
@@ -74,9 +74,6 @@
         {{ img(image, "(min-width: 1024px) 58vw, 100vw", "size-full object-cover " ~ imgPos, true, alt="") }}
         <div class="absolute inset-0 bg-[linear-gradient(90deg,#141a15_0%,rgb(20_26_21/0.85)_25%,rgb(20_26_21/0.3)_65%,rgb(20_26_21/0.1)_100%)]"></div>
       </div>
-    {% else %}
-      <div aria-hidden="true" class="absolute inset-0 -z-10 opacity-[0.06] [background-image:repeating-linear-gradient(115deg,#fff_0_1px,transparent_1px_28px)]"></div>
-      <div aria-hidden="true" class="absolute -right-24 -bottom-32 -z-10 size-96 rounded-full bg-brand/40 blur-3xl"></div>
     {% endif %}
     <div class="container-site flex min-h-[230px] flex-col justify-center py-9 sm:min-h-[340px] sm:py-14 lg:min-h-[440px] lg:py-16">
       <div class="max-w-[72%] [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] sm:max-w-xl lg:max-w-2xl">
@@ -116,7 +113,7 @@
 
 {% macro projectCard(project) %}
   {% set stageStyles = { "planned": "bg-white text-ink ring-1 ring-line", "ongoing": "bg-amber text-ink", "completed": "bg-brand text-white" } %}
-  <article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+  <article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-white transition-colors duration-200 hover:border-brand">
     <div class="relative">
       {{ brandImage(project.image, "16/10", "(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw", crop="none", duotone=true, cls="shadow-none", fallbackLabel=project.title) }}
       <span class="absolute top-4 right-4 rounded-full px-3 py-1 text-xs font-bold {{ stageStyles[project.stage] }}">{{ t.pages.projects.statuses[project.stage] }}</span>
@@ -133,7 +130,7 @@
 {% endmacro %}
 
 {% macro eventRow(event, past=false) %}
-  <article class="group relative flex gap-4 rounded-card border border-line bg-white p-4 transition hover:border-brand hover:shadow-soft sm:gap-6 sm:p-5">
+  <article class="group relative flex gap-4 rounded-card border border-line bg-white p-4 transition-colors hover:border-brand sm:gap-6 sm:p-5">
     <div class="grid w-16 shrink-0 place-items-center self-start rounded-2xl py-2 text-center font-display leading-tight sm:w-20 sm:py-3 {{ 'bg-tint text-ink' if past else 'bg-brand text-white' }}">
       <span class="block text-2xl font-extrabold sm:text-3xl">{{ event.date | date(locale, { day: "numeric" }) }}</span>
       <span class="block text-xs font-bold uppercase {{ 'text-brand-deep' if past else 'text-white' }}">{{ event.date | date(locale, { month: "short" }) }}</span>

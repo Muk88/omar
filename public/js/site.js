@@ -34,6 +34,26 @@
     });
   }
 
+  // ---- Desktop dropdown click/keyboard toggle for touchscreens ----
+  $$("[data-dropdown]").forEach(function (dd) {
+    var btn = $("[data-dropdown-toggle]", dd);
+    if (!btn) return;
+    var setDropdown = function (open) {
+      dd.toggleAttribute("data-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setDropdown(!dd.hasAttribute("data-open"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!dd.contains(e.target)) setDropdown(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dd.hasAttribute("data-open")) { setDropdown(false); btn.focus(); }
+    });
+  });
+
   // ---- Remember language choice ----
   $$("[data-lang]").forEach(function (a) {
     a.addEventListener("click", function () {

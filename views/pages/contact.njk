@@ -15,7 +15,7 @@
 
   <section class="py-14 sm:py-20">
     <div class="container-site grid gap-10 lg:grid-cols-12">
-      <div class="rounded-card border border-line bg-white p-6 shadow-soft sm:p-10 lg:col-span-7">
+      <div class="rounded-card border border-line bg-white p-6 sm:p-10 lg:col-span-7">
         {% if sent %}
           <div role="status" tabindex="-1" autofocus class="rounded-card border border-brand/30 bg-tint p-8 text-center">
             {{ icon("circle-check", "mx-auto size-12 text-brand") }}
@@ -76,7 +76,7 @@
 
             {% if config.turnstileSiteKey %}<div class="cf-turnstile" data-sitekey="{{ config.turnstileSiteKey }}" data-language="{{ locale }}"></div>{% endif %}
 
-            <button type="submit" data-sending="{{ c.sending }}" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-amber px-8 font-display font-bold text-ink shadow-[0_8px_24px_-8px_rgb(245_166_35/0.6)] transition hover:-translate-y-0.5 hover:bg-amber-dark disabled:opacity-60 sm:w-auto">
+            <button type="submit" data-sending="{{ c.sending }}" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-amber px-8 font-display font-bold text-ink transition-colors hover:bg-amber-dark disabled:opacity-60 sm:w-auto">
               {{ icon("send", "size-4") }} {{ c.send }}
             </button>
           </form>
@@ -84,7 +84,7 @@
       </div>
 
       <aside class="space-y-6 lg:col-span-5">
-        <div class="rounded-card bg-brand-deep p-6 text-white shadow-lift sm:p-8">
+        <div class="rounded-card bg-brand-deep p-6 text-white sm:p-8">
           <h2 class="font-display text-xl font-bold">{{ c.infoTitle }}</h2>
           <ul class="mt-5 space-y-4">
             {% for row in [

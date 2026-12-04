@@ -1,11 +1,27 @@
-{% set currentOffice = nav.offices[0] %}
-{# Slim top strip: who he is now + language #}
-<aside aria-label="Sen. Hassan Omar Hassan" class="hidden bg-brand-deep text-white sm:block">
+{# Slim top strip: office contact details + language #}
+<aside aria-label="{{ t.footer.contact }}" class="hidden bg-brand-deep text-white sm:block">
   <div class="container-site flex h-10 items-center justify-between gap-4 text-xs">
-    <p class="truncate font-semibold tracking-wide">
-      <span class="text-amber">Sen. Hassan Omar Hassan</span>
-      {% for o in nav.offices %}{% if o.current %}<span class="text-white/50"> · </span>{{ o.label }}{% endif %}{% endfor %}
-    </p>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-white/90">
+      {% if site.address %}
+        <span class="inline-flex items-center gap-1.5">{{ icon("map-pin", "size-3.5 shrink-0 text-amber") }}<span>{{ site.address | ph }}</span></span>
+      {% endif %}
+      {% if site.phone %}
+        {% if site.phone | isPlaceholder %}
+          <span class="inline-flex items-center gap-1.5">{{ icon("phone", "size-3.5 shrink-0 text-amber") }}<span>{{ site.phone | ph }}</span></span>
+        {% else %}
+          <a href="tel:{{ site.phone | replace(' ', '') }}" class="inline-flex items-center gap-1.5 transition-colors hover:text-amber">{{ icon("phone", "size-3.5 shrink-0 text-amber") }}<span>{{ site.phone }}</span></a>
+        {% endif %}
+      {% endif %}
+      {% if site.email %}
+        <a href="mailto:{{ site.email }}" class="inline-flex items-center gap-1.5 transition-colors hover:text-amber">{{ icon("mail", "size-3.5 shrink-0 text-amber") }}<span>{{ site.email }}</span></a>
+      {% endif %}
+      {% if site.whatsapp %}
+        <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 transition-colors hover:text-amber">{{ ui.socialIcon("whatsapp", "size-3.5 shrink-0 text-amber") }}<span>WhatsApp</span></a>
+      {% endif %}
+      {% if not site.phone and not site.email %}
+        <a href="/{{ locale }}/contact" class="inline-flex items-center gap-1.5 transition-colors hover:text-amber">{{ icon("mail", "size-3.5 shrink-0 text-amber") }}<span>{{ t.nav.officeContact }}</span></a>
+      {% endif %}
+    </div>
     <div class="flex items-center gap-3">
       {% for s in site.socials %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ ui.socialLabels[s.platform] }}" class="text-white/80 hover:text-amber">{{ ui.socialIcon(s.platform, "size-4") }}</a>{% endfor %}
       {% set langCls = "inline-flex" %}{% set langDark = true %}{% include "partials/lang.njk" %}{% set langDark = false %}
@@ -13,28 +29,36 @@
   </div>
 </aside>
 
-{% set linkCls = "relative rounded-full px-3 py-2 text-[13px] font-semibold tracking-wide uppercase transition-colors hover:text-brand after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded after:bg-amber after:transition-transform hover:after:scale-x-100" %}
-<header data-navbar class="sticky top-0 z-50 border-b border-transparent bg-white transition-[background-color,box-shadow,border-color] duration-300 data-[scrolled]:border-line data-[scrolled]:bg-white/95 data-[scrolled]:shadow-[0_6px_24px_-16px_rgb(0_0_0/0.35)] data-[scrolled]:backdrop-blur">
+{% set linkCls = "relative whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-semibold tracking-wide uppercase transition-colors hover:text-brand after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded after:bg-amber after:transition-transform hover:after:scale-x-100" %}
+<header data-navbar class="sticky top-0 z-50 border-b border-line bg-white">
   <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-20">
     {% include "partials/logo.njk" %}
-    <nav aria-label="Main" class="hidden xl:block">
+    <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-0.5">
         {% for item in nav.before %}
           <li><a href="/{{ locale }}{{ item.path }}" {% if item.active %}aria-current="page"{% endif %} class="{{ linkCls }} {{ 'text-brand after:scale-x-100' if item.active else 'text-ink' }}">{{ item.label }}</a></li>
         {% endfor %}
         {% if nav.offices.length %}
-          <li>
-            <ul aria-label="{{ t.nav.offices }}" class="mx-1 flex items-center rounded-full bg-tint px-1 py-1">
-              {% for o in nav.offices %}
-                <li>
-                  <a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %}
-                    class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold tracking-wide uppercase transition-colors {{ 'bg-brand text-white' if o.active else 'text-ink hover:bg-white hover:text-brand' }}">
-                    {{ o.label }}
-                    <span class="sr-only">({{ t.nav.current if o.current else t.nav.former }})</span>
-                  </a>
-                </li>
-              {% endfor %}
-            </ul>
+          {% set impactActive = false %}{% for o in nav.offices %}{% if o.active %}{% set impactActive = true %}{% endif %}{% endfor %}
+          <li class="group relative" data-dropdown>
+            <button type="button" data-dropdown-toggle aria-expanded="false" aria-haspopup="true"
+              class="inline-flex items-center gap-1 {{ linkCls }} {{ 'text-brand after:scale-x-100' if impactActive else 'text-ink' }}">
+              {{ t.nav.impact }}
+              {{ icon("chevron-down", "size-3.5 transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180") }}
+            </button>
+            <div data-dropdown-menu class="invisible pointer-events-none absolute top-full left-0 z-50 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+              <ul aria-label="{{ t.nav.impact }}" class="w-64 rounded-xl border border-line bg-white p-1.5">
+                {% for o in nav.offices %}
+                  <li>
+                    <a href="/{{ locale }}{{ o.path }}" {% if o.active %}aria-current="page"{% endif %}
+                      class="block rounded-lg px-3.5 py-2.5 transition-colors {{ 'bg-tint text-brand' if o.active else 'text-ink hover:bg-tint hover:text-brand' }}">
+                      <span class="block text-[13px] font-semibold leading-snug">{{ o.label }}</span>
+                      {% if o.period %}<span class="mt-0.5 block text-[11px] font-normal text-muted">{{ t.nav.current if o.current else t.nav.former }} · {{ o.period }}</span>{% endif %}
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
           </li>
         {% endif %}
         {% for item in nav.after %}
@@ -43,16 +67,16 @@
       </ul>
     </nav>
     <div class="flex items-center gap-2 sm:gap-3">
-      <a href="/{{ locale }}/contact" class="hidden min-h-11 items-center rounded-full bg-amber px-5 font-display text-sm font-bold text-ink shadow-[0_8px_24px_-10px_rgb(245_166_35/0.7)] transition hover:-translate-y-0.5 hover:bg-amber-dark sm:inline-flex">{{ t.nav.contact }}</a>
+      <a href="/{{ locale }}/contact" class="hidden min-h-10 items-center whitespace-nowrap rounded-full bg-amber px-5 font-display text-sm font-bold text-ink transition-colors hover:bg-amber-dark sm:inline-flex">{{ t.nav.contact }}</a>
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ t.nav.menu }}"
         data-label-open="{{ t.nav.menu }}" data-label-close="{{ t.nav.close }}"
-        class="grid size-11 place-items-center rounded-full text-ink hover:bg-tint xl:hidden">
+        class="grid size-11 place-items-center rounded-full text-ink hover:bg-tint lg:hidden">
         <span data-icon-open>{{ icon("menu", "size-6") }}</span><span data-icon-close hidden>{{ icon("x", "size-6") }}</span>
       </button>
     </div>
   </div>
 </header>
-<div id="mobile-menu" hidden class="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white lg:top-20 xl:hidden">
+<div id="mobile-menu" hidden class="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white lg:top-20 lg:hidden">
   <nav aria-label="Mobile" class="container-site flex flex-col py-6">
     {% for item in nav.before %}
       <a href="/{{ locale }}{{ item.path }}" {% if item.active %}aria-current="page"{% endif %} class="border-b border-line py-4 font-display text-xl font-bold {{ 'text-brand' if item.active else 'text-ink' }}">{{ item.label }}</a>
@@ -61,7 +85,7 @@
       {% set workActive = false %}{% for o in nav.offices %}{% if o.active %}{% set workActive = true %}{% endif %}{% endfor %}
       <details class="group border-b border-line" {% if workActive %}open{% endif %}>
         <summary class="flex cursor-pointer list-none items-center justify-between py-4 font-display text-xl font-bold [&::-webkit-details-marker]:hidden {{ 'text-brand' if workActive else 'text-ink' }}">
-          {{ t.nav.offices }}{{ icon("chevron-down", "size-5 text-brand transition-transform group-open:rotate-180") }}
+          {{ t.nav.impact }}{{ icon("chevron-down", "size-5 text-brand transition-transform group-open:rotate-180") }}
         </summary>
         <ul class="mb-4 ml-1 grid gap-1 border-l-2 border-amber pl-4">
           {% for o in nav.offices %}

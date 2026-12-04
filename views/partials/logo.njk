@@ -1,9 +1,9 @@
 <a href="/{{ locale }}" class="group inline-flex items-center gap-2.5 sm:gap-3">
-  <span aria-hidden="true" class="relative inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand shadow-soft transition-transform duration-300 group-hover:-rotate-3 {{ 'ring-1 ring-white/20' if logoLight else 'ring-1 ring-black/10' }} sm:size-11">
+  <span aria-hidden="true" class="relative inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand {{ 'ring-1 ring-white/20' if logoLight else 'ring-1 ring-black/10' }} sm:size-11">
     <img src="/images/hassan/logo-portrait.webp" alt="" class="size-full object-cover object-top" width="44" height="44" loading="eager" decoding="async">
   </span>
   <span class="inline-flex flex-col items-start leading-none {{ 'text-white' if logoLight else 'text-brand' }}">
-    {{ signature("h-7 w-auto transition-transform duration-300 group-hover:-rotate-2 sm:h-8") }}
+    {{ signature("h-7 w-auto sm:h-8") }}
     <span class="mt-0.5 ml-0.5 text-[8.5px] font-bold tracking-[0.28em] uppercase sm:text-[9px] sm:tracking-[0.32em] {{ 'text-amber' if logoLight else 'text-ink' }}">Sen. Hassan Omar Hassan</span>
   </span>
 </a>
